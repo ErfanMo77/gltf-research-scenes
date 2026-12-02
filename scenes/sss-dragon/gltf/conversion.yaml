@@ -49,6 +49,11 @@ conversion:
       vertices: 145
       triangles: 139
       reason: "Remove the detached planar patch appended after the watertight Stanford dragon shell."
+  adjusted_nodes:
+    -
+      node: "01_coateddiffuse_01"
+      translation: [0.0, 0.0, -0.035]
+      reason: "Manual edit after conversion: lower the floor out of the toes. The PBRT floor cuts up to 0.0355 units into them, which darkens the feet in volumetric scattering renders."
   camera_pose: "PBRT eye, forward and up preserved; glTF looks along local -Z"
   scatter_extension_draft: "https://github.com/KhronosGroup/glTF/pull/2579"
 material_mappings:
@@ -143,7 +148,7 @@ reference_render:
   image: "sss_dragon_vk_50.png"
   scene: "sss-dragon"
   renderer: "vk_gltf_renderer"
-  renderer_commit: "a7d0747f06df832e564ff3e93078e5c06a7b6f12"
+  renderer_commit: "b43d9eda5c1c2f6ed6263616a012fa5a4bbb5716"
   variant: "extended"
   material_variant: "Scale 50"
   resolution: [1366, 1024]
@@ -154,6 +159,7 @@ reference_render:
   environment_map: "sss_dragon_environment.hdr"
   environment_strength: 1.0
   shadow_transmission: false
+  firefly_clamp: "Auto"
   aperture: 0.0
   denoiser: "OIDN"
   denoiser_quality: "High"

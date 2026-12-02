@@ -37,7 +37,12 @@
     },
     {
       "name": "01_coateddiffuse_01",
-      "mesh": 1
+      "mesh": 1,
+      "translation": [
+        0.0,
+        0.0,
+        -0.035
+      ]
     },
     {
       "name": "Camera",
