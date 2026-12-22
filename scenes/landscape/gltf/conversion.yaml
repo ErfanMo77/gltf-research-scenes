@@ -1,0 +1,4086 @@
+scene:
+  id: "landscape"
+  format: "pbrt-v4"
+  source: "landscape/view-0.pbrt"
+  upstream: "https://github.com/mmp/pbrt-v4-scenes/tree/30cf4a0346ae5a80a2d7a530a3ef7d0fa4f70572/landscape"
+  license: "see source license file"
+  license_file: "scenes/landscape/source/LICENSE.txt"
+  included_files: ["landscape/geometry/geometry.pbrt"]
+outputs:
+  core: "scenes/landscape/gltf/landscape_core.gltf"
+  extended: "scenes/landscape/gltf/landscape_extended.gltf"
+  extended_extensions: ["KHR_materials_specular", "KHR_materials_clearcoat", "KHR_materials_transmission", "KHR_materials_ior", "KHR_materials_diffuse_transmission", "KHR_materials_volume", "EXT_mesh_gpu_instancing", "EXT_mesh_opacity_micromap"]
+  core_extensions: ["EXT_mesh_gpu_instancing"]
+summary:
+  meshes: 100
+  triangles: 14794683
+  materials: 137
+  textures: 131
+  lights: 1
+  generated_flat_normal_meshes: 1
+  repaired_normal_vertices: 67044
+  primitives: 310
+  vertices: 13933093
+  images: 131
+  cameras: 5
+  source_shapes: 358
+  source_triangles: 26050093
+  source_vertices: 22871532
+  placed_triangles: 4134709304
+  buffer_bytes: 736679840
+  source_shapes_before_filtering: 370
+  source_counts_scope: "Source shapes, triangles and vertices exclude unplaced object definitions."
+render:
+  sampler: "halton"
+  samples_per_pixel: 512
+  resolution: [3840, 2160]
+  fov_degrees: 44.095898
+  camera_parameters:
+    lensradius:
+      type: "float"
+      value: [0.125]
+    focaldistance:
+      type: "float"
+      value: [3000]
+    fov:
+      type: "float"
+      value: [44.095898]
+  film_parameters:
+    filename:
+      type: "string"
+      value: ["view-0.exr"]
+    yresolution:
+      type: "integer"
+      value: [2160]
+    xresolution:
+      type: "integer"
+      value: [3840]
+    iso:
+      type: "float"
+      value: [150]
+    whitebalance:
+      type: "float"
+      value: [9000]
+  views:
+    -
+      name: "view-1"
+      fov_degrees: 39.760704
+      camera_parameters:
+        lensradius:
+          type: "float"
+          value: [0.14]
+        focaldistance:
+          type: "float"
+          value: [3000]
+        fov:
+          type: "float"
+          value: [39.760704]
+      film_parameters:
+        filename:
+          type: "string"
+          value: ["view-1.exr"]
+        yresolution:
+          type: "integer"
+          value: [2160]
+        xresolution:
+          type: "integer"
+          value: [3840]
+        iso:
+          type: "float"
+          value: [200]
+        whitebalance:
+          type: "float"
+          value: [9000]
+    -
+      name: "view-2"
+      fov_degrees: 31.417274
+      camera_parameters:
+        lensradius:
+          type: "float"
+          value: [0.225]
+        focaldistance:
+          type: "float"
+          value: [5000]
+        fov:
+          type: "float"
+          value: [31.417274]
+      film_parameters:
+        filename:
+          type: "string"
+          value: ["view-2.exr"]
+        yresolution:
+          type: "integer"
+          value: [2160]
+        xresolution:
+          type: "integer"
+          value: [3840]
+        iso:
+          type: "float"
+          value: [400]
+        whitebalance:
+          type: "float"
+          value: [9000]
+    -
+      name: "view-3"
+      fov_degrees: 16.46069
+      camera_parameters:
+        lensradius:
+          type: "float"
+          value: [4.375]
+        focaldistance:
+          type: "float"
+          value: [464.76944]
+        fov:
+          type: "float"
+          value: [16.46069]
+      film_parameters:
+        filename:
+          type: "string"
+          value: ["view-3.exr"]
+        yresolution:
+          type: "integer"
+          value: [2160]
+        xresolution:
+          type: "integer"
+          value: [3840]
+        iso:
+          type: "float"
+          value: [150]
+        whitebalance:
+          type: "float"
+          value: [9000]
+    -
+      name: "view-4"
+      fov_degrees: 28.409271
+      camera_parameters:
+        lensradius:
+          type: "float"
+          value: [0.25]
+        focaldistance:
+          type: "float"
+          value: [2000]
+        fov:
+          type: "float"
+          value: [28.409271]
+      film_parameters:
+        filename:
+          type: "string"
+          value: ["view-4.exr"]
+        yresolution:
+          type: "integer"
+          value: [2160]
+        xresolution:
+          type: "integer"
+          value: [3840]
+        iso:
+          type: "float"
+          value: [300]
+        whitebalance:
+          type: "float"
+          value: [9000]
+conversion:
+  world_transform: "reflect X in geometry, placements, cameras and environment"
+  double_sided: true
+  defaults:
+    metallic: 0.0
+    roughness: 1.0
+    extended_specular_factor: 0.0
+    dielectric_transmission_factor: 1.0
+    dielectric_roughness: 0.0
+  coateddiffuse_clearcoat_factor: 1.0
+  gltf_camera:
+    znear: 0.0001
+    zfar: 192.72962422302794
+  meters_per_source_unit: 0.01
+material_mappings:
+  -
+    name: "coateddiffuse_00"
+    pbrt: "coateddiffuse"
+    gltf: "baseColorFactor + KHR_materials_clearcoat"
+    clearcoat_factor: 1.0
+    clearcoat_roughness: 0.0
+    base_color_mapping:
+      method: "internal_fresnel_diffuse"
+      internal_reflectance: 0.5963457597077118
+      formula: "c * (1 - F) / (1 - F * c), blended with c by clearcoat_factor"
+      color_space: "linear RGB; texture RGB decoded from and re-encoded to sRGB"
+      gltf: "baseColorFactor"
+      base_color_factor: [0.04314511732658741, 0.051835101095915645, 0.0616521812521367]
+      approximation: "IOR 1.5 internal-reflection approximation applied to an IOR 1.333 coat; PBRT's rough coats darken their base more than a smooth coat of their own IOR, and the 1.5 value matches them more closely; PBRT spectral and angular layer scattering are not exact"
+      coat_ior: 1.333
+    roughness_mapping:
+      clearcoat:
+        remaproughness: true
+        alpha: [0.0, 0.0]
+        gltf_roughness: 0.0
+  -
+    name: "coateddiffuse_01"
+    pbrt: "coateddiffuse imagemap"
+    texture: "Abies_concolor_tr_01_co_color"
+    roughness_mapping:
+      clearcoat:
+        source:
+          roughness: 0.5
+        remaproughness: true
+        alpha: [0.7071067811865476, 0.7071067811865476]
+        gltf_roughness: 0.8408964152537146
+    gltf: "image map converted to embedded PNG + KHR_materials_clearcoat"
+    source: "textures/Abies_concolor_tr_01_co.png"
+    clearcoat_factor: 1.0
+    clearcoat_roughness: 0.8408964152537146
+    base_color_mapping:
+      method: "internal_fresnel_diffuse"
+      internal_reflectance: 0.5963457597077118
+      formula: "c * (1 - F) / (1 - F * c), blended with c by clearcoat_factor"
+      color_space: "linear RGB; texture RGB decoded from and re-encoded to sRGB"
+      gltf: "baked baseColorTexture"
+      approximation: "IOR 1.5 internal-reflection approximation applied to an IOR 1.333 coat; PBRT's rough coats darken their base more than a smooth coat of their own IOR, and the 1.5 value matches them more closely; PBRT spectral and angular layer scattering are not exact"
+      coat_ior: 1.333
+    displacement_texture: "Abies_concolor_tr_01_co_bump"
+    displacement_source: "textures/Abies_concolor_tr_01_co.png"
+    displacement_gltf: "metadata_only"
+  -
+    name: "coateddiffuse_02"
+    pbrt: "coateddiffuse imagemap"
+    texture: "Abies_concolor_br_01_co_color"
+    roughness_mapping:
+      clearcoat:
+        source:
+          roughness: 0.5
+        remaproughness: true
+        alpha: [0.7071067811865476, 0.7071067811865476]
+        gltf_roughness: 0.8408964152537146
+    gltf: "image map converted to embedded PNG + KHR_materials_clearcoat"
+    source: "textures/Abies_concolor_br_01_co.png"
+    clearcoat_factor: 1.0
+    clearcoat_roughness: 0.8408964152537146
+    base_color_mapping:
+      method: "internal_fresnel_diffuse"
+      internal_reflectance: 0.5963457597077118
+      formula: "c * (1 - F) / (1 - F * c), blended with c by clearcoat_factor"
+      color_space: "linear RGB; texture RGB decoded from and re-encoded to sRGB"
+      gltf: "baked baseColorTexture"
+      approximation: "IOR 1.5 internal-reflection approximation applied to an IOR 1.333 coat; PBRT's rough coats darken their base more than a smooth coat of their own IOR, and the 1.5 value matches them more closely; PBRT spectral and angular layer scattering are not exact"
+      coat_ior: 1.333
+    displacement_texture: "Abies_concolor_br_01_co_bump"
+    displacement_source: "textures/Abies_concolor_br_01_co.png"
+    displacement_gltf: "metadata_only"
+  -
+    name: "coateddiffuse_03_Abies_concolor_tw_01_su_co_alpha_alpha"
+    pbrt: "coateddiffuse imagemap"
+    texture: "Abies_concolor_tw_01_su_co_color"
+    roughness_mapping:
+      clearcoat:
+        source:
+          roughness: 0.5
+        remaproughness: true
+        alpha: [0.7071067811865476, 0.7071067811865476]
+        gltf_roughness: 0.8408964152537146
+    gltf: "image map converted to embedded PNG + KHR_materials_clearcoat"
+    source: "textures/Abies_concolor_tw_01_su_co.png"
+    alpha_texture: "Abies_concolor_tw_01_su_co_alpha"
+    alpha_source: "textures/Abies_concolor_tw_01_su_co.png"
+    alpha_gltf: "baked into baseColorTexture alpha"
+    clearcoat_factor: 1.0
+    clearcoat_roughness: 0.8408964152537146
+    base_color_mapping:
+      method: "internal_fresnel_diffuse"
+      internal_reflectance: 0.5963457597077118
+      formula: "c * (1 - F) / (1 - F * c), blended with c by clearcoat_factor"
+      color_space: "linear RGB; texture RGB decoded from and re-encoded to sRGB"
+      gltf: "baked baseColorTexture"
+      approximation: "IOR 1.5 internal-reflection approximation applied to an IOR 1.333 coat; PBRT's rough coats darken their base more than a smooth coat of their own IOR, and the 1.5 value matches them more closely; PBRT spectral and angular layer scattering are not exact"
+      coat_ior: 1.333
+  -
+    name: "coateddiffuse_04_Abies_concolor_tw_02_su_co_alpha_alpha"
+    pbrt: "coateddiffuse imagemap"
+    texture: "Abies_concolor_tw_02_su_co_color"
+    roughness_mapping:
+      clearcoat:
+        source:
+          roughness: 0.5
+        remaproughness: true
+        alpha: [0.7071067811865476, 0.7071067811865476]
+        gltf_roughness: 0.8408964152537146
+    gltf: "image map converted to embedded PNG + KHR_materials_clearcoat"
+    source: "textures/Abies_concolor_tw_02_su_co.png"
+    alpha_texture: "Abies_concolor_tw_02_su_co_alpha"
+    alpha_source: "textures/Abies_concolor_tw_02_su_co.png"
+    alpha_gltf: "baked into baseColorTexture alpha"
+    clearcoat_factor: 1.0
+    clearcoat_roughness: 0.8408964152537146
+    base_color_mapping:
+      method: "internal_fresnel_diffuse"
+      internal_reflectance: 0.5963457597077118
+      formula: "c * (1 - F) / (1 - F * c), blended with c by clearcoat_factor"
+      color_space: "linear RGB; texture RGB decoded from and re-encoded to sRGB"
+      gltf: "baked baseColorTexture"
+      approximation: "IOR 1.5 internal-reflection approximation applied to an IOR 1.333 coat; PBRT's rough coats darken their base more than a smooth coat of their own IOR, and the 1.5 value matches them more closely; PBRT spectral and angular layer scattering are not exact"
+      coat_ior: 1.333
+  -
+    name: "coateddiffuse_05_si3d_0027_leaf04_a_alpha_alpha"
+    pbrt: "coateddiffuse imagemap"
+    texture: "si3d_0027_leaf04_color"
+    roughness_mapping:
+      clearcoat:
+        source:
+          roughness: 0.5
+        remaproughness: true
+        alpha: [0.7071067811865476, 0.7071067811865476]
+        gltf_roughness: 0.8408964152537146
+    gltf: "image map converted to embedded PNG + KHR_materials_clearcoat"
+    source: "textures/si3d_0027_leaf04.png"
+    alpha_texture: "si3d_0027_leaf04_a_alpha"
+    alpha_source: "textures/si3d_0027_leaf04_a.png"
+    alpha_gltf: "baked into baseColorTexture alpha"
+    clearcoat_factor: 1.0
+    clearcoat_roughness: 0.8408964152537146
+    base_color_mapping:
+      method: "internal_fresnel_diffuse"
+      internal_reflectance: 0.5963457597077118
+      formula: "c * (1 - F) / (1 - F * c), blended with c by clearcoat_factor"
+      color_space: "linear RGB; texture RGB decoded from and re-encoded to sRGB"
+      gltf: "baked baseColorTexture"
+      approximation: "IOR 1.5 internal-reflection approximation applied to an IOR 1.333 coat; PBRT's rough coats darken their base more than a smooth coat of their own IOR, and the 1.5 value matches them more closely; PBRT spectral and angular layer scattering are not exact"
+      coat_ior: 1.333
+    displacement_texture: "si3d_0027_leaf04_rel_bump"
+    displacement_source: "textures/si3d_0027_leaf04_rel.png"
+    displacement_gltf: "metadata_only"
+  -
+    name: "coateddiffuse_06_si3d_0027_leaf03_a_alpha_alpha"
+    pbrt: "coateddiffuse imagemap"
+    texture: "si3d_0027_leaf03_color"
+    roughness_mapping:
+      clearcoat:
+        source:
+          roughness: 0.5
+        remaproughness: true
+        alpha: [0.7071067811865476, 0.7071067811865476]
+        gltf_roughness: 0.8408964152537146
+    gltf: "image map converted to embedded PNG + KHR_materials_clearcoat"
+    source: "textures/si3d_0027_leaf03.png"
+    alpha_texture: "si3d_0027_leaf03_a_alpha"
+    alpha_source: "textures/si3d_0027_leaf03_a.png"
+    alpha_gltf: "baked into baseColorTexture alpha"
+    clearcoat_factor: 1.0
+    clearcoat_roughness: 0.8408964152537146
+    base_color_mapping:
+      method: "internal_fresnel_diffuse"
+      internal_reflectance: 0.5963457597077118
+      formula: "c * (1 - F) / (1 - F * c), blended with c by clearcoat_factor"
+      color_space: "linear RGB; texture RGB decoded from and re-encoded to sRGB"
+      gltf: "baked baseColorTexture"
+      approximation: "IOR 1.5 internal-reflection approximation applied to an IOR 1.333 coat; PBRT's rough coats darken their base more than a smooth coat of their own IOR, and the 1.5 value matches them more closely; PBRT spectral and angular layer scattering are not exact"
+      coat_ior: 1.333
+    displacement_texture: "si3d_0027_leaf03_rel_bump"
+    displacement_source: "textures/si3d_0027_leaf03_rel.png"
+    displacement_gltf: "metadata_only"
+  -
+    name: "coateddiffuse_07_si3d_0027_leaf02_a_alpha_alpha"
+    pbrt: "coateddiffuse imagemap"
+    texture: "si3d_0027_leaf02_color"
+    roughness_mapping:
+      clearcoat:
+        source:
+          roughness: 0.5
+        remaproughness: true
+        alpha: [0.7071067811865476, 0.7071067811865476]
+        gltf_roughness: 0.8408964152537146
+    gltf: "image map converted to embedded PNG + KHR_materials_clearcoat"
+    source: "textures/si3d_0027_leaf02.png"
+    alpha_texture: "si3d_0027_leaf02_a_alpha"
+    alpha_source: "textures/si3d_0027_leaf02_a.png"
+    alpha_gltf: "baked into baseColorTexture alpha"
+    clearcoat_factor: 1.0
+    clearcoat_roughness: 0.8408964152537146
+    base_color_mapping:
+      method: "internal_fresnel_diffuse"
+      internal_reflectance: 0.5963457597077118
+      formula: "c * (1 - F) / (1 - F * c), blended with c by clearcoat_factor"
+      color_space: "linear RGB; texture RGB decoded from and re-encoded to sRGB"
+      gltf: "baked baseColorTexture"
+      approximation: "IOR 1.5 internal-reflection approximation applied to an IOR 1.333 coat; PBRT's rough coats darken their base more than a smooth coat of their own IOR, and the 1.5 value matches them more closely; PBRT spectral and angular layer scattering are not exact"
+      coat_ior: 1.333
+    displacement_texture: "si3d_0027_leaf02_rel_bump"
+    displacement_source: "textures/si3d_0027_leaf02_rel.png"
+    displacement_gltf: "metadata_only"
+  -
+    name: "coateddiffuse_08_si3d_0027_leaf01_a_alpha_alpha"
+    pbrt: "coateddiffuse imagemap"
+    texture: "si3d_0027_leaf01_color"
+    roughness_mapping:
+      clearcoat:
+        source:
+          roughness: 0.5
+        remaproughness: true
+        alpha: [0.7071067811865476, 0.7071067811865476]
+        gltf_roughness: 0.8408964152537146
+    gltf: "image map converted to embedded PNG + KHR_materials_clearcoat"
+    source: "textures/si3d_0027_leaf01.png"
+    alpha_texture: "si3d_0027_leaf01_a_alpha"
+    alpha_source: "textures/si3d_0027_leaf01_a.png"
+    alpha_gltf: "baked into baseColorTexture alpha"
+    clearcoat_factor: 1.0
+    clearcoat_roughness: 0.8408964152537146
+    base_color_mapping:
+      method: "internal_fresnel_diffuse"
+      internal_reflectance: 0.5963457597077118
+      formula: "c * (1 - F) / (1 - F * c), blended with c by clearcoat_factor"
+      color_space: "linear RGB; texture RGB decoded from and re-encoded to sRGB"
+      gltf: "baked baseColorTexture"
+      approximation: "IOR 1.5 internal-reflection approximation applied to an IOR 1.333 coat; PBRT's rough coats darken their base more than a smooth coat of their own IOR, and the 1.5 value matches them more closely; PBRT spectral and angular layer scattering are not exact"
+      coat_ior: 1.333
+    displacement_texture: "si3d_0027_leaf01_rel_bump"
+    displacement_source: "textures/si3d_0027_leaf01_rel.png"
+    displacement_gltf: "metadata_only"
+  -
+    name: "coateddiffuse_09"
+    pbrt: "coateddiffuse imagemap"
+    texture: "si3d_0027_branch01_color"
+    roughness_mapping:
+      clearcoat:
+        source:
+          roughness: 0.5
+        remaproughness: true
+        alpha: [0.7071067811865476, 0.7071067811865476]
+        gltf_roughness: 0.8408964152537146
+    gltf: "image map converted to embedded PNG + KHR_materials_clearcoat"
+    source: "textures/si3d_0027_branch01.png"
+    clearcoat_factor: 1.0
+    clearcoat_roughness: 0.8408964152537146
+    base_color_mapping:
+      method: "internal_fresnel_diffuse"
+      internal_reflectance: 0.5963457597077118
+      formula: "c * (1 - F) / (1 - F * c), blended with c by clearcoat_factor"
+      color_space: "linear RGB; texture RGB decoded from and re-encoded to sRGB"
+      gltf: "baked baseColorTexture"
+      approximation: "IOR 1.5 internal-reflection approximation applied to an IOR 1.333 coat; PBRT's rough coats darken their base more than a smooth coat of their own IOR, and the 1.5 value matches them more closely; PBRT spectral and angular layer scattering are not exact"
+      coat_ior: 1.333
+    displacement_texture: "si3d_0027_branch01_bump"
+    displacement_source: "textures/si3d_0027_branch01.png"
+    displacement_gltf: "metadata_only"
+  -
+    name: "coateddiffuse_10"
+    pbrt: "coateddiffuse imagemap"
+    texture: "si3d_0027_flower03_color"
+    roughness_mapping:
+      clearcoat:
+        source:
+          roughness: 0.5
+        remaproughness: true
+        alpha: [0.7071067811865476, 0.7071067811865476]
+        gltf_roughness: 0.8408964152537146
+    gltf: "image map converted to embedded PNG + KHR_materials_clearcoat"
+    source: "textures/si3d_0027_flower03.png"
+    clearcoat_factor: 1.0
+    clearcoat_roughness: 0.8408964152537146
+    base_color_mapping:
+      method: "internal_fresnel_diffuse"
+      internal_reflectance: 0.5963457597077118
+      formula: "c * (1 - F) / (1 - F * c), blended with c by clearcoat_factor"
+      color_space: "linear RGB; texture RGB decoded from and re-encoded to sRGB"
+      gltf: "baked baseColorTexture"
+      approximation: "IOR 1.5 internal-reflection approximation applied to an IOR 1.333 coat; PBRT's rough coats darken their base more than a smooth coat of their own IOR, and the 1.5 value matches them more closely; PBRT spectral and angular layer scattering are not exact"
+      coat_ior: 1.333
+    displacement_texture: "si3d_0027_flower03_bump"
+    displacement_source: "textures/si3d_0027_flower03.png"
+    displacement_gltf: "metadata_only"
+  -
+    name: "diffusetransmission_11_si3d_0027_flower02_a_alpha_alpha"
+    pbrt: "diffusetransmission imagemap"
+    texture: "si3d_0027_flower02_color"
+    gltf: "image map converted to embedded PNG"
+    source: "textures/si3d_0027_flower02.png"
+    alpha_texture: "si3d_0027_flower02_a_alpha"
+    alpha_source: "textures/si3d_0027_flower02_a.png"
+    alpha_gltf: "baked into baseColorTexture alpha"
+    transmittance_texture: "si3d_0027_flower02_color"
+    transmittance_source: "textures/si3d_0027_flower02.png"
+    transmittance_gltf: "KHR_materials_diffuse_transmission"
+    scale: 0.8
+    diffuse_transmission:
+      gltf: "KHR_materials_diffuse_transmission in extended; reflected lobe only in core"
+      factor: 0.5
+      core_base_color_factor: 0.5
+      extended_color_factor: 1.0
+      texture_gain: 1.6
+      clipped_texel_fraction:
+        reflectance: 0.0
+      clipping_metric: "Largest single-channel fraction above 1 after texture gain, before splitting the lobes."
+    displacement_texture: "si3d_0027_flower02_bump"
+    displacement_source: "textures/si3d_0027_flower02.png"
+    displacement_gltf: "metadata_only"
+  -
+    name: "coateddiffuse_12"
+    pbrt: "coateddiffuse imagemap"
+    texture: "si3d_0027_flower01_color"
+    roughness_mapping:
+      clearcoat:
+        source:
+          roughness: 0.5
+        remaproughness: true
+        alpha: [0.7071067811865476, 0.7071067811865476]
+        gltf_roughness: 0.8408964152537146
+    gltf: "image map converted to embedded PNG + KHR_materials_clearcoat"
+    source: "textures/si3d_0027_flower01.png"
+    clearcoat_factor: 1.0
+    clearcoat_roughness: 0.8408964152537146
+    base_color_mapping:
+      method: "internal_fresnel_diffuse"
+      internal_reflectance: 0.5963457597077118
+      formula: "c * (1 - F) / (1 - F * c), blended with c by clearcoat_factor"
+      color_space: "linear RGB; texture RGB decoded from and re-encoded to sRGB"
+      gltf: "baked baseColorTexture"
+      approximation: "IOR 1.5 internal-reflection approximation applied to an IOR 1.333 coat; PBRT's rough coats darken their base more than a smooth coat of their own IOR, and the 1.5 value matches them more closely; PBRT spectral and angular layer scattering are not exact"
+      coat_ior: 1.333
+    displacement_texture: "si3d_0027_flower01_rel_bump"
+    displacement_source: "textures/si3d_0027_flower01_rel.png"
+    displacement_gltf: "metadata_only"
+  -
+    name: "coateddiffuse_13"
+    pbrt: "coateddiffuse imagemap"
+    texture: "meadow_grass1_branch1_color"
+    roughness_mapping:
+      clearcoat:
+        source:
+          roughness: 0.5
+        remaproughness: true
+        alpha: [0.7071067811865476, 0.7071067811865476]
+        gltf_roughness: 0.8408964152537146
+    gltf: "image map converted to embedded PNG + KHR_materials_clearcoat"
+    source: "textures/meadow_grass1_branch1.png"
+    clearcoat_factor: 1.0
+    clearcoat_roughness: 0.8408964152537146
+    base_color_mapping:
+      method: "internal_fresnel_diffuse"
+      internal_reflectance: 0.5963457597077118
+      formula: "c * (1 - F) / (1 - F * c), blended with c by clearcoat_factor"
+      color_space: "linear RGB; texture RGB decoded from and re-encoded to sRGB"
+      gltf: "baked baseColorTexture"
+      approximation: "IOR 1.5 internal-reflection approximation applied to an IOR 1.333 coat; PBRT's rough coats darken their base more than a smooth coat of their own IOR, and the 1.5 value matches them more closely; PBRT spectral and angular layer scattering are not exact"
+      coat_ior: 1.333
+    displacement_texture: "meadow_grass1_branch1_rel_bump"
+    displacement_source: "textures/meadow_grass1_branch1_rel.png"
+    displacement_gltf: "metadata_only"
+  -
+    name: "coateddiffuse_14_Leucanthemum_vulgare_leaf01_a_alpha_alpha"
+    pbrt: "coateddiffuse imagemap"
+    texture: "Leucanthemum_vulgare_leaf01_color"
+    roughness_mapping:
+      clearcoat:
+        source:
+          roughness: 0.5
+        remaproughness: true
+        alpha: [0.7071067811865476, 0.7071067811865476]
+        gltf_roughness: 0.8408964152537146
+    gltf: "image map converted to embedded PNG + KHR_materials_clearcoat"
+    source: "textures/Leucanthemum_vulgare_leaf01.png"
+    alpha_texture: "Leucanthemum_vulgare_leaf01_a_alpha"
+    alpha_source: "textures/Leucanthemum_vulgare_leaf01_a.png"
+    alpha_gltf: "baked into baseColorTexture alpha"
+    clearcoat_factor: 1.0
+    clearcoat_roughness: 0.8408964152537146
+    base_color_mapping:
+      method: "internal_fresnel_diffuse"
+      internal_reflectance: 0.5963457597077118
+      formula: "c * (1 - F) / (1 - F * c), blended with c by clearcoat_factor"
+      color_space: "linear RGB; texture RGB decoded from and re-encoded to sRGB"
+      gltf: "baked baseColorTexture"
+      approximation: "IOR 1.5 internal-reflection approximation applied to an IOR 1.333 coat; PBRT's rough coats darken their base more than a smooth coat of their own IOR, and the 1.5 value matches them more closely; PBRT spectral and angular layer scattering are not exact"
+      coat_ior: 1.333
+    displacement_texture: "Leucanthemum_vulgare_leaf01_bump"
+    displacement_source: "textures/Leucanthemum_vulgare_leaf01.png"
+    displacement_gltf: "metadata_only"
+  -
+    name: "coateddiffuse_15_Leucanthemum_vulgare_leaf02_a_alpha_alpha"
+    pbrt: "coateddiffuse imagemap"
+    texture: "Leucanthemum_vulgare_leaf02_color"
+    roughness_mapping:
+      clearcoat:
+        source:
+          roughness: 0.5
+        remaproughness: true
+        alpha: [0.7071067811865476, 0.7071067811865476]
+        gltf_roughness: 0.8408964152537146
+    gltf: "image map converted to embedded PNG + KHR_materials_clearcoat"
+    source: "textures/Leucanthemum_vulgare_leaf02.png"
+    alpha_texture: "Leucanthemum_vulgare_leaf02_a_alpha"
+    alpha_source: "textures/Leucanthemum_vulgare_leaf02_a.png"
+    alpha_gltf: "baked into baseColorTexture alpha"
+    clearcoat_factor: 1.0
+    clearcoat_roughness: 0.8408964152537146
+    base_color_mapping:
+      method: "internal_fresnel_diffuse"
+      internal_reflectance: 0.5963457597077118
+      formula: "c * (1 - F) / (1 - F * c), blended with c by clearcoat_factor"
+      color_space: "linear RGB; texture RGB decoded from and re-encoded to sRGB"
+      gltf: "baked baseColorTexture"
+      approximation: "IOR 1.5 internal-reflection approximation applied to an IOR 1.333 coat; PBRT's rough coats darken their base more than a smooth coat of their own IOR, and the 1.5 value matches them more closely; PBRT spectral and angular layer scattering are not exact"
+      coat_ior: 1.333
+    displacement_texture: "Leucanthemum_vulgare_leaf02_bump"
+    displacement_source: "textures/Leucanthemum_vulgare_leaf02.png"
+    displacement_gltf: "metadata_only"
+  -
+    name: "coateddiffuse_16"
+    pbrt: "coateddiffuse imagemap"
+    texture: "Leucanthemum_vulgare_center01_color"
+    roughness_mapping:
+      clearcoat:
+        source:
+          roughness: 0.5
+        remaproughness: true
+        alpha: [0.7071067811865476, 0.7071067811865476]
+        gltf_roughness: 0.8408964152537146
+    gltf: "image map converted to embedded PNG + KHR_materials_clearcoat"
+    source: "textures/Leucanthemum_vulgare_center01.png"
+    clearcoat_factor: 1.0
+    clearcoat_roughness: 0.8408964152537146
+    base_color_mapping:
+      method: "internal_fresnel_diffuse"
+      internal_reflectance: 0.5963457597077118
+      formula: "c * (1 - F) / (1 - F * c), blended with c by clearcoat_factor"
+      color_space: "linear RGB; texture RGB decoded from and re-encoded to sRGB"
+      gltf: "baked baseColorTexture"
+      approximation: "IOR 1.5 internal-reflection approximation applied to an IOR 1.333 coat; PBRT's rough coats darken their base more than a smooth coat of their own IOR, and the 1.5 value matches them more closely; PBRT spectral and angular layer scattering are not exact"
+      coat_ior: 1.333
+    displacement_texture: "Leucanthemum_vulgare_center01_bump"
+    displacement_source: "textures/Leucanthemum_vulgare_center01.png"
+    displacement_gltf: "metadata_only"
+  -
+    name: "coateddiffuse_17_Leucanthemum_vulgare_calyx01_a_alpha_alpha"
+    pbrt: "coateddiffuse imagemap"
+    texture: "Leucanthemum_vulgare_calyx01_color"
+    roughness_mapping:
+      clearcoat:
+        source:
+          roughness: 0.5
+        remaproughness: true
+        alpha: [0.7071067811865476, 0.7071067811865476]
+        gltf_roughness: 0.8408964152537146
+    gltf: "image map converted to embedded PNG + KHR_materials_clearcoat"
+    source: "textures/Leucanthemum_vulgare_calyx01.png"
+    alpha_texture: "Leucanthemum_vulgare_calyx01_a_alpha"
+    alpha_source: "textures/Leucanthemum_vulgare_calyx01_a.png"
+    alpha_gltf: "baked into baseColorTexture alpha"
+    clearcoat_factor: 1.0
+    clearcoat_roughness: 0.8408964152537146
+    base_color_mapping:
+      method: "internal_fresnel_diffuse"
+      internal_reflectance: 0.5963457597077118
+      formula: "c * (1 - F) / (1 - F * c), blended with c by clearcoat_factor"
+      color_space: "linear RGB; texture RGB decoded from and re-encoded to sRGB"
+      gltf: "baked baseColorTexture"
+      approximation: "IOR 1.5 internal-reflection approximation applied to an IOR 1.333 coat; PBRT's rough coats darken their base more than a smooth coat of their own IOR, and the 1.5 value matches them more closely; PBRT spectral and angular layer scattering are not exact"
+      coat_ior: 1.333
+    displacement_texture: "Leucanthemum_vulgare_calyx01_bump"
+    displacement_source: "textures/Leucanthemum_vulgare_calyx01.png"
+    displacement_gltf: "metadata_only"
+  -
+    name: "coateddiffuse_18_Leucanthemum_vulgare_petal04_a_alpha_alpha"
+    pbrt: "coateddiffuse imagemap"
+    texture: "Leucanthemum_vulgare_petal04_color"
+    roughness_mapping:
+      clearcoat:
+        source:
+          roughness: 0.5
+        remaproughness: true
+        alpha: [0.7071067811865476, 0.7071067811865476]
+        gltf_roughness: 0.8408964152537146
+    gltf: "image map converted to embedded PNG + KHR_materials_clearcoat"
+    source: "textures/Leucanthemum_vulgare_petal04.png"
+    alpha_texture: "Leucanthemum_vulgare_petal04_a_alpha"
+    alpha_source: "textures/Leucanthemum_vulgare_petal04_a.png"
+    alpha_gltf: "baked into baseColorTexture alpha"
+    clearcoat_factor: 1.0
+    clearcoat_roughness: 0.8408964152537146
+    base_color_mapping:
+      method: "internal_fresnel_diffuse"
+      internal_reflectance: 0.5963457597077118
+      formula: "c * (1 - F) / (1 - F * c), blended with c by clearcoat_factor"
+      color_space: "linear RGB; texture RGB decoded from and re-encoded to sRGB"
+      gltf: "baked baseColorTexture"
+      approximation: "IOR 1.5 internal-reflection approximation applied to an IOR 1.333 coat; PBRT's rough coats darken their base more than a smooth coat of their own IOR, and the 1.5 value matches them more closely; PBRT spectral and angular layer scattering are not exact"
+      coat_ior: 1.333
+  -
+    name: "coateddiffuse_19_Leucanthemum_vulgare_petal03_a_alpha_alpha"
+    pbrt: "coateddiffuse imagemap"
+    texture: "Leucanthemum_vulgare_petal03_color"
+    roughness_mapping:
+      clearcoat:
+        source:
+          roughness: 0.5
+        remaproughness: true
+        alpha: [0.7071067811865476, 0.7071067811865476]
+        gltf_roughness: 0.8408964152537146
+    gltf: "image map converted to embedded PNG + KHR_materials_clearcoat"
+    source: "textures/Leucanthemum_vulgare_petal03.png"
+    alpha_texture: "Leucanthemum_vulgare_petal03_a_alpha"
+    alpha_source: "textures/Leucanthemum_vulgare_petal03_a.png"
+    alpha_gltf: "baked into baseColorTexture alpha"
+    clearcoat_factor: 1.0
+    clearcoat_roughness: 0.8408964152537146
+    base_color_mapping:
+      method: "internal_fresnel_diffuse"
+      internal_reflectance: 0.5963457597077118
+      formula: "c * (1 - F) / (1 - F * c), blended with c by clearcoat_factor"
+      color_space: "linear RGB; texture RGB decoded from and re-encoded to sRGB"
+      gltf: "baked baseColorTexture"
+      approximation: "IOR 1.5 internal-reflection approximation applied to an IOR 1.333 coat; PBRT's rough coats darken their base more than a smooth coat of their own IOR, and the 1.5 value matches them more closely; PBRT spectral and angular layer scattering are not exact"
+      coat_ior: 1.333
+  -
+    name: "coateddiffuse_20_Leucanthemum_vulgare_petal02_a_alpha_alpha"
+    pbrt: "coateddiffuse imagemap"
+    texture: "Leucanthemum_vulgare_petal02_color"
+    roughness_mapping:
+      clearcoat:
+        source:
+          roughness: 0.5
+        remaproughness: true
+        alpha: [0.7071067811865476, 0.7071067811865476]
+        gltf_roughness: 0.8408964152537146
+    gltf: "image map converted to embedded PNG + KHR_materials_clearcoat"
+    source: "textures/Leucanthemum_vulgare_petal02.png"
+    alpha_texture: "Leucanthemum_vulgare_petal02_a_alpha"
+    alpha_source: "textures/Leucanthemum_vulgare_petal02_a.png"
+    alpha_gltf: "baked into baseColorTexture alpha"
+    clearcoat_factor: 1.0
+    clearcoat_roughness: 0.8408964152537146
+    base_color_mapping:
+      method: "internal_fresnel_diffuse"
+      internal_reflectance: 0.5963457597077118
+      formula: "c * (1 - F) / (1 - F * c), blended with c by clearcoat_factor"
+      color_space: "linear RGB; texture RGB decoded from and re-encoded to sRGB"
+      gltf: "baked baseColorTexture"
+      approximation: "IOR 1.5 internal-reflection approximation applied to an IOR 1.333 coat; PBRT's rough coats darken their base more than a smooth coat of their own IOR, and the 1.5 value matches them more closely; PBRT spectral and angular layer scattering are not exact"
+      coat_ior: 1.333
+  -
+    name: "coateddiffuse_21_Leucanthemum_vulgare_petal01_a_alpha_alpha"
+    pbrt: "coateddiffuse imagemap"
+    texture: "Leucanthemum_vulgare_petal01_color"
+    roughness_mapping:
+      clearcoat:
+        source:
+          roughness: 0.5
+        remaproughness: true
+        alpha: [0.7071067811865476, 0.7071067811865476]
+        gltf_roughness: 0.8408964152537146
+    gltf: "image map converted to embedded PNG + KHR_materials_clearcoat"
+    source: "textures/Leucanthemum_vulgare_petal01.png"
+    alpha_texture: "Leucanthemum_vulgare_petal01_a_alpha"
+    alpha_source: "textures/Leucanthemum_vulgare_petal01_a.png"
+    alpha_gltf: "baked into baseColorTexture alpha"
+    clearcoat_factor: 1.0
+    clearcoat_roughness: 0.8408964152537146
+    base_color_mapping:
+      method: "internal_fresnel_diffuse"
+      internal_reflectance: 0.5963457597077118
+      formula: "c * (1 - F) / (1 - F * c), blended with c by clearcoat_factor"
+      color_space: "linear RGB; texture RGB decoded from and re-encoded to sRGB"
+      gltf: "baked baseColorTexture"
+      approximation: "IOR 1.5 internal-reflection approximation applied to an IOR 1.333 coat; PBRT's rough coats darken their base more than a smooth coat of their own IOR, and the 1.5 value matches them more closely; PBRT spectral and angular layer scattering are not exact"
+      coat_ior: 1.333
+  -
+    name: "coateddiffuse_22"
+    pbrt: "coateddiffuse imagemap"
+    texture: "meadow_grass2_branch1_color"
+    roughness_mapping:
+      clearcoat:
+        source:
+          roughness: 0.5
+        remaproughness: true
+        alpha: [0.7071067811865476, 0.7071067811865476]
+        gltf_roughness: 0.8408964152537146
+    gltf: "image map converted to embedded PNG + KHR_materials_clearcoat"
+    source: "textures/meadow_grass2_branch1.png"
+    clearcoat_factor: 1.0
+    clearcoat_roughness: 0.8408964152537146
+    base_color_mapping:
+      method: "internal_fresnel_diffuse"
+      internal_reflectance: 0.5963457597077118
+      formula: "c * (1 - F) / (1 - F * c), blended with c by clearcoat_factor"
+      color_space: "linear RGB; texture RGB decoded from and re-encoded to sRGB"
+      gltf: "baked baseColorTexture"
+      approximation: "IOR 1.5 internal-reflection approximation applied to an IOR 1.333 coat; PBRT's rough coats darken their base more than a smooth coat of their own IOR, and the 1.5 value matches them more closely; PBRT spectral and angular layer scattering are not exact"
+      coat_ior: 1.333
+  -
+    name: "diffusetransmission_23_meadow_grass2_blos1b_alpha_alpha"
+    pbrt: "diffusetransmission imagemap"
+    texture: "meadow_grass2_blos1b_color"
+    gltf: "image map converted to embedded PNG"
+    source: "textures/meadow_grass2_blos1b.png"
+    alpha_texture: "meadow_grass2_blos1b_alpha"
+    alpha_source: "textures/meadow_grass2_blos1b.png"
+    alpha_gltf: "baked into baseColorTexture alpha"
+    transmittance_texture: "meadow_grass2_blos1b_color"
+    transmittance_source: "textures/meadow_grass2_blos1b.png"
+    transmittance_gltf: "KHR_materials_diffuse_transmission"
+    scale: 0.8
+    diffuse_transmission:
+      gltf: "KHR_materials_diffuse_transmission in extended; reflected lobe only in core"
+      factor: 0.5
+      core_base_color_factor: 0.5
+      extended_color_factor: 1.0
+      texture_gain: 1.6
+      clipped_texel_fraction:
+        reflectance: 0.00030517578125
+      clipping_metric: "Largest single-channel fraction above 1 after texture gain, before splitting the lobes."
+  -
+    name: "diffusetransmission_24_meadow_grass2_leaf1_alpha_alpha"
+    pbrt: "diffusetransmission imagemap"
+    texture: "meadow_grass2_leaf1_color"
+    gltf: "image map converted to embedded PNG"
+    source: "textures/meadow_grass2_leaf1.png"
+    alpha_texture: "meadow_grass2_leaf1_alpha"
+    alpha_source: "textures/meadow_grass2_leaf1.png"
+    alpha_gltf: "baked into baseColorTexture alpha"
+    transmittance_texture: "meadow_grass2_leaf1_color"
+    transmittance_source: "textures/meadow_grass2_leaf1.png"
+    transmittance_gltf: "KHR_materials_diffuse_transmission"
+    scale: 0.8
+    diffuse_transmission:
+      gltf: "KHR_materials_diffuse_transmission in extended; reflected lobe only in core"
+      factor: 0.5
+      core_base_color_factor: 0.5
+      extended_color_factor: 1.0
+      texture_gain: 1.6
+      clipped_texel_fraction:
+        reflectance: 0.0
+      clipping_metric: "Largest single-channel fraction above 1 after texture gain, before splitting the lobes."
+  -
+    name: "coateddiffuse_25_meadow_weed1_a_alpha_alpha"
+    pbrt: "coateddiffuse imagemap"
+    texture: "meadow_weed1_color"
+    roughness_mapping:
+      clearcoat:
+        source:
+          roughness: 0.5
+        remaproughness: true
+        alpha: [0.7071067811865476, 0.7071067811865476]
+        gltf_roughness: 0.8408964152537146
+    gltf: "image map converted to embedded PNG + KHR_materials_clearcoat"
+    source: "textures/meadow_weed1.png"
+    alpha_texture: "meadow_weed1_a_alpha"
+    alpha_source: "textures/meadow_weed1_a.png"
+    alpha_gltf: "baked into baseColorTexture alpha"
+    clearcoat_factor: 1.0
+    clearcoat_roughness: 0.8408964152537146
+    base_color_mapping:
+      method: "internal_fresnel_diffuse"
+      internal_reflectance: 0.5963457597077118
+      formula: "c * (1 - F) / (1 - F * c), blended with c by clearcoat_factor"
+      color_space: "linear RGB; texture RGB decoded from and re-encoded to sRGB"
+      gltf: "baked baseColorTexture"
+      approximation: "IOR 1.5 internal-reflection approximation applied to an IOR 1.333 coat; PBRT's rough coats darken their base more than a smooth coat of their own IOR, and the 1.5 value matches them more closely; PBRT spectral and angular layer scattering are not exact"
+      coat_ior: 1.333
+    displacement_texture: "meadow_weed1_bump"
+    displacement_source: "textures/meadow_weed1.png"
+    displacement_gltf: "metadata_only"
+  -
+    name: "coateddiffuse_26_meadow_weed2_alpha_alpha"
+    pbrt: "coateddiffuse imagemap"
+    texture: "meadow_weed2_color"
+    roughness_mapping:
+      clearcoat:
+        source:
+          roughness: 0.5
+        remaproughness: true
+        alpha: [0.7071067811865476, 0.7071067811865476]
+        gltf_roughness: 0.8408964152537146
+    gltf: "image map converted to embedded PNG + KHR_materials_clearcoat"
+    source: "textures/meadow_weed2.png"
+    alpha_texture: "meadow_weed2_alpha"
+    alpha_source: "textures/meadow_weed2.png"
+    alpha_gltf: "baked into baseColorTexture alpha"
+    clearcoat_factor: 1.0
+    clearcoat_roughness: 0.8408964152537146
+    base_color_mapping:
+      method: "internal_fresnel_diffuse"
+      internal_reflectance: 0.5963457597077118
+      formula: "c * (1 - F) / (1 - F * c), blended with c by clearcoat_factor"
+      color_space: "linear RGB; texture RGB decoded from and re-encoded to sRGB"
+      gltf: "baked baseColorTexture"
+      approximation: "IOR 1.5 internal-reflection approximation applied to an IOR 1.333 coat; PBRT's rough coats darken their base more than a smooth coat of their own IOR, and the 1.5 value matches them more closely; PBRT spectral and angular layer scattering are not exact"
+      coat_ior: 1.333
+    displacement_texture: "meadow_weed2_sp_bump"
+    displacement_source: "textures/meadow_weed2_sp.png"
+    displacement_gltf: "metadata_only"
+  -
+    name: "coateddiffuse_27_meadow_oldgrass01_alpha_alpha"
+    pbrt: "coateddiffuse imagemap"
+    texture: "meadow_oldgrass01_color"
+    roughness_mapping:
+      clearcoat:
+        source:
+          roughness: 0.5
+        remaproughness: true
+        alpha: [0.7071067811865476, 0.7071067811865476]
+        gltf_roughness: 0.8408964152537146
+    gltf: "image map converted to embedded PNG + KHR_materials_clearcoat"
+    source: "textures/meadow_oldgrass01.png"
+    alpha_texture: "meadow_oldgrass01_alpha"
+    alpha_source: "textures/meadow_oldgrass01.png"
+    alpha_gltf: "baked into baseColorTexture alpha"
+    clearcoat_factor: 1.0
+    clearcoat_roughness: 0.8408964152537146
+    base_color_mapping:
+      method: "internal_fresnel_diffuse"
+      internal_reflectance: 0.5963457597077118
+      formula: "c * (1 - F) / (1 - F * c), blended with c by clearcoat_factor"
+      color_space: "linear RGB; texture RGB decoded from and re-encoded to sRGB"
+      gltf: "baked baseColorTexture"
+      approximation: "IOR 1.5 internal-reflection approximation applied to an IOR 1.333 coat; PBRT's rough coats darken their base more than a smooth coat of their own IOR, and the 1.5 value matches them more closely; PBRT spectral and angular layer scattering are not exact"
+      coat_ior: 1.333
+  -
+    name: "coateddiffuse_28"
+    pbrt: "coateddiffuse imagemap"
+    texture: "vetch_stalk_color"
+    roughness_mapping:
+      clearcoat:
+        source:
+          roughness: 0.5
+        remaproughness: true
+        alpha: [0.7071067811865476, 0.7071067811865476]
+        gltf_roughness: 0.8408964152537146
+    gltf: "image map converted to embedded PNG + KHR_materials_clearcoat"
+    source: "textures/vetch_stalk.png"
+    clearcoat_factor: 1.0
+    clearcoat_roughness: 0.8408964152537146
+    base_color_mapping:
+      method: "internal_fresnel_diffuse"
+      internal_reflectance: 0.5963457597077118
+      formula: "c * (1 - F) / (1 - F * c), blended with c by clearcoat_factor"
+      color_space: "linear RGB; texture RGB decoded from and re-encoded to sRGB"
+      gltf: "baked baseColorTexture"
+      approximation: "IOR 1.5 internal-reflection approximation applied to an IOR 1.333 coat; PBRT's rough coats darken their base more than a smooth coat of their own IOR, and the 1.5 value matches them more closely; PBRT spectral and angular layer scattering are not exact"
+      coat_ior: 1.333
+    displacement_texture: "vetch_stalk_bump"
+    displacement_source: "textures/vetch_stalk.png"
+    displacement_gltf: "metadata_only"
+  -
+    name: "diffusetransmission_29_vetch_leaf1_alpha_alpha"
+    pbrt: "diffusetransmission imagemap"
+    texture: "vetch_leaf1_color"
+    gltf: "image map converted to embedded PNG"
+    source: "textures/vetch_leaf1.png"
+    alpha_texture: "vetch_leaf1_alpha"
+    alpha_source: "textures/vetch_leaf1.png"
+    alpha_gltf: "baked into baseColorTexture alpha"
+    transmittance_texture: "vetch_leaf1_color"
+    transmittance_source: "textures/vetch_leaf1.png"
+    transmittance_gltf: "KHR_materials_diffuse_transmission"
+    scale: 0.8
+    diffuse_transmission:
+      gltf: "KHR_materials_diffuse_transmission in extended; reflected lobe only in core"
+      factor: 0.5
+      core_base_color_factor: 0.5
+      extended_color_factor: 1.0
+      texture_gain: 1.6
+      clipped_texel_fraction:
+        reflectance: 0.0
+      clipping_metric: "Largest single-channel fraction above 1 after texture gain, before splitting the lobes."
+    displacement_texture: "vetch_leaf1_alpha"
+    displacement_source: "textures/vetch_leaf1.png"
+    displacement_gltf: "metadata_only"
+  -
+    name: "diffusetransmission_30_vetch_leaf2_alpha_alpha"
+    pbrt: "diffusetransmission imagemap"
+    texture: "vetch_leaf2_color"
+    gltf: "image map converted to embedded PNG"
+    source: "textures/vetch_leaf2.png"
+    alpha_texture: "vetch_leaf2_alpha"
+    alpha_source: "textures/vetch_leaf2.png"
+    alpha_gltf: "baked into baseColorTexture alpha"
+    transmittance_texture: "vetch_leaf2_color"
+    transmittance_source: "textures/vetch_leaf2.png"
+    transmittance_gltf: "KHR_materials_diffuse_transmission"
+    scale: 0.8
+    diffuse_transmission:
+      gltf: "KHR_materials_diffuse_transmission in extended; reflected lobe only in core"
+      factor: 0.5
+      core_base_color_factor: 0.5
+      extended_color_factor: 1.0
+      texture_gain: 1.6
+      clipped_texel_fraction:
+        reflectance: 0.0
+      clipping_metric: "Largest single-channel fraction above 1 after texture gain, before splitting the lobes."
+    displacement_texture: "vetch_leaf2_alpha"
+    displacement_source: "textures/vetch_leaf2.png"
+    displacement_gltf: "metadata_only"
+  -
+    name: "diffusetransmission_31_vetch_leaf3_alpha_alpha"
+    pbrt: "diffusetransmission imagemap"
+    texture: "vetch_leaf3_color"
+    gltf: "image map converted to embedded PNG"
+    source: "textures/vetch_leaf3.png"
+    alpha_texture: "vetch_leaf3_alpha"
+    alpha_source: "textures/vetch_leaf3.png"
+    alpha_gltf: "baked into baseColorTexture alpha"
+    transmittance_texture: "vetch_leaf3_color"
+    transmittance_source: "textures/vetch_leaf3.png"
+    transmittance_gltf: "KHR_materials_diffuse_transmission"
+    scale: 0.8
+    diffuse_transmission:
+      gltf: "KHR_materials_diffuse_transmission in extended; reflected lobe only in core"
+      factor: 0.5
+      core_base_color_factor: 0.5
+      extended_color_factor: 1.0
+      texture_gain: 1.6
+      clipped_texel_fraction:
+        reflectance: 0.0
+      clipping_metric: "Largest single-channel fraction above 1 after texture gain, before splitting the lobes."
+    displacement_texture: "vetch_leaf3_alpha"
+    displacement_source: "textures/vetch_leaf3.png"
+    displacement_gltf: "metadata_only"
+  -
+    name: "diffusetransmission_32_vetch_leaf4_alpha_alpha"
+    pbrt: "diffusetransmission imagemap"
+    texture: "vetch_leaf4_color"
+    gltf: "image map converted to embedded PNG"
+    source: "textures/vetch_leaf4.png"
+    alpha_texture: "vetch_leaf4_alpha"
+    alpha_source: "textures/vetch_leaf4.png"
+    alpha_gltf: "baked into baseColorTexture alpha"
+    transmittance_texture: "vetch_leaf4_color"
+    transmittance_source: "textures/vetch_leaf4.png"
+    transmittance_gltf: "KHR_materials_diffuse_transmission"
+    scale: 0.8
+    diffuse_transmission:
+      gltf: "KHR_materials_diffuse_transmission in extended; reflected lobe only in core"
+      factor: 0.5
+      core_base_color_factor: 0.5
+      extended_color_factor: 1.0
+      texture_gain: 1.6
+      clipped_texel_fraction:
+        reflectance: 0.0
+      clipping_metric: "Largest single-channel fraction above 1 after texture gain, before splitting the lobes."
+    displacement_texture: "vetch_leaf4_alpha"
+    displacement_source: "textures/vetch_leaf4.png"
+    displacement_gltf: "metadata_only"
+  -
+    name: "diffusetransmission_33_vetch_calyx_alpha_alpha"
+    pbrt: "diffusetransmission imagemap"
+    texture: "vetch_calyx_color"
+    gltf: "image map converted to embedded PNG"
+    source: "textures/vetch_calyx.png"
+    alpha_texture: "vetch_calyx_alpha"
+    alpha_source: "textures/vetch_calyx.png"
+    alpha_gltf: "baked into baseColorTexture alpha"
+    transmittance_texture: "vetch_calyx_color"
+    transmittance_source: "textures/vetch_calyx.png"
+    transmittance_gltf: "KHR_materials_diffuse_transmission"
+    scale: 0.8
+    diffuse_transmission:
+      gltf: "KHR_materials_diffuse_transmission in extended; reflected lobe only in core"
+      factor: 0.5
+      core_base_color_factor: 0.5
+      extended_color_factor: 1.0
+      texture_gain: 1.6
+      clipped_texel_fraction:
+        reflectance: 3.787878787878788e-05
+      clipping_metric: "Largest single-channel fraction above 1 after texture gain, before splitting the lobes."
+    displacement_texture: "vetch_calyx_alpha"
+    displacement_source: "textures/vetch_calyx.png"
+    displacement_gltf: "metadata_only"
+  -
+    name: "diffusetransmission_34_vetch_petal_alpha_alpha"
+    pbrt: "diffusetransmission imagemap"
+    texture: "vetch_petal_color"
+    gltf: "image map converted to embedded PNG"
+    source: "textures/vetch_petal.png"
+    alpha_texture: "vetch_petal_alpha"
+    alpha_source: "textures/vetch_petal.png"
+    alpha_gltf: "baked into baseColorTexture alpha"
+    transmittance_texture: "vetch_petal_color"
+    transmittance_source: "textures/vetch_petal.png"
+    transmittance_gltf: "KHR_materials_diffuse_transmission"
+    scale: 0.8
+    diffuse_transmission:
+      gltf: "KHR_materials_diffuse_transmission in extended; reflected lobe only in core"
+      factor: 0.5
+      core_base_color_factor: 0.5
+      extended_color_factor: 1.0
+      texture_gain: 1.6
+      clipped_texel_fraction:
+        reflectance: 0.0
+      clipping_metric: "Largest single-channel fraction above 1 after texture gain, before splitting the lobes."
+    displacement_texture: "vetch_petal_alpha"
+    displacement_source: "textures/vetch_petal.png"
+    displacement_gltf: "metadata_only"
+  -
+    name: "diffusetransmission_35"
+    pbrt: "diffusetransmission imagemap"
+    texture: "vetch_fruit_color"
+    gltf: "image map converted to embedded PNG"
+    source: "textures/vetch_fruit.png"
+    transmittance_texture: "vetch_fruit_color"
+    transmittance_source: "textures/vetch_fruit.png"
+    transmittance_gltf: "KHR_materials_diffuse_transmission"
+    scale: 0.8
+    diffuse_transmission:
+      gltf: "KHR_materials_diffuse_transmission in extended; reflected lobe only in core"
+      factor: 0.5
+      core_base_color_factor: 0.5
+      extended_color_factor: 1.0
+      texture_gain: 1.6
+      clipped_texel_fraction:
+        reflectance: 0.0
+      clipping_metric: "Largest single-channel fraction above 1 after texture gain, before splitting the lobes."
+    displacement_texture: "vetch_fruit_rel_bump"
+    displacement_source: "textures/vetch_fruit_rel.png"
+    displacement_gltf: "metadata_only"
+  -
+    name: "diffusetransmission_36_si3d_0036_leaf1_a_alpha_alpha"
+    pbrt: "diffusetransmission imagemap"
+    texture: "si3d_0036_leaf1_color"
+    gltf: "image map converted to embedded PNG"
+    source: "textures/si3d_0036_leaf1.png"
+    alpha_texture: "si3d_0036_leaf1_a_alpha"
+    alpha_source: "textures/si3d_0036_leaf1_a.png"
+    alpha_gltf: "baked into baseColorTexture alpha"
+    transmittance_texture: "si3d_0036_leaf1_color"
+    transmittance_source: "textures/si3d_0036_leaf1.png"
+    transmittance_gltf: "KHR_materials_diffuse_transmission"
+    scale: 0.8
+    diffuse_transmission:
+      gltf: "KHR_materials_diffuse_transmission in extended; reflected lobe only in core"
+      factor: 0.5
+      core_base_color_factor: 0.5
+      extended_color_factor: 1.0
+      texture_gain: 1.6
+      clipped_texel_fraction:
+        reflectance: 0.0
+      clipping_metric: "Largest single-channel fraction above 1 after texture gain, before splitting the lobes."
+    displacement_texture: "si3d_0036_leaf1_rel_bump"
+    displacement_source: "textures/si3d_0036_leaf1_rel.png"
+    displacement_gltf: "metadata_only"
+  -
+    name: "diffusetransmission_37_si3d_0036_leaf2_a_alpha_alpha"
+    pbrt: "diffusetransmission imagemap"
+    texture: "si3d_0036_leaf2_color"
+    gltf: "image map converted to embedded PNG"
+    source: "textures/si3d_0036_leaf2.png"
+    alpha_texture: "si3d_0036_leaf2_a_alpha"
+    alpha_source: "textures/si3d_0036_leaf2_a.png"
+    alpha_gltf: "baked into baseColorTexture alpha"
+    transmittance_texture: "si3d_0036_leaf2_color"
+    transmittance_source: "textures/si3d_0036_leaf2.png"
+    transmittance_gltf: "KHR_materials_diffuse_transmission"
+    scale: 0.8
+    diffuse_transmission:
+      gltf: "KHR_materials_diffuse_transmission in extended; reflected lobe only in core"
+      factor: 0.5
+      core_base_color_factor: 0.5
+      extended_color_factor: 1.0
+      texture_gain: 1.6
+      clipped_texel_fraction:
+        reflectance: 0.0
+      clipping_metric: "Largest single-channel fraction above 1 after texture gain, before splitting the lobes."
+    displacement_texture: "si3d_0036_leaf2_rel_bump"
+    displacement_source: "textures/si3d_0036_leaf2_rel.png"
+    displacement_gltf: "metadata_only"
+  -
+    name: "diffusetransmission_38_si3d_0036_leaf3_a_alpha_alpha"
+    pbrt: "diffusetransmission imagemap"
+    texture: "si3d_0036_leaf3_color"
+    gltf: "image map converted to embedded PNG"
+    source: "textures/si3d_0036_leaf3.png"
+    alpha_texture: "si3d_0036_leaf3_a_alpha"
+    alpha_source: "textures/si3d_0036_leaf3_a.png"
+    alpha_gltf: "baked into baseColorTexture alpha"
+    transmittance_texture: "si3d_0036_leaf3_color"
+    transmittance_source: "textures/si3d_0036_leaf3.png"
+    transmittance_gltf: "KHR_materials_diffuse_transmission"
+    scale: 0.8
+    diffuse_transmission:
+      gltf: "KHR_materials_diffuse_transmission in extended; reflected lobe only in core"
+      factor: 0.5
+      core_base_color_factor: 0.5
+      extended_color_factor: 1.0
+      texture_gain: 1.6
+      clipped_texel_fraction:
+        reflectance: 0.0
+      clipping_metric: "Largest single-channel fraction above 1 after texture gain, before splitting the lobes."
+    displacement_texture: "si3d_0036_leaf3_rel_bump"
+    displacement_source: "textures/si3d_0036_leaf3_rel.png"
+    displacement_gltf: "metadata_only"
+  -
+    name: "coateddiffuse_39_Plantago_lanc_lf_01_alpha_alpha"
+    pbrt: "coateddiffuse imagemap"
+    texture: "Plantago_lanc_lf_01_color"
+    roughness_mapping:
+      clearcoat:
+        source:
+          roughness: 0.5
+        remaproughness: true
+        alpha: [0.7071067811865476, 0.7071067811865476]
+        gltf_roughness: 0.8408964152537146
+    gltf: "image map converted to embedded PNG + KHR_materials_clearcoat"
+    source: "textures/Plantago_lanc_lf_01.png"
+    alpha_texture: "Plantago_lanc_lf_01_alpha"
+    alpha_source: "textures/Plantago_lanc_lf_01.png"
+    alpha_gltf: "baked into baseColorTexture alpha"
+    clearcoat_factor: 1.0
+    clearcoat_roughness: 0.8408964152537146
+    base_color_mapping:
+      method: "internal_fresnel_diffuse"
+      internal_reflectance: 0.5963457597077118
+      formula: "c * (1 - F) / (1 - F * c), blended with c by clearcoat_factor"
+      color_space: "linear RGB; texture RGB decoded from and re-encoded to sRGB"
+      gltf: "baked baseColorTexture"
+      approximation: "IOR 1.5 internal-reflection approximation applied to an IOR 1.333 coat; PBRT's rough coats darken their base more than a smooth coat of their own IOR, and the 1.5 value matches them more closely; PBRT spectral and angular layer scattering are not exact"
+      coat_ior: 1.333
+  -
+    name: "coateddiffuse_40_Plantago_lanc_lf_02_alpha_alpha"
+    pbrt: "coateddiffuse imagemap"
+    texture: "Plantago_lanc_lf_02_color"
+    roughness_mapping:
+      clearcoat:
+        source:
+          roughness: 0.5
+        remaproughness: true
+        alpha: [0.7071067811865476, 0.7071067811865476]
+        gltf_roughness: 0.8408964152537146
+    gltf: "image map converted to embedded PNG + KHR_materials_clearcoat"
+    source: "textures/Plantago_lanc_lf_02.png"
+    alpha_texture: "Plantago_lanc_lf_02_alpha"
+    alpha_source: "textures/Plantago_lanc_lf_02.png"
+    alpha_gltf: "baked into baseColorTexture alpha"
+    clearcoat_factor: 1.0
+    clearcoat_roughness: 0.8408964152537146
+    base_color_mapping:
+      method: "internal_fresnel_diffuse"
+      internal_reflectance: 0.5963457597077118
+      formula: "c * (1 - F) / (1 - F * c), blended with c by clearcoat_factor"
+      color_space: "linear RGB; texture RGB decoded from and re-encoded to sRGB"
+      gltf: "baked baseColorTexture"
+      approximation: "IOR 1.5 internal-reflection approximation applied to an IOR 1.333 coat; PBRT's rough coats darken their base more than a smooth coat of their own IOR, and the 1.5 value matches them more closely; PBRT spectral and angular layer scattering are not exact"
+      coat_ior: 1.333
+  -
+    name: "coateddiffuse_41"
+    pbrt: "coateddiffuse imagemap"
+    texture: "brennnessel_branch1_color"
+    roughness_mapping:
+      clearcoat:
+        source:
+          roughness: 0.5
+        remaproughness: true
+        alpha: [0.7071067811865476, 0.7071067811865476]
+        gltf_roughness: 0.8408964152537146
+    gltf: "image map converted to embedded PNG + KHR_materials_clearcoat"
+    source: "textures/brennnessel_branch1.png"
+    clearcoat_factor: 1.0
+    clearcoat_roughness: 0.8408964152537146
+    base_color_mapping:
+      method: "internal_fresnel_diffuse"
+      internal_reflectance: 0.5963457597077118
+      formula: "c * (1 - F) / (1 - F * c), blended with c by clearcoat_factor"
+      color_space: "linear RGB; texture RGB decoded from and re-encoded to sRGB"
+      gltf: "baked baseColorTexture"
+      approximation: "IOR 1.5 internal-reflection approximation applied to an IOR 1.333 coat; PBRT's rough coats darken their base more than a smooth coat of their own IOR, and the 1.5 value matches them more closely; PBRT spectral and angular layer scattering are not exact"
+      coat_ior: 1.333
+  -
+    name: "diffusetransmission_42_brennnessel_leaf1_alpha_alpha"
+    pbrt: "diffusetransmission imagemap"
+    texture: "brennnessel_leaf1b_color"
+    gltf: "image map converted to embedded PNG"
+    source: "textures/brennnessel_leaf1b.png"
+    alpha_texture: "brennnessel_leaf1_alpha"
+    alpha_source: "textures/brennnessel_leaf1.png"
+    alpha_gltf: "baked into baseColorTexture alpha"
+    transmittance_texture: "brennnessel_leaf1b_color"
+    transmittance_source: "textures/brennnessel_leaf1b.png"
+    transmittance_gltf: "KHR_materials_diffuse_transmission"
+    scale: 0.8
+    diffuse_transmission:
+      gltf: "KHR_materials_diffuse_transmission in extended; reflected lobe only in core"
+      factor: 0.5
+      core_base_color_factor: 0.5
+      extended_color_factor: 1.0
+      texture_gain: 1.6
+      clipped_texel_fraction:
+        reflectance: 2.7383456011216266e-06
+      clipping_metric: "Largest single-channel fraction above 1 after texture gain, before splitting the lobes."
+    displacement_texture: "brennnessel_leaf1_dis_bump"
+    displacement_source: "textures/brennnessel_leaf1_dis.png"
+    displacement_gltf: "metadata_only"
+  -
+    name: "diffusetransmission_43_brennnessel_leaf2_alpha_alpha"
+    pbrt: "diffusetransmission imagemap"
+    texture: "brennnessel_leaf2_color"
+    gltf: "image map converted to embedded PNG"
+    source: "textures/brennnessel_leaf2.png"
+    alpha_texture: "brennnessel_leaf2_alpha"
+    alpha_source: "textures/brennnessel_leaf2.png"
+    alpha_gltf: "baked into baseColorTexture alpha"
+    transmittance_texture: "brennnessel_leaf2_color"
+    transmittance_source: "textures/brennnessel_leaf2.png"
+    transmittance_gltf: "KHR_materials_diffuse_transmission"
+    scale: 0.8
+    diffuse_transmission:
+      gltf: "KHR_materials_diffuse_transmission in extended; reflected lobe only in core"
+      factor: 0.5
+      core_base_color_factor: 0.5
+      extended_color_factor: 1.0
+      texture_gain: 1.6
+      clipped_texel_fraction:
+        reflectance: 6.161277602523659e-06
+      clipping_metric: "Largest single-channel fraction above 1 after texture gain, before splitting the lobes."
+    displacement_texture: "brennnessel_leaf1_dis_bump"
+    displacement_source: "textures/brennnessel_leaf1_dis.png"
+    displacement_gltf: "metadata_only"
+  -
+    name: "diffusetransmission_44_brennnessel_leaf3_alpha_alpha"
+    pbrt: "diffusetransmission imagemap"
+    texture: "brennnessel_leaf3b_color"
+    gltf: "image map converted to embedded PNG"
+    source: "textures/brennnessel_leaf3b.png"
+    alpha_texture: "brennnessel_leaf3_alpha"
+    alpha_source: "textures/brennnessel_leaf3.png"
+    alpha_gltf: "baked into baseColorTexture alpha"
+    transmittance_texture: "brennnessel_leaf3b_color"
+    transmittance_source: "textures/brennnessel_leaf3b.png"
+    transmittance_gltf: "KHR_materials_diffuse_transmission"
+    scale: 0.8
+    diffuse_transmission:
+      gltf: "KHR_materials_diffuse_transmission in extended; reflected lobe only in core"
+      factor: 0.5
+      core_base_color_factor: 0.5
+      extended_color_factor: 1.0
+      texture_gain: 1.6
+      clipped_texel_fraction:
+        reflectance: 2.7383456011216266e-06
+      clipping_metric: "Largest single-channel fraction above 1 after texture gain, before splitting the lobes."
+    displacement_texture: "brennnessel_leaf3_dis_bump"
+    displacement_source: "textures/brennnessel_leaf3_dis.png"
+    displacement_gltf: "metadata_only"
+  -
+    name: "diffusetransmission_45_brennnessel_leaf4_alpha_alpha"
+    pbrt: "diffusetransmission imagemap"
+    texture: "brennnessel_leaf4_color"
+    gltf: "image map converted to embedded PNG"
+    source: "textures/brennnessel_leaf4.png"
+    alpha_texture: "brennnessel_leaf4_alpha"
+    alpha_source: "textures/brennnessel_leaf4.png"
+    alpha_gltf: "baked into baseColorTexture alpha"
+    transmittance_texture: "brennnessel_leaf4_color"
+    transmittance_source: "textures/brennnessel_leaf4.png"
+    transmittance_gltf: "KHR_materials_diffuse_transmission"
+    scale: 0.8
+    diffuse_transmission:
+      gltf: "KHR_materials_diffuse_transmission in extended; reflected lobe only in core"
+      factor: 0.5
+      core_base_color_factor: 0.5
+      extended_color_factor: 1.0
+      texture_gain: 1.6
+      clipped_texel_fraction:
+        reflectance: 3.422932001402033e-06
+      clipping_metric: "Largest single-channel fraction above 1 after texture gain, before splitting the lobes."
+    displacement_texture: "brennnessel_leaf3_dis_bump"
+    displacement_source: "textures/brennnessel_leaf3_dis.png"
+    displacement_gltf: "metadata_only"
+  -
+    name: "coateddiffuse_46"
+    pbrt: "coateddiffuse imagemap"
+    texture: "Betula_pendula_tr_03_co_color"
+    roughness_mapping:
+      clearcoat:
+        source:
+          roughness: 0.65
+        remaproughness: true
+        alpha: [0.806225774829855, 0.806225774829855]
+        gltf_roughness: 0.8979007600118484
+    gltf: "image map converted to embedded PNG + KHR_materials_clearcoat"
+    source: "textures/Betula_pendula_tr_03_co.png"
+    clearcoat_factor: 1.0
+    clearcoat_roughness: 0.8979007600118484
+    base_color_mapping:
+      method: "internal_fresnel_diffuse"
+      internal_reflectance: 0.5963457597077118
+      formula: "c * (1 - F) / (1 - F * c), blended with c by clearcoat_factor"
+      color_space: "linear RGB; texture RGB decoded from and re-encoded to sRGB"
+      gltf: "baked baseColorTexture"
+      approximation: "IOR 1.5 internal-reflection approximation applied to an IOR 1.333 coat; PBRT's rough coats darken their base more than a smooth coat of their own IOR, and the 1.5 value matches them more closely; PBRT spectral and angular layer scattering are not exact"
+      coat_ior: 1.333
+    displacement_texture: "Betula_pendula_tr_03_di_bump"
+    displacement_source: "textures/Betula_pendula_tr_03_di.png"
+    displacement_gltf: "metadata_only"
+  -
+    name: "coateddiffuse_47"
+    pbrt: "coateddiffuse imagemap"
+    texture: "Betula_pendula_tr_06_co2_color"
+    roughness_mapping:
+      clearcoat:
+        source:
+          roughness: 0.7
+        remaproughness: true
+        alpha: [0.8366600265340756, 0.8366600265340756]
+        gltf_roughness: 0.9146912192286945
+    gltf: "image map converted to embedded PNG + KHR_materials_clearcoat"
+    source: "textures/Betula_pendula_tr_06_co2.png"
+    clearcoat_factor: 1.0
+    clearcoat_roughness: 0.9146912192286945
+    base_color_mapping:
+      method: "internal_fresnel_diffuse"
+      internal_reflectance: 0.5963457597077118
+      formula: "c * (1 - F) / (1 - F * c), blended with c by clearcoat_factor"
+      color_space: "linear RGB; texture RGB decoded from and re-encoded to sRGB"
+      gltf: "baked baseColorTexture"
+      approximation: "IOR 1.5 internal-reflection approximation applied to an IOR 1.333 coat; PBRT's rough coats darken their base more than a smooth coat of their own IOR, and the 1.5 value matches them more closely; PBRT spectral and angular layer scattering are not exact"
+      coat_ior: 1.333
+    displacement_texture: "Betula_pendula_tr_06_di3_bump"
+    displacement_source: "textures/Betula_pendula_tr_06_di3.png"
+    displacement_gltf: "metadata_only"
+  -
+    name: "coateddiffuse_48"
+    pbrt: "coateddiffuse imagemap"
+    texture: "Betula_pendula_br_01_co_color"
+    roughness_mapping:
+      clearcoat:
+        source:
+          roughness: 0.65
+        remaproughness: true
+        alpha: [0.806225774829855, 0.806225774829855]
+        gltf_roughness: 0.8979007600118484
+    gltf: "image map converted to embedded PNG + KHR_materials_clearcoat"
+    source: "textures/Betula_pendula_br_01_co.png"
+    clearcoat_factor: 1.0
+    clearcoat_roughness: 0.8979007600118484
+    base_color_mapping:
+      method: "internal_fresnel_diffuse"
+      internal_reflectance: 0.5963457597077118
+      formula: "c * (1 - F) / (1 - F * c), blended with c by clearcoat_factor"
+      color_space: "linear RGB; texture RGB decoded from and re-encoded to sRGB"
+      gltf: "baked baseColorTexture"
+      approximation: "IOR 1.5 internal-reflection approximation applied to an IOR 1.333 coat; PBRT's rough coats darken their base more than a smooth coat of their own IOR, and the 1.5 value matches them more closely; PBRT spectral and angular layer scattering are not exact"
+      coat_ior: 1.333
+    displacement_texture: "Betula_pendula_br_01_co_bump"
+    displacement_source: "textures/Betula_pendula_br_01_co.png"
+    displacement_gltf: "metadata_only"
+  -
+    name: "diffusetransmission_49_Betula_pendula_lf_02_su_co_alpha_alpha"
+    pbrt: "diffusetransmission imagemap"
+    texture: "Betula_pendula_lf_02_su_co_color"
+    gltf: "image map converted to embedded PNG"
+    source: "textures/Betula_pendula_lf_02_su_co.png"
+    alpha_texture: "Betula_pendula_lf_02_su_co_alpha"
+    alpha_source: "textures/Betula_pendula_lf_02_su_co.png"
+    alpha_gltf: "baked into baseColorTexture alpha"
+    transmittance_texture: "Betula_pendula_lf_02_su_co_color"
+    transmittance_source: "textures/Betula_pendula_lf_02_su_co.png"
+    transmittance_gltf: "KHR_materials_diffuse_transmission"
+    scale: 0.8
+    diffuse_transmission:
+      gltf: "KHR_materials_diffuse_transmission in extended; reflected lobe only in core"
+      factor: 0.5
+      core_base_color_factor: 0.5
+      extended_color_factor: 1.0
+      texture_gain: 1.6
+      clipped_texel_fraction:
+        reflectance: 0.0
+      clipping_metric: "Largest single-channel fraction above 1 after texture gain, before splitting the lobes."
+    displacement_texture: "Betula_pendula_lf_02_su_tr_bump"
+    displacement_source: "textures/Betula_pendula_lf_02_su_tr.png"
+    displacement_gltf: "metadata_only"
+  -
+    name: "diffusetransmission_50_Betula_pendula_lf_01_su_co_alpha_alpha"
+    pbrt: "diffusetransmission imagemap"
+    texture: "Betula_pendula_lf_01_su_co_color"
+    gltf: "image map converted to embedded PNG"
+    source: "textures/Betula_pendula_lf_01_su_co.png"
+    alpha_texture: "Betula_pendula_lf_01_su_co_alpha"
+    alpha_source: "textures/Betula_pendula_lf_01_su_co.png"
+    alpha_gltf: "baked into baseColorTexture alpha"
+    transmittance_texture: "Betula_pendula_lf_01_su_co_color"
+    transmittance_source: "textures/Betula_pendula_lf_01_su_co.png"
+    transmittance_gltf: "KHR_materials_diffuse_transmission"
+    scale: 0.8
+    diffuse_transmission:
+      gltf: "KHR_materials_diffuse_transmission in extended; reflected lobe only in core"
+      factor: 0.5
+      core_base_color_factor: 0.5
+      extended_color_factor: 1.0
+      texture_gain: 1.6
+      clipped_texel_fraction:
+        reflectance: 5.425347222222222e-05
+      clipping_metric: "Largest single-channel fraction above 1 after texture gain, before splitting the lobes."
+    displacement_texture: "Betula_pendula_lf_01_su_tr_bump"
+    displacement_source: "textures/Betula_pendula_lf_01_su_tr.png"
+    displacement_gltf: "metadata_only"
+  -
+    name: "diffusetransmission_51_Betula_pendula_lf_03_su_co_alpha_alpha"
+    pbrt: "diffusetransmission imagemap"
+    texture: "Betula_pendula_lf_03_su_co_color"
+    gltf: "image map converted to embedded PNG"
+    source: "textures/Betula_pendula_lf_03_su_co.png"
+    alpha_texture: "Betula_pendula_lf_03_su_co_alpha"
+    alpha_source: "textures/Betula_pendula_lf_03_su_co.png"
+    alpha_gltf: "baked into baseColorTexture alpha"
+    transmittance_texture: "Betula_pendula_lf_03_su_co_color"
+    transmittance_source: "textures/Betula_pendula_lf_03_su_co.png"
+    transmittance_gltf: "KHR_materials_diffuse_transmission"
+    scale: 0.8
+    diffuse_transmission:
+      gltf: "KHR_materials_diffuse_transmission in extended; reflected lobe only in core"
+      factor: 0.5
+      core_base_color_factor: 0.5
+      extended_color_factor: 1.0
+      texture_gain: 1.6
+      clipped_texel_fraction:
+        reflectance: 0.0
+      clipping_metric: "Largest single-channel fraction above 1 after texture gain, before splitting the lobes."
+    displacement_texture: "Betula_pendula_lf_03_su_tr_bump"
+    displacement_source: "textures/Betula_pendula_lf_03_su_tr.png"
+    displacement_gltf: "metadata_only"
+  -
+    name: "diffusetransmission_52"
+    pbrt: "diffusetransmission imagemap"
+    texture: "Sorbus_aucuparia_tr_01_co_color"
+    gltf: "image map converted to embedded PNG"
+    source: "textures/Sorbus_aucuparia_tr_01_co.png"
+    transmittance_texture: "Sorbus_aucuparia_tr_01_co_color"
+    transmittance_source: "textures/Sorbus_aucuparia_tr_01_co.png"
+    transmittance_gltf: "KHR_materials_diffuse_transmission"
+    scale: 0.4
+    diffuse_transmission:
+      gltf: "KHR_materials_diffuse_transmission in extended; reflected lobe only in core"
+      factor: 0.5
+      core_base_color_factor: 0.4
+      extended_color_factor: 0.8
+    displacement_texture: "Sorbus_aucuparia_tr_01_di_bump"
+    displacement_source: "textures/Sorbus_aucuparia_tr_01_di.png"
+    displacement_gltf: "metadata_only"
+  -
+    name: "diffusetransmission_53"
+    pbrt: "diffusetransmission imagemap"
+    texture: "Sorbus_aucuparia_br_01_co_color"
+    gltf: "image map converted to embedded PNG"
+    source: "textures/Sorbus_aucuparia_br_01_co.png"
+    transmittance_texture: "Sorbus_aucuparia_br_01_co_color"
+    transmittance_source: "textures/Sorbus_aucuparia_br_01_co.png"
+    transmittance_gltf: "KHR_materials_diffuse_transmission"
+    scale: 0.4
+    diffuse_transmission:
+      gltf: "KHR_materials_diffuse_transmission in extended; reflected lobe only in core"
+      factor: 0.5
+      core_base_color_factor: 0.4
+      extended_color_factor: 0.8
+    displacement_texture: "Sorbus_aucuparia_br_01_co_bump"
+    displacement_source: "textures/Sorbus_aucuparia_br_01_co.png"
+    displacement_gltf: "metadata_only"
+  -
+    name: "diffusetransmission_54_Sorbus_aucuparia_lf_01_su_co_fr_alpha_alpha"
+    pbrt: "diffusetransmission imagemap"
+    texture: "Sorbus_aucuparia_lf_01_su_co_fr_color"
+    gltf: "image map converted to embedded PNG"
+    source: "textures/Sorbus_aucuparia_lf_01_su_co_fr.png"
+    alpha_texture: "Sorbus_aucuparia_lf_01_su_co_fr_alpha"
+    alpha_source: "textures/Sorbus_aucuparia_lf_01_su_co_fr.png"
+    alpha_gltf: "baked into baseColorTexture alpha"
+    transmittance_texture: "Sorbus_aucuparia_lf_01_su_co_fr_color"
+    transmittance_source: "textures/Sorbus_aucuparia_lf_01_su_co_fr.png"
+    transmittance_gltf: "KHR_materials_diffuse_transmission"
+    scale: 0.4
+    diffuse_transmission:
+      gltf: "KHR_materials_diffuse_transmission in extended; reflected lobe only in core"
+      factor: 0.5
+      core_base_color_factor: 0.4
+      extended_color_factor: 0.8
+    displacement_texture: "Sorbus_aucuparia_lf_01_su_co_fr_alpha"
+    displacement_source: "textures/Sorbus_aucuparia_lf_01_su_co_fr.png"
+    displacement_gltf: "metadata_only"
+  -
+    name: "diffusetransmission_55"
+    pbrt: "diffusetransmission imagemap"
+    texture: "Sorbus_aucuparia_br_02_co_color"
+    gltf: "image map converted to embedded PNG"
+    source: "textures/Sorbus_aucuparia_br_02_co.png"
+    transmittance_texture: "Sorbus_aucuparia_br_02_co_color"
+    transmittance_source: "textures/Sorbus_aucuparia_br_02_co.png"
+    transmittance_gltf: "KHR_materials_diffuse_transmission"
+    scale: 0.4
+    diffuse_transmission:
+      gltf: "KHR_materials_diffuse_transmission in extended; reflected lobe only in core"
+      factor: 0.5
+      core_base_color_factor: 0.4
+      extended_color_factor: 0.8
+    displacement_texture: "Sorbus_aucuparia_br_02_co_bump"
+    displacement_source: "textures/Sorbus_aucuparia_br_02_co.png"
+    displacement_gltf: "metadata_only"
+  -
+    name: "diffusetransmission_56"
+    pbrt: "diffusetransmission imagemap"
+    texture: "Sorbus_aucuparia_ft_02_su_co_color"
+    gltf: "image map converted to embedded PNG"
+    source: "textures/Sorbus_aucuparia_ft_02_su_co.png"
+    transmittance_texture: "Sorbus_aucuparia_ft_02_su_co_color"
+    transmittance_source: "textures/Sorbus_aucuparia_ft_02_su_co.png"
+    transmittance_gltf: "KHR_materials_diffuse_transmission"
+    scale: 0.4
+    diffuse_transmission:
+      gltf: "KHR_materials_diffuse_transmission in extended; reflected lobe only in core"
+      factor: 0.5
+      core_base_color_factor: 0.4
+      extended_color_factor: 0.8
+    displacement_texture: "Sorbus_aucuparia_ft_02_su_di_bump"
+    displacement_source: "textures/Sorbus_aucuparia_ft_02_su_di.png"
+    displacement_gltf: "metadata_only"
+  -
+    name: "coateddiffuse_57"
+    pbrt: "coateddiffuse imagemap"
+    texture: "Tilia_tomentosa_tr_02_co_color"
+    roughness_mapping:
+      clearcoat:
+        source:
+          roughness: 0.75
+        remaproughness: true
+        alpha: [0.8660254037844386, 0.8660254037844386]
+        gltf_roughness: 0.9306048591020996
+    gltf: "image map converted to embedded PNG + KHR_materials_clearcoat"
+    source: "textures/Tilia_tomentosa_tr_02_co.png"
+    clearcoat_factor: 1.0
+    clearcoat_roughness: 0.9306048591020996
+    base_color_mapping:
+      method: "internal_fresnel_diffuse"
+      internal_reflectance: 0.5963457597077118
+      formula: "c * (1 - F) / (1 - F * c), blended with c by clearcoat_factor"
+      color_space: "linear RGB; texture RGB decoded from and re-encoded to sRGB"
+      gltf: "baked baseColorTexture"
+      approximation: "IOR 1.5 internal-reflection approximation applied to an IOR 1.333 coat; PBRT's rough coats darken their base more than a smooth coat of their own IOR, and the 1.5 value matches them more closely; PBRT spectral and angular layer scattering are not exact"
+      coat_ior: 1.333
+    displacement_texture: "Tilia_tomentosa_tr_02_di_bump"
+    displacement_source: "textures/Tilia_tomentosa_tr_02_di.png"
+    displacement_gltf: "metadata_only"
+  -
+    name: "coateddiffuse_58"
+    pbrt: "coateddiffuse imagemap"
+    texture: "Tilia_tomentosa_br_01_co_color"
+    roughness_mapping:
+      clearcoat:
+        source:
+          roughness: 0.75
+        remaproughness: true
+        alpha: [0.8660254037844386, 0.8660254037844386]
+        gltf_roughness: 0.9306048591020996
+    gltf: "image map converted to embedded PNG + KHR_materials_clearcoat"
+    source: "textures/Tilia_tomentosa_br_01_co.png"
+    clearcoat_factor: 1.0
+    clearcoat_roughness: 0.9306048591020996
+    base_color_mapping:
+      method: "internal_fresnel_diffuse"
+      internal_reflectance: 0.5963457597077118
+      formula: "c * (1 - F) / (1 - F * c), blended with c by clearcoat_factor"
+      color_space: "linear RGB; texture RGB decoded from and re-encoded to sRGB"
+      gltf: "baked baseColorTexture"
+      approximation: "IOR 1.5 internal-reflection approximation applied to an IOR 1.333 coat; PBRT's rough coats darken their base more than a smooth coat of their own IOR, and the 1.5 value matches them more closely; PBRT spectral and angular layer scattering are not exact"
+      coat_ior: 1.333
+    displacement_texture: "Tilia_tomentosa_br_01_co_bump"
+    displacement_source: "textures/Tilia_tomentosa_br_01_co.png"
+    displacement_gltf: "metadata_only"
+  -
+    name: "coateddiffuse_59"
+    pbrt: "coateddiffuse imagemap"
+    texture: "Tilia_tomentosa_br_02_co_color"
+    roughness_mapping:
+      clearcoat:
+        source:
+          roughness: 0.71999997
+        remaproughness: true
+        alpha: [0.8485281197461874, 0.8485281197461874]
+        gltf_roughness: 0.9211558607240077
+    gltf: "image map converted to embedded PNG + KHR_materials_clearcoat"
+    source: "textures/Tilia_tomentosa_br_02_co.png"
+    clearcoat_factor: 1.0
+    clearcoat_roughness: 0.9211558607240077
+    base_color_mapping:
+      method: "internal_fresnel_diffuse"
+      internal_reflectance: 0.5963457597077118
+      formula: "c * (1 - F) / (1 - F * c), blended with c by clearcoat_factor"
+      color_space: "linear RGB; texture RGB decoded from and re-encoded to sRGB"
+      gltf: "baked baseColorTexture"
+      approximation: "IOR 1.5 internal-reflection approximation applied to an IOR 1.333 coat; PBRT's rough coats darken their base more than a smooth coat of their own IOR, and the 1.5 value matches them more closely; PBRT spectral and angular layer scattering are not exact"
+      coat_ior: 1.333
+    displacement_texture: "Tilia_tomentosa_br_02_co_bump"
+    displacement_source: "textures/Tilia_tomentosa_br_02_co.png"
+    displacement_gltf: "metadata_only"
+  -
+    name: "diffusetransmission_60_Tilia_tomentosa_lf_02_su_co_fr_alpha_alpha"
+    pbrt: "diffusetransmission imagemap"
+    texture: "Tilia_tomentosa_lf_02_su_co_fr_color"
+    gltf: "image map converted to embedded PNG"
+    source: "textures/Tilia_tomentosa_lf_02_su_co_fr.png"
+    alpha_texture: "Tilia_tomentosa_lf_02_su_co_fr_alpha"
+    alpha_source: "textures/Tilia_tomentosa_lf_02_su_co_fr.png"
+    alpha_gltf: "baked into baseColorTexture alpha"
+    transmittance_texture: "Tilia_tomentosa_lf_02_su_co_fr_color"
+    transmittance_source: "textures/Tilia_tomentosa_lf_02_su_co_fr.png"
+    transmittance_gltf: "KHR_materials_diffuse_transmission"
+    scale: 0.8
+    diffuse_transmission:
+      gltf: "KHR_materials_diffuse_transmission in extended; reflected lobe only in core"
+      factor: 0.5
+      core_base_color_factor: 0.5
+      extended_color_factor: 1.0
+      texture_gain: 1.6
+      clipped_texel_fraction:
+        reflectance: 0.0
+      clipping_metric: "Largest single-channel fraction above 1 after texture gain, before splitting the lobes."
+    displacement_texture: "Tilia_tomentosa_lf_02_su_tr_bump"
+    displacement_source: "textures/Tilia_tomentosa_lf_02_su_tr.png"
+    displacement_gltf: "metadata_only"
+  -
+    name: "diffusetransmission_61_Tilia_tomentosa_lf_01_su_co_fr_alpha_alpha"
+    pbrt: "diffusetransmission imagemap"
+    texture: "Tilia_tomentosa_lf_01_su_co_fr_color"
+    gltf: "image map converted to embedded PNG"
+    source: "textures/Tilia_tomentosa_lf_01_su_co_fr.png"
+    alpha_texture: "Tilia_tomentosa_lf_01_su_co_fr_alpha"
+    alpha_source: "textures/Tilia_tomentosa_lf_01_su_co_fr.png"
+    alpha_gltf: "baked into baseColorTexture alpha"
+    transmittance_texture: "Tilia_tomentosa_lf_01_su_co_fr_color"
+    transmittance_source: "textures/Tilia_tomentosa_lf_01_su_co_fr.png"
+    transmittance_gltf: "KHR_materials_diffuse_transmission"
+    scale: 0.8
+    diffuse_transmission:
+      gltf: "KHR_materials_diffuse_transmission in extended; reflected lobe only in core"
+      factor: 0.5
+      core_base_color_factor: 0.5
+      extended_color_factor: 1.0
+      texture_gain: 1.6
+      clipped_texel_fraction:
+        reflectance: 0.0
+      clipping_metric: "Largest single-channel fraction above 1 after texture gain, before splitting the lobes."
+    displacement_texture: "Tilia_tomentosa_lf_01_su_tr_bump"
+    displacement_source: "textures/Tilia_tomentosa_lf_01_su_tr.png"
+    displacement_gltf: "metadata_only"
+  -
+    name: "diffusetransmission_62"
+    pbrt: "diffusetransmission imagemap"
+    texture: "Aesculus_hippocastanum_tr_01_co_color"
+    gltf: "image map converted to embedded PNG"
+    source: "textures/Aesculus_hippocastanum_tr_01_co.png"
+    transmittance_texture: "Aesculus_hippocastanum_tr_01_co_color"
+    transmittance_source: "textures/Aesculus_hippocastanum_tr_01_co.png"
+    transmittance_gltf: "KHR_materials_diffuse_transmission"
+    scale: 0.25
+    diffuse_transmission:
+      gltf: "KHR_materials_diffuse_transmission in extended; reflected lobe only in core"
+      factor: 0.5
+      core_base_color_factor: 0.25
+      extended_color_factor: 0.5
+    displacement_texture: "Aesculus_hippocastanum_tr_01_di_bump"
+    displacement_source: "textures/Aesculus_hippocastanum_tr_01_di.png"
+    displacement_gltf: "metadata_only"
+  -
+    name: "diffusetransmission_63"
+    pbrt: "diffusetransmission imagemap"
+    texture: "Aesculus_hippocastanum_tr_02_co_color"
+    gltf: "image map converted to embedded PNG"
+    source: "textures/Aesculus_hippocastanum_tr_02_co.png"
+    transmittance_texture: "Aesculus_hippocastanum_tr_02_co_color"
+    transmittance_source: "textures/Aesculus_hippocastanum_tr_02_co.png"
+    transmittance_gltf: "KHR_materials_diffuse_transmission"
+    scale: 0.25
+    diffuse_transmission:
+      gltf: "KHR_materials_diffuse_transmission in extended; reflected lobe only in core"
+      factor: 0.5
+      core_base_color_factor: 0.25
+      extended_color_factor: 0.5
+    displacement_texture: "Aesculus_hippocastanum_tr_02_di_bump"
+    displacement_source: "textures/Aesculus_hippocastanum_tr_02_di.png"
+    displacement_gltf: "metadata_only"
+  -
+    name: "diffusetransmission_64"
+    pbrt: "diffusetransmission imagemap"
+    texture: "Aesculus_hippocastanum_tr_03_co_color"
+    gltf: "image map converted to embedded PNG"
+    source: "textures/Aesculus_hippocastanum_tr_03_co.png"
+    transmittance_texture: "Aesculus_hippocastanum_tr_03_co_color"
+    transmittance_source: "textures/Aesculus_hippocastanum_tr_03_co.png"
+    transmittance_gltf: "KHR_materials_diffuse_transmission"
+    scale: 0.5
+    diffuse_transmission:
+      gltf: "KHR_materials_diffuse_transmission in extended; reflected lobe only in core"
+      factor: 0.5
+      core_base_color_factor: 0.5
+      extended_color_factor: 1.0
+    displacement_texture: "Aesculus_hippocastanum_tr_03_di_bump"
+    displacement_source: "textures/Aesculus_hippocastanum_tr_03_di.png"
+    displacement_gltf: "metadata_only"
+  -
+    name: "diffusetransmission_65"
+    pbrt: "diffusetransmission imagemap"
+    texture: "Aesculus_hippocastanum_br_01_co_color"
+    gltf: "image map converted to embedded PNG"
+    source: "textures/Aesculus_hippocastanum_br_01_co.png"
+    transmittance_texture: "Aesculus_hippocastanum_br_01_co_color"
+    transmittance_source: "textures/Aesculus_hippocastanum_br_01_co.png"
+    transmittance_gltf: "KHR_materials_diffuse_transmission"
+    scale: 0.5
+    diffuse_transmission:
+      gltf: "KHR_materials_diffuse_transmission in extended; reflected lobe only in core"
+      factor: 0.5
+      core_base_color_factor: 0.5
+      extended_color_factor: 1.0
+    displacement_texture: "Aesculus_hippocastanum_br_01_di_bump"
+    displacement_source: "textures/Aesculus_hippocastanum_br_01_di.png"
+    displacement_gltf: "metadata_only"
+  -
+    name: "diffusetransmission_66_Aesculus_hippocastanum_lf_01_su_co_fr_alpha_alpha"
+    pbrt: "diffusetransmission imagemap"
+    texture: "Aesculus_hippocastanum_lf_01_su_co_fr_color"
+    gltf: "image map converted to embedded PNG"
+    source: "textures/Aesculus_hippocastanum_lf_01_su_co_fr.png"
+    alpha_texture: "Aesculus_hippocastanum_lf_01_su_co_fr_alpha"
+    alpha_source: "textures/Aesculus_hippocastanum_lf_01_su_co_fr.png"
+    alpha_gltf: "baked into baseColorTexture alpha"
+    transmittance_texture: "Aesculus_hippocastanum_lf_01_su_co_fr_color"
+    transmittance_source: "textures/Aesculus_hippocastanum_lf_01_su_co_fr.png"
+    transmittance_gltf: "KHR_materials_diffuse_transmission"
+    scale: 0.5
+    diffuse_transmission:
+      gltf: "KHR_materials_diffuse_transmission in extended; reflected lobe only in core"
+      factor: 0.5
+      core_base_color_factor: 0.5
+      extended_color_factor: 1.0
+    displacement_texture: "Aesculus_hippocastanum_lf_01_su_co_fr_alpha"
+    displacement_source: "textures/Aesculus_hippocastanum_lf_01_su_co_fr.png"
+    displacement_gltf: "metadata_only"
+  -
+    name: "diffusetransmission_67_Aesculus_hippocastanum_lf_04_su_co_fr_alpha_alpha"
+    pbrt: "diffusetransmission imagemap"
+    texture: "Aesculus_hippocastanum_lf_04_su_co_fr_color"
+    gltf: "image map converted to embedded PNG"
+    source: "textures/Aesculus_hippocastanum_lf_04_su_co_fr.png"
+    alpha_texture: "Aesculus_hippocastanum_lf_04_su_co_fr_alpha"
+    alpha_source: "textures/Aesculus_hippocastanum_lf_04_su_co_fr.png"
+    alpha_gltf: "baked into baseColorTexture alpha"
+    transmittance_texture: "Aesculus_hippocastanum_lf_04_su_co_fr_color"
+    transmittance_source: "textures/Aesculus_hippocastanum_lf_04_su_co_fr.png"
+    transmittance_gltf: "KHR_materials_diffuse_transmission"
+    scale: 0.5
+    diffuse_transmission:
+      gltf: "KHR_materials_diffuse_transmission in extended; reflected lobe only in core"
+      factor: 0.5
+      core_base_color_factor: 0.5
+      extended_color_factor: 1.0
+    displacement_texture: "Aesculus_hippocastanum_lf_04_su_co_fr_alpha"
+    displacement_source: "textures/Aesculus_hippocastanum_lf_04_su_co_fr.png"
+    displacement_gltf: "metadata_only"
+  -
+    name: "diffusetransmission_68_Aesculus_hippocastanum_lf_02_su_co_fr_alpha_alpha"
+    pbrt: "diffusetransmission imagemap"
+    texture: "Aesculus_hippocastanum_lf_02_su_co_fr_color"
+    gltf: "image map converted to embedded PNG"
+    source: "textures/Aesculus_hippocastanum_lf_02_su_co_fr.png"
+    alpha_texture: "Aesculus_hippocastanum_lf_02_su_co_fr_alpha"
+    alpha_source: "textures/Aesculus_hippocastanum_lf_02_su_co_fr.png"
+    alpha_gltf: "baked into baseColorTexture alpha"
+    transmittance_texture: "Aesculus_hippocastanum_lf_02_su_co_fr_color"
+    transmittance_source: "textures/Aesculus_hippocastanum_lf_02_su_co_fr.png"
+    transmittance_gltf: "KHR_materials_diffuse_transmission"
+    scale: 0.5
+    diffuse_transmission:
+      gltf: "KHR_materials_diffuse_transmission in extended; reflected lobe only in core"
+      factor: 0.5
+      core_base_color_factor: 0.5
+      extended_color_factor: 1.0
+    displacement_texture: "Aesculus_hippocastanum_lf_02_su_co_fr_alpha"
+    displacement_source: "textures/Aesculus_hippocastanum_lf_02_su_co_fr.png"
+    displacement_gltf: "metadata_only"
+  -
+    name: "diffusetransmission_69"
+    pbrt: "diffusetransmission imagemap"
+    texture: "Aesculus_hippocastanum_tr_01_co_color"
+    gltf: "image map converted to embedded PNG"
+    source: "textures/Aesculus_hippocastanum_tr_01_co.png"
+    transmittance_texture: "Aesculus_hippocastanum_tr_01_co_color"
+    transmittance_source: "textures/Aesculus_hippocastanum_tr_01_co.png"
+    transmittance_gltf: "KHR_materials_diffuse_transmission"
+    scale: 0.5
+    diffuse_transmission:
+      gltf: "KHR_materials_diffuse_transmission in extended; reflected lobe only in core"
+      factor: 0.5
+      core_base_color_factor: 0.5
+      extended_color_factor: 1.0
+    displacement_texture: "Aesculus_hippocastanum_tr_01_di_bump"
+    displacement_source: "textures/Aesculus_hippocastanum_tr_01_di.png"
+    displacement_gltf: "metadata_only"
+  -
+    name: "diffusetransmission_70"
+    pbrt: "diffusetransmission imagemap"
+    texture: "Aesculus_hippocastanum_tr_02_co_color"
+    gltf: "image map converted to embedded PNG"
+    source: "textures/Aesculus_hippocastanum_tr_02_co.png"
+    transmittance_texture: "Aesculus_hippocastanum_tr_02_co_color"
+    transmittance_source: "textures/Aesculus_hippocastanum_tr_02_co.png"
+    transmittance_gltf: "KHR_materials_diffuse_transmission"
+    scale: 0.5
+    diffuse_transmission:
+      gltf: "KHR_materials_diffuse_transmission in extended; reflected lobe only in core"
+      factor: 0.5
+      core_base_color_factor: 0.5
+      extended_color_factor: 1.0
+    displacement_texture: "Aesculus_hippocastanum_tr_02_di_bump"
+    displacement_source: "textures/Aesculus_hippocastanum_tr_02_di.png"
+    displacement_gltf: "metadata_only"
+  -
+    name: "diffusetransmission_71_Aesculus_hippocastanum_lf_01_su_co_shadow_alpha_alpha"
+    pbrt: "diffusetransmission imagemap"
+    texture: "Aesculus_hippocastanum_lf_01_su_co_shadow_color"
+    gltf: "image map converted to embedded PNG"
+    source: "textures/Aesculus_hippocastanum_lf_01_su_co_shadow.png"
+    alpha_texture: "Aesculus_hippocastanum_lf_01_su_co_shadow_alpha"
+    alpha_source: "textures/Aesculus_hippocastanum_lf_01_su_co_shadow.png"
+    alpha_gltf: "baked into baseColorTexture alpha"
+    transmittance_texture: "Aesculus_hippocastanum_lf_01_su_co_shadow_color"
+    transmittance_source: "textures/Aesculus_hippocastanum_lf_01_su_co_shadow.png"
+    transmittance_gltf: "KHR_materials_diffuse_transmission"
+    scale: 0.5
+    diffuse_transmission:
+      gltf: "KHR_materials_diffuse_transmission in extended; reflected lobe only in core"
+      factor: 0.5
+      core_base_color_factor: 0.5
+      extended_color_factor: 1.0
+    displacement_texture: "Aesculus_hippocastanum_lf_01_su_co_shadow_alpha"
+    displacement_source: "textures/Aesculus_hippocastanum_lf_01_su_co_shadow.png"
+    displacement_gltf: "metadata_only"
+  -
+    name: "diffusetransmission_72_Aesculus_hippocastanum_lf_04_su_co_shadow_alpha_alpha"
+    pbrt: "diffusetransmission imagemap"
+    texture: "Aesculus_hippocastanum_lf_04_su_co_shadow_color"
+    gltf: "image map converted to embedded PNG"
+    source: "textures/Aesculus_hippocastanum_lf_04_su_co_shadow.png"
+    alpha_texture: "Aesculus_hippocastanum_lf_04_su_co_shadow_alpha"
+    alpha_source: "textures/Aesculus_hippocastanum_lf_04_su_co_shadow.png"
+    alpha_gltf: "baked into baseColorTexture alpha"
+    transmittance_texture: "Aesculus_hippocastanum_lf_04_su_co_shadow_color"
+    transmittance_source: "textures/Aesculus_hippocastanum_lf_04_su_co_shadow.png"
+    transmittance_gltf: "KHR_materials_diffuse_transmission"
+    scale: 0.5
+    diffuse_transmission:
+      gltf: "KHR_materials_diffuse_transmission in extended; reflected lobe only in core"
+      factor: 0.5
+      core_base_color_factor: 0.5
+      extended_color_factor: 1.0
+    displacement_texture: "Aesculus_hippocastanum_lf_04_su_co_shadow_alpha"
+    displacement_source: "textures/Aesculus_hippocastanum_lf_04_su_co_shadow.png"
+    displacement_gltf: "metadata_only"
+  -
+    name: "diffusetransmission_73_Aesculus_hippocastanum_lf_02_su_co_shadow_alpha_alpha"
+    pbrt: "diffusetransmission imagemap"
+    texture: "Aesculus_hippocastanum_lf_02_su_co_shadow_color"
+    gltf: "image map converted to embedded PNG"
+    source: "textures/Aesculus_hippocastanum_lf_02_su_co_shadow.png"
+    alpha_texture: "Aesculus_hippocastanum_lf_02_su_co_shadow_alpha"
+    alpha_source: "textures/Aesculus_hippocastanum_lf_02_su_co_shadow.png"
+    alpha_gltf: "baked into baseColorTexture alpha"
+    transmittance_texture: "Aesculus_hippocastanum_lf_02_su_co_shadow_color"
+    transmittance_source: "textures/Aesculus_hippocastanum_lf_02_su_co_shadow.png"
+    transmittance_gltf: "KHR_materials_diffuse_transmission"
+    scale: 0.5
+    diffuse_transmission:
+      gltf: "KHR_materials_diffuse_transmission in extended; reflected lobe only in core"
+      factor: 0.5
+      core_base_color_factor: 0.5
+      extended_color_factor: 1.0
+    displacement_texture: "Aesculus_hippocastanum_lf_02_su_co_shadow_alpha"
+    displacement_source: "textures/Aesculus_hippocastanum_lf_02_su_co_shadow.png"
+    displacement_gltf: "metadata_only"
+  -
+    name: "coateddiffuse_74"
+    pbrt: "coateddiffuse imagemap"
+    texture: "nd19bark1_color"
+    roughness_mapping:
+      clearcoat:
+        source:
+          roughness: 0.5
+        remaproughness: true
+        alpha: [0.7071067811865476, 0.7071067811865476]
+        gltf_roughness: 0.8408964152537146
+    gltf: "image map converted to embedded PNG + KHR_materials_clearcoat"
+    source: "textures/nd19bark1.png"
+    clearcoat_factor: 1.0
+    clearcoat_roughness: 0.8408964152537146
+    base_color_mapping:
+      method: "internal_fresnel_diffuse"
+      internal_reflectance: 0.5963457597077118
+      formula: "c * (1 - F) / (1 - F * c), blended with c by clearcoat_factor"
+      color_space: "linear RGB; texture RGB decoded from and re-encoded to sRGB"
+      gltf: "baked baseColorTexture"
+      approximation: "IOR 1.5 internal-reflection approximation applied to an IOR 1.333 coat; PBRT's rough coats darken their base more than a smooth coat of their own IOR, and the 1.5 value matches them more closely; PBRT spectral and angular layer scattering are not exact"
+      coat_ior: 1.333
+    displacement_texture: "nd19bark1_bump"
+    displacement_source: "textures/nd19bark1.png"
+    displacement_gltf: "metadata_only"
+  -
+    name: "coateddiffuse_75"
+    pbrt: "coateddiffuse imagemap"
+    texture: "nd19bark2_color"
+    roughness_mapping:
+      clearcoat:
+        source:
+          roughness: 0.5
+        remaproughness: true
+        alpha: [0.7071067811865476, 0.7071067811865476]
+        gltf_roughness: 0.8408964152537146
+    gltf: "image map converted to embedded PNG + KHR_materials_clearcoat"
+    source: "textures/nd19bark2.png"
+    clearcoat_factor: 1.0
+    clearcoat_roughness: 0.8408964152537146
+    base_color_mapping:
+      method: "internal_fresnel_diffuse"
+      internal_reflectance: 0.5963457597077118
+      formula: "c * (1 - F) / (1 - F * c), blended with c by clearcoat_factor"
+      color_space: "linear RGB; texture RGB decoded from and re-encoded to sRGB"
+      gltf: "baked baseColorTexture"
+      approximation: "IOR 1.5 internal-reflection approximation applied to an IOR 1.333 coat; PBRT's rough coats darken their base more than a smooth coat of their own IOR, and the 1.5 value matches them more closely; PBRT spectral and angular layer scattering are not exact"
+      coat_ior: 1.333
+    displacement_texture: "nd19bark2_bump"
+    displacement_source: "textures/nd19bark2.png"
+    displacement_gltf: "metadata_only"
+  -
+    name: "diffusetransmission_76_nd19nedtile1_alpha_alpha"
+    pbrt: "diffusetransmission imagemap"
+    texture: "nd19nedtile1_color"
+    gltf: "image map converted to embedded PNG"
+    source: "textures/nd19nedtile1.png"
+    alpha_texture: "nd19nedtile1_alpha"
+    alpha_source: "textures/nd19nedtile1.png"
+    alpha_gltf: "baked into baseColorTexture alpha"
+    transmittance_texture: "nd19nedtile1_color"
+    transmittance_source: "textures/nd19nedtile1.png"
+    transmittance_gltf: "KHR_materials_diffuse_transmission"
+    scale: 0.8
+    diffuse_transmission:
+      gltf: "KHR_materials_diffuse_transmission in extended; reflected lobe only in core"
+      factor: 0.5
+      core_base_color_factor: 0.5
+      extended_color_factor: 1.0
+      texture_gain: 1.6
+      clipped_texel_fraction:
+        reflectance: 0.0
+      clipping_metric: "Largest single-channel fraction above 1 after texture gain, before splitting the lobes."
+  -
+    name: "diffusetransmission_77_nd19nedtile1tip_alpha_alpha"
+    pbrt: "diffusetransmission imagemap"
+    texture: "nd19nedtile1tip_color"
+    gltf: "image map converted to embedded PNG"
+    source: "textures/nd19nedtile1tip.png"
+    alpha_texture: "nd19nedtile1tip_alpha"
+    alpha_source: "textures/nd19nedtile1tip.png"
+    alpha_gltf: "baked into baseColorTexture alpha"
+    transmittance_texture: "nd19nedtile1tip_color"
+    transmittance_source: "textures/nd19nedtile1tip.png"
+    transmittance_gltf: "KHR_materials_diffuse_transmission"
+    scale: 0.8
+    diffuse_transmission:
+      gltf: "KHR_materials_diffuse_transmission in extended; reflected lobe only in core"
+      factor: 0.5
+      core_base_color_factor: 0.5
+      extended_color_factor: 1.0
+      texture_gain: 1.6
+      clipped_texel_fraction:
+        reflectance: 0.0
+      clipping_metric: "Largest single-channel fraction above 1 after texture gain, before splitting the lobes."
+  -
+    name: "diffusetransmission_78_nd19ned12_alpha_alpha"
+    pbrt: "diffusetransmission imagemap"
+    texture: "nd19ned12_color"
+    gltf: "image map converted to embedded PNG"
+    source: "textures/nd19ned12.png"
+    alpha_texture: "nd19ned12_alpha"
+    alpha_source: "textures/nd19ned12.png"
+    alpha_gltf: "baked into baseColorTexture alpha"
+    transmittance_texture: "nd19ned12_color"
+    transmittance_source: "textures/nd19ned12.png"
+    transmittance_gltf: "KHR_materials_diffuse_transmission"
+    scale: 0.8
+    diffuse_transmission:
+      gltf: "KHR_materials_diffuse_transmission in extended; reflected lobe only in core"
+      factor: 0.5
+      core_base_color_factor: 0.5
+      extended_color_factor: 1.0
+      texture_gain: 1.6
+      clipped_texel_fraction:
+        reflectance: 3.528594970703125e-05
+      clipping_metric: "Largest single-channel fraction above 1 after texture gain, before splitting the lobes."
+  -
+    name: "diffusetransmission_79_nd19ned1b_alpha_alpha"
+    pbrt: "diffusetransmission imagemap"
+    texture: "nd19ned1b_color"
+    gltf: "image map converted to embedded PNG"
+    source: "textures/nd19ned1b.png"
+    alpha_texture: "nd19ned1b_alpha"
+    alpha_source: "textures/nd19ned1b.png"
+    alpha_gltf: "baked into baseColorTexture alpha"
+    transmittance_texture: "nd19ned1b_color"
+    transmittance_source: "textures/nd19ned1b.png"
+    transmittance_gltf: "KHR_materials_diffuse_transmission"
+    scale: 0.8
+    diffuse_transmission:
+      gltf: "KHR_materials_diffuse_transmission in extended; reflected lobe only in core"
+      factor: 0.5
+      core_base_color_factor: 0.5
+      extended_color_factor: 1.0
+      texture_gain: 1.6
+      clipped_texel_fraction:
+        reflectance: 0.0
+      clipping_metric: "Largest single-channel fraction above 1 after texture gain, before splitting the lobes."
+  -
+    name: "diffusetransmission_80_nd19ned11_alpha_alpha"
+    pbrt: "diffusetransmission imagemap"
+    texture: "nd19ned11_color"
+    gltf: "image map converted to embedded PNG"
+    source: "textures/nd19ned11.png"
+    alpha_texture: "nd19ned11_alpha"
+    alpha_source: "textures/nd19ned11.png"
+    alpha_gltf: "baked into baseColorTexture alpha"
+    transmittance_texture: "nd19ned11_color"
+    transmittance_source: "textures/nd19ned11.png"
+    transmittance_gltf: "KHR_materials_diffuse_transmission"
+    scale: 0.8
+    diffuse_transmission:
+      gltf: "KHR_materials_diffuse_transmission in extended; reflected lobe only in core"
+      factor: 0.5
+      core_base_color_factor: 0.5
+      extended_color_factor: 1.0
+      texture_gain: 1.6
+      clipped_texel_fraction:
+        reflectance: 0.0
+      clipping_metric: "Largest single-channel fraction above 1 after texture gain, before splitting the lobes."
+  -
+    name: "coateddiffuse_81_nd19dead2_alpha_alpha"
+    pbrt: "coateddiffuse imagemap"
+    texture: "nd19dead2_color"
+    roughness_mapping:
+      clearcoat:
+        source:
+          roughness: 0.5
+        remaproughness: true
+        alpha: [0.7071067811865476, 0.7071067811865476]
+        gltf_roughness: 0.8408964152537146
+    gltf: "image map converted to embedded PNG + KHR_materials_clearcoat"
+    source: "textures/nd19dead2.png"
+    alpha_texture: "nd19dead2_alpha"
+    alpha_source: "textures/nd19dead2.png"
+    alpha_gltf: "baked into baseColorTexture alpha"
+    clearcoat_factor: 1.0
+    clearcoat_roughness: 0.8408964152537146
+    base_color_mapping:
+      method: "internal_fresnel_diffuse"
+      internal_reflectance: 0.5963457597077118
+      formula: "c * (1 - F) / (1 - F * c), blended with c by clearcoat_factor"
+      color_space: "linear RGB; texture RGB decoded from and re-encoded to sRGB"
+      gltf: "baked baseColorTexture"
+      approximation: "IOR 1.5 internal-reflection approximation applied to an IOR 1.333 coat; PBRT's rough coats darken their base more than a smooth coat of their own IOR, and the 1.5 value matches them more closely; PBRT spectral and angular layer scattering are not exact"
+      coat_ior: 1.333
+  -
+    name: "coateddiffuse_82_nd19dead1_alpha_alpha"
+    pbrt: "coateddiffuse imagemap"
+    texture: "nd19dead1_color"
+    roughness_mapping:
+      clearcoat:
+        source:
+          roughness: 0.5
+        remaproughness: true
+        alpha: [0.7071067811865476, 0.7071067811865476]
+        gltf_roughness: 0.8408964152537146
+    gltf: "image map converted to embedded PNG + KHR_materials_clearcoat"
+    source: "textures/nd19dead1.png"
+    alpha_texture: "nd19dead1_alpha"
+    alpha_source: "textures/nd19dead1.png"
+    alpha_gltf: "baked into baseColorTexture alpha"
+    clearcoat_factor: 1.0
+    clearcoat_roughness: 0.8408964152537146
+    base_color_mapping:
+      method: "internal_fresnel_diffuse"
+      internal_reflectance: 0.5963457597077118
+      formula: "c * (1 - F) / (1 - F * c), blended with c by clearcoat_factor"
+      color_space: "linear RGB; texture RGB decoded from and re-encoded to sRGB"
+      gltf: "baked baseColorTexture"
+      approximation: "IOR 1.5 internal-reflection approximation applied to an IOR 1.333 coat; PBRT's rough coats darken their base more than a smooth coat of their own IOR, and the 1.5 value matches them more closely; PBRT spectral and angular layer scattering are not exact"
+      coat_ior: 1.333
+  -
+    name: "coateddiffuse_83_nd19a1_alpha_alpha"
+    pbrt: "coateddiffuse imagemap"
+    texture: "nd19bark3_color"
+    roughness_mapping:
+      clearcoat:
+        source:
+          roughness: 0.5
+        remaproughness: true
+        alpha: [0.7071067811865476, 0.7071067811865476]
+        gltf_roughness: 0.8408964152537146
+    gltf: "image map converted to embedded PNG + KHR_materials_clearcoat"
+    source: "textures/nd19bark3.png"
+    alpha_texture: "nd19a1_alpha"
+    alpha_source: "textures/nd19a1.png"
+    alpha_gltf: "baked into baseColorTexture alpha"
+    clearcoat_factor: 1.0
+    clearcoat_roughness: 0.8408964152537146
+    base_color_mapping:
+      method: "internal_fresnel_diffuse"
+      internal_reflectance: 0.5963457597077118
+      formula: "c * (1 - F) / (1 - F * c), blended with c by clearcoat_factor"
+      color_space: "linear RGB; texture RGB decoded from and re-encoded to sRGB"
+      gltf: "baked baseColorTexture"
+      approximation: "IOR 1.5 internal-reflection approximation applied to an IOR 1.333 coat; PBRT's rough coats darken their base more than a smooth coat of their own IOR, and the 1.5 value matches them more closely; PBRT spectral and angular layer scattering are not exact"
+      coat_ior: 1.333
+    displacement_texture: "nd19bark3_bump"
+    displacement_source: "textures/nd19bark3.png"
+    displacement_gltf: "metadata_only"
+  -
+    name: "coateddiffuse_84"
+    pbrt: "coateddiffuse imagemap"
+    texture: "si3d_0069_bark01_color"
+    roughness_mapping:
+      clearcoat:
+        source:
+          roughness: 0.5
+        remaproughness: true
+        alpha: [0.7071067811865476, 0.7071067811865476]
+        gltf_roughness: 0.8408964152537146
+    gltf: "image map converted to embedded PNG + KHR_materials_clearcoat"
+    source: "textures/si3d_0069_bark01.png"
+    clearcoat_factor: 1.0
+    clearcoat_roughness: 0.8408964152537146
+    base_color_mapping:
+      method: "internal_fresnel_diffuse"
+      internal_reflectance: 0.5963457597077118
+      formula: "c * (1 - F) / (1 - F * c), blended with c by clearcoat_factor"
+      color_space: "linear RGB; texture RGB decoded from and re-encoded to sRGB"
+      gltf: "baked baseColorTexture"
+      approximation: "IOR 1.5 internal-reflection approximation applied to an IOR 1.333 coat; PBRT's rough coats darken their base more than a smooth coat of their own IOR, and the 1.5 value matches them more closely; PBRT spectral and angular layer scattering are not exact"
+      coat_ior: 1.333
+    displacement_texture: "si3d_0069_bark01_bump"
+    displacement_source: "textures/si3d_0069_bark01.png"
+    displacement_gltf: "metadata_only"
+  -
+    name: "coateddiffuse_85"
+    pbrt: "coateddiffuse imagemap"
+    texture: "si3d_0069_branch01_color"
+    roughness_mapping:
+      clearcoat:
+        source:
+          roughness: 0.5
+        remaproughness: true
+        alpha: [0.7071067811865476, 0.7071067811865476]
+        gltf_roughness: 0.8408964152537146
+    gltf: "image map converted to embedded PNG + KHR_materials_clearcoat"
+    source: "textures/si3d_0069_branch01.png"
+    clearcoat_factor: 1.0
+    clearcoat_roughness: 0.8408964152537146
+    base_color_mapping:
+      method: "internal_fresnel_diffuse"
+      internal_reflectance: 0.5963457597077118
+      formula: "c * (1 - F) / (1 - F * c), blended with c by clearcoat_factor"
+      color_space: "linear RGB; texture RGB decoded from and re-encoded to sRGB"
+      gltf: "baked baseColorTexture"
+      approximation: "IOR 1.5 internal-reflection approximation applied to an IOR 1.333 coat; PBRT's rough coats darken their base more than a smooth coat of their own IOR, and the 1.5 value matches them more closely; PBRT spectral and angular layer scattering are not exact"
+      coat_ior: 1.333
+    displacement_texture: "si3d_0069_branch01_bump"
+    displacement_source: "textures/si3d_0069_branch01.png"
+    displacement_gltf: "metadata_only"
+  -
+    name: "coateddiffuse_86_si3d_0069_bud01_a_alpha_alpha"
+    pbrt: "coateddiffuse imagemap"
+    texture: "si3d_0069_bud01_color"
+    roughness_mapping:
+      clearcoat:
+        source:
+          roughness: 0.5
+        remaproughness: true
+        alpha: [0.7071067811865476, 0.7071067811865476]
+        gltf_roughness: 0.8408964152537146
+    gltf: "image map converted to embedded PNG + KHR_materials_clearcoat"
+    source: "textures/si3d_0069_bud01.png"
+    alpha_texture: "si3d_0069_bud01_a_alpha"
+    alpha_source: "textures/si3d_0069_bud01_a.png"
+    alpha_gltf: "baked into baseColorTexture alpha"
+    clearcoat_factor: 1.0
+    clearcoat_roughness: 0.8408964152537146
+    base_color_mapping:
+      method: "internal_fresnel_diffuse"
+      internal_reflectance: 0.5963457597077118
+      formula: "c * (1 - F) / (1 - F * c), blended with c by clearcoat_factor"
+      color_space: "linear RGB; texture RGB decoded from and re-encoded to sRGB"
+      gltf: "baked baseColorTexture"
+      approximation: "IOR 1.5 internal-reflection approximation applied to an IOR 1.333 coat; PBRT's rough coats darken their base more than a smooth coat of their own IOR, and the 1.5 value matches them more closely; PBRT spectral and angular layer scattering are not exact"
+      coat_ior: 1.333
+  -
+    name: "coateddiffuse_87_si3d_0069_bud02_a_alpha_alpha"
+    pbrt: "coateddiffuse imagemap"
+    texture: "si3d_0069_bud02_color"
+    roughness_mapping:
+      clearcoat:
+        source:
+          roughness: 0.5
+        remaproughness: true
+        alpha: [0.7071067811865476, 0.7071067811865476]
+        gltf_roughness: 0.8408964152537146
+    gltf: "image map converted to embedded PNG + KHR_materials_clearcoat"
+    source: "textures/si3d_0069_bud02.png"
+    alpha_texture: "si3d_0069_bud02_a_alpha"
+    alpha_source: "textures/si3d_0069_bud02_a.png"
+    alpha_gltf: "baked into baseColorTexture alpha"
+    clearcoat_factor: 1.0
+    clearcoat_roughness: 0.8408964152537146
+    base_color_mapping:
+      method: "internal_fresnel_diffuse"
+      internal_reflectance: 0.5963457597077118
+      formula: "c * (1 - F) / (1 - F * c), blended with c by clearcoat_factor"
+      color_space: "linear RGB; texture RGB decoded from and re-encoded to sRGB"
+      gltf: "baked baseColorTexture"
+      approximation: "IOR 1.5 internal-reflection approximation applied to an IOR 1.333 coat; PBRT's rough coats darken their base more than a smooth coat of their own IOR, and the 1.5 value matches them more closely; PBRT spectral and angular layer scattering are not exact"
+      coat_ior: 1.333
+  -
+    name: "coateddiffuse_88_si3d_0069_bud04_a_alpha_alpha"
+    pbrt: "coateddiffuse imagemap"
+    texture: "si3d_0069_bud04_color"
+    roughness_mapping:
+      clearcoat:
+        source:
+          roughness: 0.5
+        remaproughness: true
+        alpha: [0.7071067811865476, 0.7071067811865476]
+        gltf_roughness: 0.8408964152537146
+    gltf: "image map converted to embedded PNG + KHR_materials_clearcoat"
+    source: "textures/si3d_0069_bud04.png"
+    alpha_texture: "si3d_0069_bud04_a_alpha"
+    alpha_source: "textures/si3d_0069_bud04_a.png"
+    alpha_gltf: "baked into baseColorTexture alpha"
+    clearcoat_factor: 1.0
+    clearcoat_roughness: 0.8408964152537146
+    base_color_mapping:
+      method: "internal_fresnel_diffuse"
+      internal_reflectance: 0.5963457597077118
+      formula: "c * (1 - F) / (1 - F * c), blended with c by clearcoat_factor"
+      color_space: "linear RGB; texture RGB decoded from and re-encoded to sRGB"
+      gltf: "baked baseColorTexture"
+      approximation: "IOR 1.5 internal-reflection approximation applied to an IOR 1.333 coat; PBRT's rough coats darken their base more than a smooth coat of their own IOR, and the 1.5 value matches them more closely; PBRT spectral and angular layer scattering are not exact"
+      coat_ior: 1.333
+    displacement_texture: "si3d_0069_bud04_bump"
+    displacement_source: "textures/si3d_0069_bud04.png"
+    displacement_gltf: "metadata_only"
+  -
+    name: "diffusetransmission_89_si3d_0069_petal01_a_alpha_alpha"
+    pbrt: "diffusetransmission imagemap"
+    texture: "si3d_0069_petal01_color"
+    gltf: "image map converted to embedded PNG"
+    source: "textures/si3d_0069_petal01.png"
+    alpha_texture: "si3d_0069_petal01_a_alpha"
+    alpha_source: "textures/si3d_0069_petal01_a.png"
+    alpha_gltf: "baked into baseColorTexture alpha"
+    transmittance_texture: "si3d_0069_petal01_color"
+    transmittance_source: "textures/si3d_0069_petal01.png"
+    transmittance_gltf: "KHR_materials_diffuse_transmission"
+    scale: 0.8
+    diffuse_transmission:
+      gltf: "KHR_materials_diffuse_transmission in extended; reflected lobe only in core"
+      factor: 0.5
+      core_base_color_factor: 0.5
+      extended_color_factor: 1.0
+      texture_gain: 1.6
+      clipped_texel_fraction:
+        reflectance: 0.0
+      clipping_metric: "Largest single-channel fraction above 1 after texture gain, before splitting the lobes."
+    displacement_texture: "si3d_0069_petal01_bump"
+    displacement_source: "textures/si3d_0069_petal01.png"
+    displacement_gltf: "metadata_only"
+  -
+    name: "diffusetransmission_90_si3d_0069_petal02_a_alpha_alpha"
+    pbrt: "diffusetransmission imagemap"
+    texture: "si3d_0069_petal02_color"
+    gltf: "image map converted to embedded PNG"
+    source: "textures/si3d_0069_petal02.png"
+    alpha_texture: "si3d_0069_petal02_a_alpha"
+    alpha_source: "textures/si3d_0069_petal02_a.png"
+    alpha_gltf: "baked into baseColorTexture alpha"
+    transmittance_texture: "si3d_0069_petal02_color"
+    transmittance_source: "textures/si3d_0069_petal02.png"
+    transmittance_gltf: "KHR_materials_diffuse_transmission"
+    scale: 0.8
+    diffuse_transmission:
+      gltf: "KHR_materials_diffuse_transmission in extended; reflected lobe only in core"
+      factor: 0.5
+      core_base_color_factor: 0.5
+      extended_color_factor: 1.0
+      texture_gain: 1.6
+      clipped_texel_fraction:
+        reflectance: 0.0
+      clipping_metric: "Largest single-channel fraction above 1 after texture gain, before splitting the lobes."
+    displacement_texture: "si3d_0069_petal02_bump"
+    displacement_source: "textures/si3d_0069_petal02.png"
+    displacement_gltf: "metadata_only"
+  -
+    name: "diffusetransmission_91_si3d_0069_flower01_a_alpha_alpha"
+    pbrt: "diffusetransmission imagemap"
+    texture: "si3d_0069_flower01_color"
+    gltf: "image map converted to embedded PNG"
+    source: "textures/si3d_0069_flower01.png"
+    alpha_texture: "si3d_0069_flower01_a_alpha"
+    alpha_source: "textures/si3d_0069_flower01_a.png"
+    alpha_gltf: "baked into baseColorTexture alpha"
+    transmittance_texture: "si3d_0069_flower01_color"
+    transmittance_source: "textures/si3d_0069_flower01.png"
+    transmittance_gltf: "KHR_materials_diffuse_transmission"
+    scale: 0.8
+    diffuse_transmission:
+      gltf: "KHR_materials_diffuse_transmission in extended; reflected lobe only in core"
+      factor: 0.5
+      core_base_color_factor: 0.5
+      extended_color_factor: 1.0
+      texture_gain: 1.6
+      clipped_texel_fraction:
+        reflectance: 0.09991455078125
+      clipping_metric: "Largest single-channel fraction above 1 after texture gain, before splitting the lobes."
+    displacement_texture: "si3d_0069_flower01_bump"
+    displacement_source: "textures/si3d_0069_flower01.png"
+    displacement_gltf: "metadata_only"
+  -
+    name: "diffusetransmission_92_si3d_0069_leaf06_a_alpha_alpha"
+    pbrt: "diffusetransmission imagemap"
+    texture: "si3d_0069_leaf06_color"
+    gltf: "image map converted to embedded PNG"
+    source: "textures/si3d_0069_leaf06.png"
+    alpha_texture: "si3d_0069_leaf06_a_alpha"
+    alpha_source: "textures/si3d_0069_leaf06_a.png"
+    alpha_gltf: "baked into baseColorTexture alpha"
+    transmittance_texture: "si3d_0069_leaf06_color"
+    transmittance_source: "textures/si3d_0069_leaf06.png"
+    transmittance_gltf: "KHR_materials_diffuse_transmission"
+    scale: 0.8
+    diffuse_transmission:
+      gltf: "KHR_materials_diffuse_transmission in extended; reflected lobe only in core"
+      factor: 0.5
+      core_base_color_factor: 0.5
+      extended_color_factor: 1.0
+      texture_gain: 1.6
+      clipped_texel_fraction:
+        reflectance: 0.0
+      clipping_metric: "Largest single-channel fraction above 1 after texture gain, before splitting the lobes."
+    displacement_texture: "si3d_0069_leaf06_bump"
+    displacement_source: "textures/si3d_0069_leaf06.png"
+    displacement_gltf: "metadata_only"
+  -
+    name: "diffusetransmission_93_si3d_0069_leaf01_a_alpha_alpha"
+    pbrt: "diffusetransmission imagemap"
+    texture: "si3d_0069_leaf01_color"
+    gltf: "image map converted to embedded PNG"
+    source: "textures/si3d_0069_leaf01.png"
+    alpha_texture: "si3d_0069_leaf01_a_alpha"
+    alpha_source: "textures/si3d_0069_leaf01_a.png"
+    alpha_gltf: "baked into baseColorTexture alpha"
+    transmittance_texture: "si3d_0069_leaf01_color"
+    transmittance_source: "textures/si3d_0069_leaf01.png"
+    transmittance_gltf: "KHR_materials_diffuse_transmission"
+    scale: 0.8
+    diffuse_transmission:
+      gltf: "KHR_materials_diffuse_transmission in extended; reflected lobe only in core"
+      factor: 0.5
+      core_base_color_factor: 0.5
+      extended_color_factor: 1.0
+      texture_gain: 1.6
+      clipped_texel_fraction:
+        reflectance: 0.0
+      clipping_metric: "Largest single-channel fraction above 1 after texture gain, before splitting the lobes."
+    displacement_texture: "si3d_0069_leaf01_bump"
+    displacement_source: "textures/si3d_0069_leaf01.png"
+    displacement_gltf: "metadata_only"
+  -
+    name: "diffusetransmission_94_si3d_0069_leaf02_a_alpha_alpha"
+    pbrt: "diffusetransmission imagemap"
+    texture: "si3d_0069_leaf02_color"
+    gltf: "image map converted to embedded PNG"
+    source: "textures/si3d_0069_leaf02.png"
+    alpha_texture: "si3d_0069_leaf02_a_alpha"
+    alpha_source: "textures/si3d_0069_leaf02_a.png"
+    alpha_gltf: "baked into baseColorTexture alpha"
+    transmittance_texture: "si3d_0069_leaf02_color"
+    transmittance_source: "textures/si3d_0069_leaf02.png"
+    transmittance_gltf: "KHR_materials_diffuse_transmission"
+    scale: 0.8
+    diffuse_transmission:
+      gltf: "KHR_materials_diffuse_transmission in extended; reflected lobe only in core"
+      factor: 0.5
+      core_base_color_factor: 0.5
+      extended_color_factor: 1.0
+      texture_gain: 1.6
+      clipped_texel_fraction:
+        reflectance: 0.0
+      clipping_metric: "Largest single-channel fraction above 1 after texture gain, before splitting the lobes."
+    displacement_texture: "si3d_0069_leaf02_bump"
+    displacement_source: "textures/si3d_0069_leaf02.png"
+    displacement_gltf: "metadata_only"
+  -
+    name: "diffusetransmission_95_si3d_0069_leaf03_a_alpha_alpha"
+    pbrt: "diffusetransmission imagemap"
+    texture: "si3d_0069_leaf03_color"
+    gltf: "image map converted to embedded PNG"
+    source: "textures/si3d_0069_leaf03.png"
+    alpha_texture: "si3d_0069_leaf03_a_alpha"
+    alpha_source: "textures/si3d_0069_leaf03_a.png"
+    alpha_gltf: "baked into baseColorTexture alpha"
+    transmittance_texture: "si3d_0069_leaf03_color"
+    transmittance_source: "textures/si3d_0069_leaf03.png"
+    transmittance_gltf: "KHR_materials_diffuse_transmission"
+    scale: 0.8
+    diffuse_transmission:
+      gltf: "KHR_materials_diffuse_transmission in extended; reflected lobe only in core"
+      factor: 0.5
+      core_base_color_factor: 0.5
+      extended_color_factor: 1.0
+      texture_gain: 1.6
+      clipped_texel_fraction:
+        reflectance: 0.0
+      clipping_metric: "Largest single-channel fraction above 1 after texture gain, before splitting the lobes."
+    displacement_texture: "si3d_0069_leaf03_bump"
+    displacement_source: "textures/si3d_0069_leaf03.png"
+    displacement_gltf: "metadata_only"
+  -
+    name: "diffusetransmission_96_si3d_0069_leaf04_a_alpha_alpha"
+    pbrt: "diffusetransmission imagemap"
+    texture: "si3d_0069_leaf04_color"
+    gltf: "image map converted to embedded PNG"
+    source: "textures/si3d_0069_leaf04.png"
+    alpha_texture: "si3d_0069_leaf04_a_alpha"
+    alpha_source: "textures/si3d_0069_leaf04_a.png"
+    alpha_gltf: "baked into baseColorTexture alpha"
+    transmittance_texture: "si3d_0069_leaf04_color"
+    transmittance_source: "textures/si3d_0069_leaf04.png"
+    transmittance_gltf: "KHR_materials_diffuse_transmission"
+    scale: 0.8
+    diffuse_transmission:
+      gltf: "KHR_materials_diffuse_transmission in extended; reflected lobe only in core"
+      factor: 0.5
+      core_base_color_factor: 0.5
+      extended_color_factor: 1.0
+      texture_gain: 1.6
+      clipped_texel_fraction:
+        reflectance: 0.0
+      clipping_metric: "Largest single-channel fraction above 1 after texture gain, before splitting the lobes."
+    displacement_texture: "si3d_0069_leaf04_bump"
+    displacement_source: "textures/si3d_0069_leaf04.png"
+    displacement_gltf: "metadata_only"
+  -
+    name: "diffusetransmission_97_si3d_0069_leaf05_a_alpha_alpha"
+    pbrt: "diffusetransmission imagemap"
+    texture: "si3d_0069_leaf05_color"
+    gltf: "image map converted to embedded PNG"
+    source: "textures/si3d_0069_leaf05.png"
+    alpha_texture: "si3d_0069_leaf05_a_alpha"
+    alpha_source: "textures/si3d_0069_leaf05_a.png"
+    alpha_gltf: "baked into baseColorTexture alpha"
+    transmittance_texture: "si3d_0069_leaf05_color"
+    transmittance_source: "textures/si3d_0069_leaf05.png"
+    transmittance_gltf: "KHR_materials_diffuse_transmission"
+    scale: 0.8
+    diffuse_transmission:
+      gltf: "KHR_materials_diffuse_transmission in extended; reflected lobe only in core"
+      factor: 0.5
+      core_base_color_factor: 0.5
+      extended_color_factor: 1.0
+      texture_gain: 1.6
+      clipped_texel_fraction:
+        reflectance: 0.0
+      clipping_metric: "Largest single-channel fraction above 1 after texture gain, before splitting the lobes."
+    displacement_texture: "si3d_0069_leaf05_bump"
+    displacement_source: "textures/si3d_0069_leaf05.png"
+    displacement_gltf: "metadata_only"
+  -
+    name: "coateddiffuse_98_meadow_oldgrass03_alpha_alpha"
+    pbrt: "coateddiffuse imagemap"
+    texture: "meadow_oldgrass03_color"
+    roughness_mapping:
+      clearcoat:
+        source:
+          roughness: 0.5
+        remaproughness: true
+        alpha: [0.7071067811865476, 0.7071067811865476]
+        gltf_roughness: 0.8408964152537146
+    gltf: "image map converted to embedded PNG + KHR_materials_clearcoat"
+    source: "textures/meadow_oldgrass03.png"
+    alpha_texture: "meadow_oldgrass03_alpha"
+    alpha_source: "textures/meadow_oldgrass03.png"
+    alpha_gltf: "baked into baseColorTexture alpha"
+    clearcoat_factor: 1.0
+    clearcoat_roughness: 0.8408964152537146
+    base_color_mapping:
+      method: "internal_fresnel_diffuse"
+      internal_reflectance: 0.5963457597077118
+      formula: "c * (1 - F) / (1 - F * c), blended with c by clearcoat_factor"
+      color_space: "linear RGB; texture RGB decoded from and re-encoded to sRGB"
+      gltf: "baked baseColorTexture"
+      approximation: "IOR 1.5 internal-reflection approximation applied to an IOR 1.333 coat; PBRT's rough coats darken their base more than a smooth coat of their own IOR, and the 1.5 value matches them more closely; PBRT spectral and angular layer scattering are not exact"
+      coat_ior: 1.333
+  -
+    name: "coateddiffuse_99_meadow_oldgrass02_alpha_alpha"
+    pbrt: "coateddiffuse imagemap"
+    texture: "meadow_oldgrass02_color"
+    roughness_mapping:
+      clearcoat:
+        source:
+          roughness: 0.5
+        remaproughness: true
+        alpha: [0.7071067811865476, 0.7071067811865476]
+        gltf_roughness: 0.8408964152537146
+    gltf: "image map converted to embedded PNG + KHR_materials_clearcoat"
+    source: "textures/meadow_oldgrass02.png"
+    alpha_texture: "meadow_oldgrass02_alpha"
+    alpha_source: "textures/meadow_oldgrass02.png"
+    alpha_gltf: "baked into baseColorTexture alpha"
+    clearcoat_factor: 1.0
+    clearcoat_roughness: 0.8408964152537146
+    base_color_mapping:
+      method: "internal_fresnel_diffuse"
+      internal_reflectance: 0.5963457597077118
+      formula: "c * (1 - F) / (1 - F * c), blended with c by clearcoat_factor"
+      color_space: "linear RGB; texture RGB decoded from and re-encoded to sRGB"
+      gltf: "baked baseColorTexture"
+      approximation: "IOR 1.5 internal-reflection approximation applied to an IOR 1.333 coat; PBRT's rough coats darken their base more than a smooth coat of their own IOR, and the 1.5 value matches them more closely; PBRT spectral and angular layer scattering are not exact"
+      coat_ior: 1.333
+  -
+    name: "coateddiffuse_100"
+    pbrt: "coateddiffuse imagemap"
+    texture: "meadow_grass2_branch1_color"
+    roughness_mapping:
+      clearcoat:
+        source:
+          roughness: 0.5
+        remaproughness: true
+        alpha: [0.7071067811865476, 0.7071067811865476]
+        gltf_roughness: 0.8408964152537146
+    gltf: "image map converted to embedded PNG + KHR_materials_clearcoat"
+    source: "textures/meadow_grass2_branch1.png"
+    clearcoat_factor: 1.0
+    clearcoat_roughness: 0.8408964152537146
+    base_color_mapping:
+      method: "internal_fresnel_diffuse"
+      internal_reflectance: 0.5963457597077118
+      formula: "c * (1 - F) / (1 - F * c), blended with c by clearcoat_factor"
+      color_space: "linear RGB; texture RGB decoded from and re-encoded to sRGB"
+      gltf: "baked baseColorTexture"
+      approximation: "IOR 1.5 internal-reflection approximation applied to an IOR 1.333 coat; PBRT's rough coats darken their base more than a smooth coat of their own IOR, and the 1.5 value matches them more closely; PBRT spectral and angular layer scattering are not exact"
+      coat_ior: 1.333
+    displacement_texture: "meadow_grass2_branch1_bump"
+    displacement_source: "textures/meadow_grass2_branch1.png"
+    displacement_gltf: "metadata_only"
+  -
+    name: "diffusetransmission_101_si3d_0036_leaf1_a_alpha_alpha"
+    pbrt: "diffusetransmission imagemap"
+    texture: "si3d_0036_leaf1c_color"
+    gltf: "image map converted to embedded PNG"
+    source: "textures/si3d_0036_leaf1c.png"
+    alpha_texture: "si3d_0036_leaf1_a_alpha"
+    alpha_source: "textures/si3d_0036_leaf1_a.png"
+    alpha_gltf: "baked into baseColorTexture alpha"
+    transmittance_texture: "si3d_0036_leaf1c_color"
+    transmittance_source: "textures/si3d_0036_leaf1c.png"
+    transmittance_gltf: "KHR_materials_diffuse_transmission"
+    scale: 0.8
+    diffuse_transmission:
+      gltf: "KHR_materials_diffuse_transmission in extended; reflected lobe only in core"
+      factor: 0.5
+      core_base_color_factor: 0.5
+      extended_color_factor: 1.0
+      texture_gain: 1.6
+      clipped_texel_fraction:
+        reflectance: 0.0
+      clipping_metric: "Largest single-channel fraction above 1 after texture gain, before splitting the lobes."
+    displacement_texture: "si3d_0036_leaf1_rel_bump"
+    displacement_source: "textures/si3d_0036_leaf1_rel.png"
+    displacement_gltf: "metadata_only"
+  -
+    name: "diffusetransmission_102_si3d_0036_leaf2_a_alpha_alpha"
+    pbrt: "diffusetransmission imagemap"
+    texture: "si3d_0036_leaf2c_color"
+    gltf: "image map converted to embedded PNG"
+    source: "textures/si3d_0036_leaf2c.png"
+    alpha_texture: "si3d_0036_leaf2_a_alpha"
+    alpha_source: "textures/si3d_0036_leaf2_a.png"
+    alpha_gltf: "baked into baseColorTexture alpha"
+    transmittance_texture: "si3d_0036_leaf2c_color"
+    transmittance_source: "textures/si3d_0036_leaf2c.png"
+    transmittance_gltf: "KHR_materials_diffuse_transmission"
+    scale: 0.8
+    diffuse_transmission:
+      gltf: "KHR_materials_diffuse_transmission in extended; reflected lobe only in core"
+      factor: 0.5
+      core_base_color_factor: 0.5
+      extended_color_factor: 1.0
+      texture_gain: 1.6
+      clipped_texel_fraction:
+        reflectance: 0.03382110595703125
+      clipping_metric: "Largest single-channel fraction above 1 after texture gain, before splitting the lobes."
+    displacement_texture: "si3d_0036_leaf2_rel_bump"
+    displacement_source: "textures/si3d_0036_leaf2_rel.png"
+    displacement_gltf: "metadata_only"
+  -
+    name: "diffusetransmission_103_si3d_0036_leaf3_a_alpha_alpha"
+    pbrt: "diffusetransmission imagemap"
+    texture: "si3d_0036_leaf3c_color"
+    gltf: "image map converted to embedded PNG"
+    source: "textures/si3d_0036_leaf3c.png"
+    alpha_texture: "si3d_0036_leaf3_a_alpha"
+    alpha_source: "textures/si3d_0036_leaf3_a.png"
+    alpha_gltf: "baked into baseColorTexture alpha"
+    transmittance_texture: "si3d_0036_leaf3c_color"
+    transmittance_source: "textures/si3d_0036_leaf3c.png"
+    transmittance_gltf: "KHR_materials_diffuse_transmission"
+    scale: 0.8
+    diffuse_transmission:
+      gltf: "KHR_materials_diffuse_transmission in extended; reflected lobe only in core"
+      factor: 0.5
+      core_base_color_factor: 0.5
+      extended_color_factor: 1.0
+      texture_gain: 1.6
+      clipped_texel_fraction:
+        reflectance: 0.0
+      clipping_metric: "Largest single-channel fraction above 1 after texture gain, before splitting the lobes."
+    displacement_texture: "si3d_0036_leaf3_rel_bump"
+    displacement_source: "textures/si3d_0036_leaf3_rel.png"
+    displacement_gltf: "metadata_only"
+  -
+    name: "diffusetransmission_104_meadow_grass3_blos1_alpha_alpha"
+    pbrt: "diffusetransmission imagemap"
+    texture: "meadow_grass3_blos1_color"
+    gltf: "image map converted to embedded PNG"
+    source: "textures/meadow_grass3_blos1.png"
+    alpha_texture: "meadow_grass3_blos1_alpha"
+    alpha_source: "textures/meadow_grass3_blos1.png"
+    alpha_gltf: "baked into baseColorTexture alpha"
+    transmittance_texture: "meadow_grass3_blos1_color"
+    transmittance_source: "textures/meadow_grass3_blos1.png"
+    transmittance_gltf: "KHR_materials_diffuse_transmission"
+    scale: 0.8
+    diffuse_transmission:
+      gltf: "KHR_materials_diffuse_transmission in extended; reflected lobe only in core"
+      factor: 0.5
+      core_base_color_factor: 0.5
+      extended_color_factor: 1.0
+      texture_gain: 1.6
+      clipped_texel_fraction:
+        reflectance: 0.03388976377952756
+      clipping_metric: "Largest single-channel fraction above 1 after texture gain, before splitting the lobes."
+    displacement_texture: "meadow_grass3_blos1_alpha"
+    displacement_source: "textures/meadow_grass3_blos1.png"
+    displacement_gltf: "metadata_only"
+  -
+    name: "diffusetransmission_105_meadow_grass3_blos2_alpha_alpha"
+    pbrt: "diffusetransmission imagemap"
+    texture: "meadow_grass3_blos2_color"
+    gltf: "image map converted to embedded PNG"
+    source: "textures/meadow_grass3_blos2.png"
+    alpha_texture: "meadow_grass3_blos2_alpha"
+    alpha_source: "textures/meadow_grass3_blos2.png"
+    alpha_gltf: "baked into baseColorTexture alpha"
+    transmittance_texture: "meadow_grass3_blos2_color"
+    transmittance_source: "textures/meadow_grass3_blos2.png"
+    transmittance_gltf: "KHR_materials_diffuse_transmission"
+    scale: 0.8
+    diffuse_transmission:
+      gltf: "KHR_materials_diffuse_transmission in extended; reflected lobe only in core"
+      factor: 0.5
+      core_base_color_factor: 0.5
+      extended_color_factor: 1.0
+      texture_gain: 1.6
+      clipped_texel_fraction:
+        reflectance: 0.0248870849609375
+      clipping_metric: "Largest single-channel fraction above 1 after texture gain, before splitting the lobes."
+    displacement_texture: "meadow_grass3_blos2_alpha"
+    displacement_source: "textures/meadow_grass3_blos2.png"
+    displacement_gltf: "metadata_only"
+  -
+    name: "coateddiffuse_106"
+    pbrt: "coateddiffuse imagemap"
+    texture: "meadow_grass3_branch1_color"
+    roughness_mapping:
+      clearcoat:
+        source:
+          roughness: 0.5
+        remaproughness: true
+        alpha: [0.7071067811865476, 0.7071067811865476]
+        gltf_roughness: 0.8408964152537146
+    gltf: "image map converted to embedded PNG + KHR_materials_clearcoat"
+    source: "textures/meadow_grass3_branch1.png"
+    clearcoat_factor: 1.0
+    clearcoat_roughness: 0.8408964152537146
+    base_color_mapping:
+      method: "internal_fresnel_diffuse"
+      internal_reflectance: 0.5963457597077118
+      formula: "c * (1 - F) / (1 - F * c), blended with c by clearcoat_factor"
+      color_space: "linear RGB; texture RGB decoded from and re-encoded to sRGB"
+      gltf: "baked baseColorTexture"
+      approximation: "IOR 1.5 internal-reflection approximation applied to an IOR 1.333 coat; PBRT's rough coats darken their base more than a smooth coat of their own IOR, and the 1.5 value matches them more closely; PBRT spectral and angular layer scattering are not exact"
+      coat_ior: 1.333
+    displacement_texture: "meadow_grass3_branch1_bump"
+    displacement_source: "textures/meadow_grass3_branch1.png"
+    displacement_gltf: "metadata_only"
+  -
+    name: "coateddiffuse_107"
+    pbrt: "coateddiffuse imagemap"
+    texture: "meadow_grass3_branch1b_color"
+    roughness_mapping:
+      clearcoat:
+        source:
+          roughness: 0.5
+        remaproughness: true
+        alpha: [0.7071067811865476, 0.7071067811865476]
+        gltf_roughness: 0.8408964152537146
+    gltf: "image map converted to embedded PNG + KHR_materials_clearcoat"
+    source: "textures/meadow_grass3_branch1b.png"
+    clearcoat_factor: 1.0
+    clearcoat_roughness: 0.8408964152537146
+    base_color_mapping:
+      method: "internal_fresnel_diffuse"
+      internal_reflectance: 0.5963457597077118
+      formula: "c * (1 - F) / (1 - F * c), blended with c by clearcoat_factor"
+      color_space: "linear RGB; texture RGB decoded from and re-encoded to sRGB"
+      gltf: "baked baseColorTexture"
+      approximation: "IOR 1.5 internal-reflection approximation applied to an IOR 1.333 coat; PBRT's rough coats darken their base more than a smooth coat of their own IOR, and the 1.5 value matches them more closely; PBRT spectral and angular layer scattering are not exact"
+      coat_ior: 1.333
+    displacement_texture: "meadow_grass3_branch1b_bump"
+    displacement_source: "textures/meadow_grass3_branch1b.png"
+    displacement_gltf: "metadata_only"
+  -
+    name: "diffusetransmission_108_si3d_0036_leaf1_a_alpha_alpha"
+    pbrt: "diffusetransmission imagemap"
+    texture: "si3d_0036_leaf1b_color"
+    gltf: "image map converted to embedded PNG"
+    source: "textures/si3d_0036_leaf1b.png"
+    alpha_texture: "si3d_0036_leaf1_a_alpha"
+    alpha_source: "textures/si3d_0036_leaf1_a.png"
+    alpha_gltf: "baked into baseColorTexture alpha"
+    transmittance_texture: "si3d_0036_leaf1b_color"
+    transmittance_source: "textures/si3d_0036_leaf1b.png"
+    transmittance_gltf: "KHR_materials_diffuse_transmission"
+    scale: 0.8
+    diffuse_transmission:
+      gltf: "KHR_materials_diffuse_transmission in extended; reflected lobe only in core"
+      factor: 0.5
+      core_base_color_factor: 0.5
+      extended_color_factor: 1.0
+      texture_gain: 1.6
+      clipped_texel_fraction:
+        reflectance: 0.0
+      clipping_metric: "Largest single-channel fraction above 1 after texture gain, before splitting the lobes."
+    displacement_texture: "si3d_0036_leaf1_rel_bump"
+    displacement_source: "textures/si3d_0036_leaf1_rel.png"
+    displacement_gltf: "metadata_only"
+  -
+    name: "diffusetransmission_109_si3d_0036_leaf2_a_alpha_alpha"
+    pbrt: "diffusetransmission imagemap"
+    texture: "si3d_0036_leaf2b_color"
+    gltf: "image map converted to embedded PNG"
+    source: "textures/si3d_0036_leaf2b.png"
+    alpha_texture: "si3d_0036_leaf2_a_alpha"
+    alpha_source: "textures/si3d_0036_leaf2_a.png"
+    alpha_gltf: "baked into baseColorTexture alpha"
+    transmittance_texture: "si3d_0036_leaf2b_color"
+    transmittance_source: "textures/si3d_0036_leaf2b.png"
+    transmittance_gltf: "KHR_materials_diffuse_transmission"
+    scale: 0.8
+    diffuse_transmission:
+      gltf: "KHR_materials_diffuse_transmission in extended; reflected lobe only in core"
+      factor: 0.5
+      core_base_color_factor: 0.5
+      extended_color_factor: 1.0
+      texture_gain: 1.6
+      clipped_texel_fraction:
+        reflectance: 0.00049591064453125
+      clipping_metric: "Largest single-channel fraction above 1 after texture gain, before splitting the lobes."
+    displacement_texture: "si3d_0036_leaf2_rel_bump"
+    displacement_source: "textures/si3d_0036_leaf2_rel.png"
+    displacement_gltf: "metadata_only"
+  -
+    name: "diffusetransmission_110_si3d_0036_leaf3_a_alpha_alpha"
+    pbrt: "diffusetransmission imagemap"
+    texture: "si3d_0036_leaf3b_color"
+    gltf: "image map converted to embedded PNG"
+    source: "textures/si3d_0036_leaf3b.png"
+    alpha_texture: "si3d_0036_leaf3_a_alpha"
+    alpha_source: "textures/si3d_0036_leaf3_a.png"
+    alpha_gltf: "baked into baseColorTexture alpha"
+    transmittance_texture: "si3d_0036_leaf3b_color"
+    transmittance_source: "textures/si3d_0036_leaf3b.png"
+    transmittance_gltf: "KHR_materials_diffuse_transmission"
+    scale: 0.8
+    diffuse_transmission:
+      gltf: "KHR_materials_diffuse_transmission in extended; reflected lobe only in core"
+      factor: 0.5
+      core_base_color_factor: 0.5
+      extended_color_factor: 1.0
+      texture_gain: 1.6
+      clipped_texel_fraction:
+        reflectance: 0.0
+      clipping_metric: "Largest single-channel fraction above 1 after texture gain, before splitting the lobes."
+    displacement_texture: "si3d_0036_leaf3_rel_bump"
+    displacement_source: "textures/si3d_0036_leaf3_rel.png"
+    displacement_gltf: "metadata_only"
+  -
+    name: "diffusetransmission_111_meadow_grass1_leaf1_alpha_alpha"
+    pbrt: "diffusetransmission imagemap"
+    texture: "meadow_grass1_leaf1_color"
+    gltf: "image map converted to embedded PNG"
+    source: "textures/meadow_grass1_leaf1.png"
+    alpha_texture: "meadow_grass1_leaf1_alpha"
+    alpha_source: "textures/meadow_grass1_leaf1.png"
+    alpha_gltf: "baked into baseColorTexture alpha"
+    transmittance_texture: "meadow_grass1_leaf1_color"
+    transmittance_source: "textures/meadow_grass1_leaf1.png"
+    transmittance_gltf: "KHR_materials_diffuse_transmission"
+    scale: 0.8
+    diffuse_transmission:
+      gltf: "KHR_materials_diffuse_transmission in extended; reflected lobe only in core"
+      factor: 0.5
+      core_base_color_factor: 0.5
+      extended_color_factor: 1.0
+      texture_gain: 1.6
+      clipped_texel_fraction:
+        reflectance: 0.0
+      clipping_metric: "Largest single-channel fraction above 1 after texture gain, before splitting the lobes."
+    displacement_texture: "meadow_grass1_leaf1_tr_bump"
+    displacement_source: "textures/meadow_grass1_leaf1_tr.png"
+    displacement_gltf: "metadata_only"
+  -
+    name: "diffusetransmission_112_meadow_grass1_blos1_alpha_alpha"
+    pbrt: "diffusetransmission imagemap"
+    texture: "meadow_grass1_blos1_color"
+    gltf: "image map converted to embedded PNG"
+    source: "textures/meadow_grass1_blos1.png"
+    alpha_texture: "meadow_grass1_blos1_alpha"
+    alpha_source: "textures/meadow_grass1_blos1.png"
+    alpha_gltf: "baked into baseColorTexture alpha"
+    transmittance_texture: "meadow_grass1_blos1_color"
+    transmittance_source: "textures/meadow_grass1_blos1.png"
+    transmittance_gltf: "KHR_materials_diffuse_transmission"
+    scale: 0.8
+    diffuse_transmission:
+      gltf: "KHR_materials_diffuse_transmission in extended; reflected lobe only in core"
+      factor: 0.5
+      core_base_color_factor: 0.5
+      extended_color_factor: 1.0
+      texture_gain: 1.6
+      clipped_texel_fraction:
+        reflectance: 0.0025342305501302085
+      clipping_metric: "Largest single-channel fraction above 1 after texture gain, before splitting the lobes."
+    displacement_texture: "meadow_grass1_blos1_alpha"
+    displacement_source: "textures/meadow_grass1_blos1.png"
+    displacement_gltf: "metadata_only"
+  -
+    name: "diffusetransmission_113_meadow_grass1_blos2_alpha_alpha"
+    pbrt: "diffusetransmission imagemap"
+    texture: "meadow_grass1_blos2_color"
+    gltf: "image map converted to embedded PNG"
+    source: "textures/meadow_grass1_blos2.png"
+    alpha_texture: "meadow_grass1_blos2_alpha"
+    alpha_source: "textures/meadow_grass1_blos2.png"
+    alpha_gltf: "baked into baseColorTexture alpha"
+    transmittance_texture: "meadow_grass1_blos2_color"
+    transmittance_source: "textures/meadow_grass1_blos2.png"
+    transmittance_gltf: "KHR_materials_diffuse_transmission"
+    scale: 0.8
+    diffuse_transmission:
+      gltf: "KHR_materials_diffuse_transmission in extended; reflected lobe only in core"
+      factor: 0.5
+      core_base_color_factor: 0.5
+      extended_color_factor: 1.0
+      texture_gain: 1.6
+      clipped_texel_fraction:
+        reflectance: 0.0
+      clipping_metric: "Largest single-channel fraction above 1 after texture gain, before splitting the lobes."
+    displacement_texture: "meadow_grass1_blos2_alpha"
+    displacement_source: "textures/meadow_grass1_blos2.png"
+    displacement_gltf: "metadata_only"
+  -
+    name: "coateddiffuse_114"
+    pbrt: "coateddiffuse imagemap"
+    texture: "bohlenzaun03_color"
+    roughness_mapping:
+      clearcoat:
+        source:
+          roughness: 0.5
+        remaproughness: true
+        alpha: [0.7071067811865476, 0.7071067811865476]
+        gltf_roughness: 0.8408964152537146
+    gltf: "image map converted to embedded PNG + KHR_materials_clearcoat"
+    source: "textures/bohlenzaun03.png"
+    clearcoat_factor: 1.0
+    clearcoat_roughness: 0.8408964152537146
+    base_color_mapping:
+      method: "internal_fresnel_diffuse"
+      internal_reflectance: 0.5963457597077118
+      formula: "c * (1 - F) / (1 - F * c), blended with c by clearcoat_factor"
+      color_space: "linear RGB; texture RGB decoded from and re-encoded to sRGB"
+      gltf: "baked baseColorTexture"
+      approximation: "IOR 1.5 internal-reflection approximation applied to an IOR 1.333 coat; PBRT's rough coats darken their base more than a smooth coat of their own IOR, and the 1.5 value matches them more closely; PBRT spectral and angular layer scattering are not exact"
+      coat_ior: 1.333
+    displacement_texture: "bohlenzaun03_dis_bump"
+    displacement_source: "textures/bohlenzaun03_dis.png"
+    displacement_gltf: "metadata_only"
+  -
+    name: "coateddiffuse_115"
+    pbrt: "coateddiffuse imagemap"
+    texture: "bohlenzaun01_color"
+    roughness_mapping:
+      clearcoat:
+        source:
+          roughness: 0.65
+        remaproughness: true
+        alpha: [0.806225774829855, 0.806225774829855]
+        gltf_roughness: 0.8979007600118484
+    gltf: "image map converted to embedded PNG + KHR_materials_clearcoat"
+    source: "textures/bohlenzaun01.png"
+    clearcoat_factor: 1.0
+    clearcoat_roughness: 0.8979007600118484
+    base_color_mapping:
+      method: "internal_fresnel_diffuse"
+      internal_reflectance: 0.5963457597077118
+      formula: "c * (1 - F) / (1 - F * c), blended with c by clearcoat_factor"
+      color_space: "linear RGB; texture RGB decoded from and re-encoded to sRGB"
+      gltf: "baked baseColorTexture"
+      approximation: "IOR 1.5 internal-reflection approximation applied to an IOR 1.25 coat; PBRT's rough coats darken their base more than a smooth coat of their own IOR, and the 1.5 value matches them more closely; PBRT spectral and angular layer scattering are not exact"
+      coat_ior: 1.25
+    displacement_texture: "bohlenzaun01_dis_bump"
+    displacement_source: "textures/bohlenzaun01_dis.png"
+    displacement_gltf: "metadata_only"
+  -
+    name: "coateddiffuse_116"
+    pbrt: "coateddiffuse imagemap"
+    texture: "bohlenzaun02_color"
+    roughness_mapping:
+      clearcoat:
+        source:
+          roughness: 0.5
+        remaproughness: true
+        alpha: [0.7071067811865476, 0.7071067811865476]
+        gltf_roughness: 0.8408964152537146
+    gltf: "image map converted to embedded PNG + KHR_materials_clearcoat"
+    source: "textures/bohlenzaun02.png"
+    clearcoat_factor: 1.0
+    clearcoat_roughness: 0.8408964152537146
+    base_color_mapping:
+      method: "internal_fresnel_diffuse"
+      internal_reflectance: 0.5963457597077118
+      formula: "c * (1 - F) / (1 - F * c), blended with c by clearcoat_factor"
+      color_space: "linear RGB; texture RGB decoded from and re-encoded to sRGB"
+      gltf: "baked baseColorTexture"
+      approximation: "IOR 1.5 internal-reflection approximation applied to an IOR 1.333 coat; PBRT's rough coats darken their base more than a smooth coat of their own IOR, and the 1.5 value matches them more closely; PBRT spectral and angular layer scattering are not exact"
+      coat_ior: 1.333
+    displacement_texture: "bohlenzaun02_dis_bump"
+    displacement_source: "textures/bohlenzaun02_dis.png"
+    displacement_gltf: "metadata_only"
+  -
+    name: "coateddiffuse_117"
+    pbrt: "coateddiffuse imagemap"
+    texture: "bohlenzaun03b_color"
+    roughness_mapping:
+      clearcoat:
+        source:
+          roughness: 0.5
+        remaproughness: true
+        alpha: [0.7071067811865476, 0.7071067811865476]
+        gltf_roughness: 0.8408964152537146
+    gltf: "image map converted to embedded PNG + KHR_materials_clearcoat"
+    source: "textures/bohlenzaun03b.png"
+    clearcoat_factor: 1.0
+    clearcoat_roughness: 0.8408964152537146
+    base_color_mapping:
+      method: "internal_fresnel_diffuse"
+      internal_reflectance: 0.5963457597077118
+      formula: "c * (1 - F) / (1 - F * c), blended with c by clearcoat_factor"
+      color_space: "linear RGB; texture RGB decoded from and re-encoded to sRGB"
+      gltf: "baked baseColorTexture"
+      approximation: "IOR 1.5 internal-reflection approximation applied to an IOR 1.333 coat; PBRT's rough coats darken their base more than a smooth coat of their own IOR, and the 1.5 value matches them more closely; PBRT spectral and angular layer scattering are not exact"
+      coat_ior: 1.333
+    displacement_texture: "bohlenzaun03_dis_bump"
+    displacement_source: "textures/bohlenzaun03_dis.png"
+    displacement_gltf: "metadata_only"
+  -
+    name: "coateddiffuse_118"
+    pbrt: "coateddiffuse"
+    gltf: "baseColorFactor + KHR_materials_clearcoat"
+    clearcoat_factor: 1.0
+    clearcoat_roughness: 0.924337803257961
+    base_color_mapping:
+      method: "internal_fresnel_diffuse"
+      internal_reflectance: 0.5963457597077118
+      formula: "c * (1 - F) / (1 - F * c), blended with c by clearcoat_factor"
+      color_space: "linear RGB; texture RGB decoded from and re-encoded to sRGB"
+      gltf: "baseColorFactor"
+      base_color_factor: [0.008289863117340701, 0.00394689181589596, 0.0028355559498925926]
+      approximation: "IOR 1.5 internal-reflection approximation applied to an IOR 1.333 coat; PBRT's rough coats darken their base more than a smooth coat of their own IOR, and the 1.5 value matches them more closely; PBRT spectral and angular layer scattering are not exact"
+      coat_ior: 1.333
+    roughness_mapping:
+      clearcoat:
+        source:
+          roughness: 0.73
+        remaproughness: true
+        alpha: [0.8544003745317531, 0.8544003745317531]
+        gltf_roughness: 0.924337803257961
+  -
+    name: "diffuse_119"
+    pbrt: "diffuse imagemap"
+    texture: "pbrt_soil1_color"
+    gltf: "image map converted to embedded PNG"
+    source: "textures/pbrt_soil1.png"
+    displacement_texture: "pbrt_soil1_dis3_bump"
+    displacement_source: "textures/pbrt_soil1_dis3.png"
+    displacement_gltf: "metadata_only"
+  -
+    name: "coateddiffuse_120_Aesculus_hippocastanum_lf_01_su_co_shadow_alpha_alpha"
+    pbrt: "coateddiffuse imagemap"
+    texture: "Aesculus_hippocastanum_lf_01_su_co_shadow_color"
+    roughness_mapping:
+      clearcoat:
+        source:
+          roughness: 0.5
+        remaproughness: true
+        alpha: [0.7071067811865476, 0.7071067811865476]
+        gltf_roughness: 0.8408964152537146
+    gltf: "image map converted to embedded PNG + KHR_materials_clearcoat"
+    source: "textures/Aesculus_hippocastanum_lf_01_su_co_shadow.png"
+    alpha_texture: "Aesculus_hippocastanum_lf_01_su_co_shadow_alpha"
+    alpha_source: "textures/Aesculus_hippocastanum_lf_01_su_co_shadow.png"
+    alpha_gltf: "baked into baseColorTexture alpha"
+    clearcoat_factor: 1.0
+    clearcoat_roughness: 0.8408964152537146
+    base_color_mapping:
+      method: "internal_fresnel_diffuse"
+      internal_reflectance: 0.5963457597077118
+      formula: "c * (1 - F) / (1 - F * c), blended with c by clearcoat_factor"
+      color_space: "linear RGB; texture RGB decoded from and re-encoded to sRGB"
+      gltf: "baked baseColorTexture"
+      approximation: "IOR 1.5 internal-reflection approximation applied to an IOR 1.333 coat; PBRT's rough coats darken their base more than a smooth coat of their own IOR, and the 1.5 value matches them more closely; PBRT spectral and angular layer scattering are not exact"
+      coat_ior: 1.333
+  -
+    name: "coateddiffuse_121_Aesculus_hippocastanum_lf_04_su_co_shadow_alpha_alpha"
+    pbrt: "coateddiffuse imagemap"
+    texture: "Aesculus_hippocastanum_lf_04_su_co_shadow_color"
+    roughness_mapping:
+      clearcoat:
+        source:
+          roughness: 0.48
+        remaproughness: true
+        alpha: [0.6928203230275509, 0.6928203230275509]
+        gltf_roughness: 0.8323582900575635
+    gltf: "image map converted to embedded PNG + KHR_materials_clearcoat"
+    source: "textures/Aesculus_hippocastanum_lf_04_su_co_shadow.png"
+    alpha_texture: "Aesculus_hippocastanum_lf_04_su_co_shadow_alpha"
+    alpha_source: "textures/Aesculus_hippocastanum_lf_04_su_co_shadow.png"
+    alpha_gltf: "baked into baseColorTexture alpha"
+    clearcoat_factor: 1.0
+    clearcoat_roughness: 0.8323582900575635
+    base_color_mapping:
+      method: "internal_fresnel_diffuse"
+      internal_reflectance: 0.5963457597077118
+      formula: "c * (1 - F) / (1 - F * c), blended with c by clearcoat_factor"
+      color_space: "linear RGB; texture RGB decoded from and re-encoded to sRGB"
+      gltf: "baked baseColorTexture"
+      approximation: "IOR 1.5 internal-reflection approximation applied to an IOR 1.333 coat; PBRT's rough coats darken their base more than a smooth coat of their own IOR, and the 1.5 value matches them more closely; PBRT spectral and angular layer scattering are not exact"
+      coat_ior: 1.333
+  -
+    name: "coateddiffuse_122_Aesculus_hippocastanum_lf_02_su_co_shadow_alpha_alpha"
+    pbrt: "coateddiffuse imagemap"
+    texture: "Aesculus_hippocastanum_lf_02_su_co_shadow_color"
+    roughness_mapping:
+      clearcoat:
+        source:
+          roughness: 0.48
+        remaproughness: true
+        alpha: [0.6928203230275509, 0.6928203230275509]
+        gltf_roughness: 0.8323582900575635
+    gltf: "image map converted to embedded PNG + KHR_materials_clearcoat"
+    source: "textures/Aesculus_hippocastanum_lf_02_su_co_shadow.png"
+    alpha_texture: "Aesculus_hippocastanum_lf_02_su_co_shadow_alpha"
+    alpha_source: "textures/Aesculus_hippocastanum_lf_02_su_co_shadow.png"
+    alpha_gltf: "baked into baseColorTexture alpha"
+    clearcoat_factor: 1.0
+    clearcoat_roughness: 0.8323582900575635
+    base_color_mapping:
+      method: "internal_fresnel_diffuse"
+      internal_reflectance: 0.5963457597077118
+      formula: "c * (1 - F) / (1 - F * c), blended with c by clearcoat_factor"
+      color_space: "linear RGB; texture RGB decoded from and re-encoded to sRGB"
+      gltf: "baked baseColorTexture"
+      approximation: "IOR 1.5 internal-reflection approximation applied to an IOR 1.333 coat; PBRT's rough coats darken their base more than a smooth coat of their own IOR, and the 1.5 value matches them more closely; PBRT spectral and angular layer scattering are not exact"
+      coat_ior: 1.333
+  -
+    name: "coateddiffuse_123"
+    pbrt: "coateddiffuse imagemap"
+    texture: "Aesculus_hippocastanum_br_01_co_color"
+    roughness_mapping:
+      clearcoat:
+        source:
+          roughness: 0.7
+        remaproughness: true
+        alpha: [0.8366600265340756, 0.8366600265340756]
+        gltf_roughness: 0.9146912192286945
+    gltf: "image map converted to embedded PNG + KHR_materials_clearcoat"
+    source: "textures/Aesculus_hippocastanum_br_01_co.png"
+    clearcoat_factor: 1.0
+    clearcoat_roughness: 0.9146912192286945
+    base_color_mapping:
+      method: "internal_fresnel_diffuse"
+      internal_reflectance: 0.5963457597077118
+      formula: "c * (1 - F) / (1 - F * c), blended with c by clearcoat_factor"
+      color_space: "linear RGB; texture RGB decoded from and re-encoded to sRGB"
+      gltf: "baked baseColorTexture"
+      approximation: "IOR 1.5 internal-reflection approximation applied to an IOR 1.333 coat; PBRT's rough coats darken their base more than a smooth coat of their own IOR, and the 1.5 value matches them more closely; PBRT spectral and angular layer scattering are not exact"
+      coat_ior: 1.333
+    displacement_texture: "Aesculus_hippocastanum_br_01_di_bump"
+    displacement_source: "textures/Aesculus_hippocastanum_br_01_di.png"
+    displacement_gltf: "metadata_only"
+  -
+    name: "diffusetransmission_124_Aesculus_hippocastanum_lf_04_su_co_fr_alpha_alpha"
+    pbrt: "diffusetransmission imagemap"
+    texture: "Aesculus_hippocastanum_lf_04_su_co_fr_color"
+    gltf: "image map converted to embedded PNG"
+    source: "textures/Aesculus_hippocastanum_lf_04_su_co_fr.png"
+    alpha_texture: "Aesculus_hippocastanum_lf_04_su_co_fr_alpha"
+    alpha_source: "textures/Aesculus_hippocastanum_lf_04_su_co_fr.png"
+    alpha_gltf: "baked into baseColorTexture alpha"
+    transmittance_texture: "Aesculus_hippocastanum_lf_04_su_co_fr_color"
+    transmittance_source: "textures/Aesculus_hippocastanum_lf_04_su_co_fr.png"
+    transmittance_gltf: "KHR_materials_diffuse_transmission"
+    scale: 0.8
+    diffuse_transmission:
+      gltf: "KHR_materials_diffuse_transmission in extended; reflected lobe only in core"
+      factor: 0.5
+      core_base_color_factor: 0.5
+      extended_color_factor: 1.0
+      texture_gain: 1.6
+      clipped_texel_fraction:
+        reflectance: 0.0
+      clipping_metric: "Largest single-channel fraction above 1 after texture gain, before splitting the lobes."
+    displacement_texture: "Aesculus_hippocastanum_lf_04_su_co_fr_alpha"
+    displacement_source: "textures/Aesculus_hippocastanum_lf_04_su_co_fr.png"
+    displacement_gltf: "metadata_only"
+  -
+    name: "diffusetransmission_125_Aesculus_hippocastanum_lf_02_su_co_fr_alpha_alpha"
+    pbrt: "diffusetransmission imagemap"
+    texture: "Aesculus_hippocastanum_lf_02_su_co_fr_color"
+    gltf: "image map converted to embedded PNG"
+    source: "textures/Aesculus_hippocastanum_lf_02_su_co_fr.png"
+    alpha_texture: "Aesculus_hippocastanum_lf_02_su_co_fr_alpha"
+    alpha_source: "textures/Aesculus_hippocastanum_lf_02_su_co_fr.png"
+    alpha_gltf: "baked into baseColorTexture alpha"
+    transmittance_texture: "Aesculus_hippocastanum_lf_02_su_co_fr_color"
+    transmittance_source: "textures/Aesculus_hippocastanum_lf_02_su_co_fr.png"
+    transmittance_gltf: "KHR_materials_diffuse_transmission"
+    scale: 0.8
+    diffuse_transmission:
+      gltf: "KHR_materials_diffuse_transmission in extended; reflected lobe only in core"
+      factor: 0.5
+      core_base_color_factor: 0.5
+      extended_color_factor: 1.0
+      texture_gain: 1.6
+      clipped_texel_fraction:
+        reflectance: 0.0
+      clipping_metric: "Largest single-channel fraction above 1 after texture gain, before splitting the lobes."
+    displacement_texture: "Aesculus_hippocastanum_lf_02_su_co_fr_alpha"
+    displacement_source: "textures/Aesculus_hippocastanum_lf_02_su_co_fr.png"
+    displacement_gltf: "metadata_only"
+  -
+    name: "coateddiffuse_126"
+    pbrt: "coateddiffuse imagemap"
+    texture: "meadow_grass1_branch1b_color"
+    roughness_mapping:
+      clearcoat:
+        source:
+          roughness: 0.5
+        remaproughness: true
+        alpha: [0.7071067811865476, 0.7071067811865476]
+        gltf_roughness: 0.8408964152537146
+    gltf: "image map converted to embedded PNG + KHR_materials_clearcoat"
+    source: "textures/meadow_grass1_branch1b.png"
+    clearcoat_factor: 1.0
+    clearcoat_roughness: 0.8408964152537146
+    base_color_mapping:
+      method: "internal_fresnel_diffuse"
+      internal_reflectance: 0.5963457597077118
+      formula: "c * (1 - F) / (1 - F * c), blended with c by clearcoat_factor"
+      color_space: "linear RGB; texture RGB decoded from and re-encoded to sRGB"
+      gltf: "baked baseColorTexture"
+      approximation: "IOR 1.5 internal-reflection approximation applied to an IOR 1.333 coat; PBRT's rough coats darken their base more than a smooth coat of their own IOR, and the 1.5 value matches them more closely; PBRT spectral and angular layer scattering are not exact"
+      coat_ior: 1.333
+    displacement_texture: "meadow_grass1_branch1_rel_bump"
+    displacement_source: "textures/meadow_grass1_branch1_rel.png"
+    displacement_gltf: "metadata_only"
+  -
+    name: "coateddiffuse_127_Leucanthemum_vulgare_leaf01_a_alpha_alpha"
+    pbrt: "coateddiffuse imagemap"
+    texture: "Leucanthemum_vulgare_leaf01b_color"
+    roughness_mapping:
+      clearcoat:
+        source:
+          roughness: 0.5
+        remaproughness: true
+        alpha: [0.7071067811865476, 0.7071067811865476]
+        gltf_roughness: 0.8408964152537146
+    gltf: "image map converted to embedded PNG + KHR_materials_clearcoat"
+    source: "textures/Leucanthemum_vulgare_leaf01b.png"
+    alpha_texture: "Leucanthemum_vulgare_leaf01_a_alpha"
+    alpha_source: "textures/Leucanthemum_vulgare_leaf01_a.png"
+    alpha_gltf: "baked into baseColorTexture alpha"
+    clearcoat_factor: 1.0
+    clearcoat_roughness: 0.8408964152537146
+    base_color_mapping:
+      method: "internal_fresnel_diffuse"
+      internal_reflectance: 0.5963457597077118
+      formula: "c * (1 - F) / (1 - F * c), blended with c by clearcoat_factor"
+      color_space: "linear RGB; texture RGB decoded from and re-encoded to sRGB"
+      gltf: "baked baseColorTexture"
+      approximation: "IOR 1.5 internal-reflection approximation applied to an IOR 1.333 coat; PBRT's rough coats darken their base more than a smooth coat of their own IOR, and the 1.5 value matches them more closely; PBRT spectral and angular layer scattering are not exact"
+      coat_ior: 1.333
+    displacement_texture: "Leucanthemum_vulgare_leaf01_bump"
+    displacement_source: "textures/Leucanthemum_vulgare_leaf01.png"
+    displacement_gltf: "metadata_only"
+  -
+    name: "coateddiffuse_128_Leucanthemum_vulgare_leaf02_a_alpha_alpha"
+    pbrt: "coateddiffuse imagemap"
+    texture: "Leucanthemum_vulgare_leaf02b_color"
+    roughness_mapping:
+      clearcoat:
+        source:
+          roughness: 0.5
+        remaproughness: true
+        alpha: [0.7071067811865476, 0.7071067811865476]
+        gltf_roughness: 0.8408964152537146
+    gltf: "image map converted to embedded PNG + KHR_materials_clearcoat"
+    source: "textures/Leucanthemum_vulgare_leaf02b.png"
+    alpha_texture: "Leucanthemum_vulgare_leaf02_a_alpha"
+    alpha_source: "textures/Leucanthemum_vulgare_leaf02_a.png"
+    alpha_gltf: "baked into baseColorTexture alpha"
+    clearcoat_factor: 1.0
+    clearcoat_roughness: 0.8408964152537146
+    base_color_mapping:
+      method: "internal_fresnel_diffuse"
+      internal_reflectance: 0.5963457597077118
+      formula: "c * (1 - F) / (1 - F * c), blended with c by clearcoat_factor"
+      color_space: "linear RGB; texture RGB decoded from and re-encoded to sRGB"
+      gltf: "baked baseColorTexture"
+      approximation: "IOR 1.5 internal-reflection approximation applied to an IOR 1.333 coat; PBRT's rough coats darken their base more than a smooth coat of their own IOR, and the 1.5 value matches them more closely; PBRT spectral and angular layer scattering are not exact"
+      coat_ior: 1.333
+    displacement_texture: "Leucanthemum_vulgare_leaf02_bump"
+    displacement_source: "textures/Leucanthemum_vulgare_leaf02.png"
+    displacement_gltf: "metadata_only"
+  -
+    name: "coateddiffuse_129_Leucanthemum_vulgare_petal04_a_alpha_alpha"
+    pbrt: "coateddiffuse imagemap"
+    texture: "Leucanthemum_vulgare_petal04b_color"
+    roughness_mapping:
+      clearcoat:
+        source:
+          roughness: 0.5
+        remaproughness: true
+        alpha: [0.7071067811865476, 0.7071067811865476]
+        gltf_roughness: 0.8408964152537146
+    gltf: "image map converted to embedded PNG + KHR_materials_clearcoat"
+    source: "textures/Leucanthemum_vulgare_petal04b.png"
+    alpha_texture: "Leucanthemum_vulgare_petal04_a_alpha"
+    alpha_source: "textures/Leucanthemum_vulgare_petal04_a.png"
+    alpha_gltf: "baked into baseColorTexture alpha"
+    clearcoat_factor: 1.0
+    clearcoat_roughness: 0.8408964152537146
+    base_color_mapping:
+      method: "internal_fresnel_diffuse"
+      internal_reflectance: 0.5963457597077118
+      formula: "c * (1 - F) / (1 - F * c), blended with c by clearcoat_factor"
+      color_space: "linear RGB; texture RGB decoded from and re-encoded to sRGB"
+      gltf: "baked baseColorTexture"
+      approximation: "IOR 1.5 internal-reflection approximation applied to an IOR 1.333 coat; PBRT's rough coats darken their base more than a smooth coat of their own IOR, and the 1.5 value matches them more closely; PBRT spectral and angular layer scattering are not exact"
+      coat_ior: 1.333
+  -
+    name: "coateddiffuse_130_Leucanthemum_vulgare_petal03_a_alpha_alpha"
+    pbrt: "coateddiffuse imagemap"
+    texture: "Leucanthemum_vulgare_petal03b_color"
+    roughness_mapping:
+      clearcoat:
+        source:
+          roughness: 0.5
+        remaproughness: true
+        alpha: [0.7071067811865476, 0.7071067811865476]
+        gltf_roughness: 0.8408964152537146
+    gltf: "image map converted to embedded PNG + KHR_materials_clearcoat"
+    source: "textures/Leucanthemum_vulgare_petal03b.png"
+    alpha_texture: "Leucanthemum_vulgare_petal03_a_alpha"
+    alpha_source: "textures/Leucanthemum_vulgare_petal03_a.png"
+    alpha_gltf: "baked into baseColorTexture alpha"
+    clearcoat_factor: 1.0
+    clearcoat_roughness: 0.8408964152537146
+    base_color_mapping:
+      method: "internal_fresnel_diffuse"
+      internal_reflectance: 0.5963457597077118
+      formula: "c * (1 - F) / (1 - F * c), blended with c by clearcoat_factor"
+      color_space: "linear RGB; texture RGB decoded from and re-encoded to sRGB"
+      gltf: "baked baseColorTexture"
+      approximation: "IOR 1.5 internal-reflection approximation applied to an IOR 1.333 coat; PBRT's rough coats darken their base more than a smooth coat of their own IOR, and the 1.5 value matches them more closely; PBRT spectral and angular layer scattering are not exact"
+      coat_ior: 1.333
+  -
+    name: "coateddiffuse_131_Leucanthemum_vulgare_petal02_a_alpha_alpha"
+    pbrt: "coateddiffuse imagemap"
+    texture: "Leucanthemum_vulgare_petal02b_color"
+    roughness_mapping:
+      clearcoat:
+        source:
+          roughness: 0.5
+        remaproughness: true
+        alpha: [0.7071067811865476, 0.7071067811865476]
+        gltf_roughness: 0.8408964152537146
+    gltf: "image map converted to embedded PNG + KHR_materials_clearcoat"
+    source: "textures/Leucanthemum_vulgare_petal02b.png"
+    alpha_texture: "Leucanthemum_vulgare_petal02_a_alpha"
+    alpha_source: "textures/Leucanthemum_vulgare_petal02_a.png"
+    alpha_gltf: "baked into baseColorTexture alpha"
+    clearcoat_factor: 1.0
+    clearcoat_roughness: 0.8408964152537146
+    base_color_mapping:
+      method: "internal_fresnel_diffuse"
+      internal_reflectance: 0.5963457597077118
+      formula: "c * (1 - F) / (1 - F * c), blended with c by clearcoat_factor"
+      color_space: "linear RGB; texture RGB decoded from and re-encoded to sRGB"
+      gltf: "baked baseColorTexture"
+      approximation: "IOR 1.5 internal-reflection approximation applied to an IOR 1.333 coat; PBRT's rough coats darken their base more than a smooth coat of their own IOR, and the 1.5 value matches them more closely; PBRT spectral and angular layer scattering are not exact"
+      coat_ior: 1.333
+  -
+    name: "coateddiffuse_132_Leucanthemum_vulgare_petal01_a_alpha_alpha"
+    pbrt: "coateddiffuse imagemap"
+    texture: "Leucanthemum_vulgare_petal01b_color"
+    roughness_mapping:
+      clearcoat:
+        source:
+          roughness: 0.5
+        remaproughness: true
+        alpha: [0.7071067811865476, 0.7071067811865476]
+        gltf_roughness: 0.8408964152537146
+    gltf: "image map converted to embedded PNG + KHR_materials_clearcoat"
+    source: "textures/Leucanthemum_vulgare_petal01b.png"
+    alpha_texture: "Leucanthemum_vulgare_petal01_a_alpha"
+    alpha_source: "textures/Leucanthemum_vulgare_petal01_a.png"
+    alpha_gltf: "baked into baseColorTexture alpha"
+    clearcoat_factor: 1.0
+    clearcoat_roughness: 0.8408964152537146
+    base_color_mapping:
+      method: "internal_fresnel_diffuse"
+      internal_reflectance: 0.5963457597077118
+      formula: "c * (1 - F) / (1 - F * c), blended with c by clearcoat_factor"
+      color_space: "linear RGB; texture RGB decoded from and re-encoded to sRGB"
+      gltf: "baked baseColorTexture"
+      approximation: "IOR 1.5 internal-reflection approximation applied to an IOR 1.333 coat; PBRT's rough coats darken their base more than a smooth coat of their own IOR, and the 1.5 value matches them more closely; PBRT spectral and angular layer scattering are not exact"
+      coat_ior: 1.333
+  -
+    name: "coateddiffuse_133_meadow_weed1_a_alpha_alpha"
+    pbrt: "coateddiffuse imagemap"
+    texture: "meadow_weed1b_color"
+    roughness_mapping:
+      clearcoat:
+        source:
+          roughness: 0.5
+        remaproughness: true
+        alpha: [0.7071067811865476, 0.7071067811865476]
+        gltf_roughness: 0.8408964152537146
+    gltf: "image map converted to embedded PNG + KHR_materials_clearcoat"
+    source: "textures/meadow_weed1b.png"
+    alpha_texture: "meadow_weed1_a_alpha"
+    alpha_source: "textures/meadow_weed1_a.png"
+    alpha_gltf: "baked into baseColorTexture alpha"
+    clearcoat_factor: 1.0
+    clearcoat_roughness: 0.8408964152537146
+    base_color_mapping:
+      method: "internal_fresnel_diffuse"
+      internal_reflectance: 0.5963457597077118
+      formula: "c * (1 - F) / (1 - F * c), blended with c by clearcoat_factor"
+      color_space: "linear RGB; texture RGB decoded from and re-encoded to sRGB"
+      gltf: "baked baseColorTexture"
+      approximation: "IOR 1.5 internal-reflection approximation applied to an IOR 1.333 coat; PBRT's rough coats darken their base more than a smooth coat of their own IOR, and the 1.5 value matches them more closely; PBRT spectral and angular layer scattering are not exact"
+      coat_ior: 1.333
+    displacement_texture: "meadow_weed1_bump"
+    displacement_source: "textures/meadow_weed1.png"
+    displacement_gltf: "metadata_only"
+  -
+    name: "coateddiffuse_134_meadow_weed2_alpha_alpha"
+    pbrt: "coateddiffuse imagemap"
+    texture: "meadow_weed2b_color"
+    roughness_mapping:
+      clearcoat:
+        source:
+          roughness: 0.5
+        remaproughness: true
+        alpha: [0.7071067811865476, 0.7071067811865476]
+        gltf_roughness: 0.8408964152537146
+    gltf: "image map converted to embedded PNG + KHR_materials_clearcoat"
+    source: "textures/meadow_weed2b.png"
+    alpha_texture: "meadow_weed2_alpha"
+    alpha_source: "textures/meadow_weed2.png"
+    alpha_gltf: "baked into baseColorTexture alpha"
+    clearcoat_factor: 1.0
+    clearcoat_roughness: 0.8408964152537146
+    base_color_mapping:
+      method: "internal_fresnel_diffuse"
+      internal_reflectance: 0.5963457597077118
+      formula: "c * (1 - F) / (1 - F * c), blended with c by clearcoat_factor"
+      color_space: "linear RGB; texture RGB decoded from and re-encoded to sRGB"
+      gltf: "baked baseColorTexture"
+      approximation: "IOR 1.5 internal-reflection approximation applied to an IOR 1.333 coat; PBRT's rough coats darken their base more than a smooth coat of their own IOR, and the 1.5 value matches them more closely; PBRT spectral and angular layer scattering are not exact"
+      coat_ior: 1.333
+    displacement_texture: "meadow_weed2_sp_bump"
+    displacement_source: "textures/meadow_weed2_sp.png"
+    displacement_gltf: "metadata_only"
+  -
+    name: "coateddiffuse_135"
+    pbrt: "coateddiffuse imagemap"
+    texture: "pbrt_path_color"
+    roughness_mapping:
+      clearcoat:
+        source:
+          roughness: 0.5
+        remaproughness: true
+        alpha: [0.7071067811865476, 0.7071067811865476]
+        gltf_roughness: 0.8408964152537146
+    gltf: "image map converted to embedded PNG + KHR_materials_clearcoat"
+    source: "textures/pbrt_path.png"
+    clearcoat_factor: 1.0
+    clearcoat_roughness: 0.8408964152537146
+    base_color_mapping:
+      method: "internal_fresnel_diffuse"
+      internal_reflectance: 0.5963457597077118
+      formula: "c * (1 - F) / (1 - F * c), blended with c by clearcoat_factor"
+      color_space: "linear RGB; texture RGB decoded from and re-encoded to sRGB"
+      gltf: "baked baseColorTexture"
+      approximation: "IOR 1.5 internal-reflection approximation applied to an IOR 1.333 coat; PBRT's rough coats darken their base more than a smooth coat of their own IOR, and the 1.5 value matches them more closely; PBRT spectral and angular layer scattering are not exact"
+      coat_ior: 1.333
+    displacement_texture: "pbrt_path_dis_bump"
+    displacement_source: "textures/pbrt_path_dis.png"
+    displacement_gltf: "metadata_only"
+  -
+    name: "dielectric_136"
+    pbrt: "dielectric"
+    gltf: "alpha blend fallback + KHR_materials_transmission + KHR_materials_ior"
+    eta: 1.3
+    roughness_mapping:
+      base:
+        remaproughness: true
+        alpha: [0.0, 0.0]
+        gltf_roughness: 0.0
+    volume_gltf: "KHR_materials_volume"
+    thickness_factor: 400.0
+light_mappings:
+  -
+    pbrt: "infinite"
+    gltf: "separate equirectangular HDR file"
+    source: "textures/qwantani_puresky_4k_equiarea.exr"
+    pbrt_transform: [0.8660254037844384, 0.0, 0.5000000000000004, 0.0, 0.5000000000000004, 0.0, -0.8660254037844384, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+    environment_map:
+      uri: "landscape_environment.hdr"
+      license_uri: "landscape_environment_LICENSE.txt"
+      file: "scenes/landscape/gltf/landscape_environment.hdr"
+      license_file: "scenes/landscape/gltf/landscape_environment_LICENSE.txt"
+      license: "CC0-1.0"
+      map: "landscape/textures/qwantani_puresky_4k_equiarea.exr"
+      projection: "equirectangular Radiance RGBE"
+      orientation: "glTF world: top row +Y, center column +X, three-quarter column +Z"
+      resolution: [2048, 1024]
+      intensity_scale: 3.0
+approximations: ["coateddiffuse_clearcoat", "dielectric_transmission_ior", "environment_map_equirectangular_hdr"]
+losses: ["render_sampler", "film_output", "displacement_texture", "infinite_environment_light", "camera_depth_of_field"]
+instancing:
+  gltf: "EXT_mesh_gpu_instancing: one node per PBRT object, TRANSLATION, ROTATION and SCALE per instance"
+  object_definitions: 30
+  object_instances: 30259
+  instances: 30034
+  instanced_nodes: 28
+  instanced_triangles: 4129962695
+  empty_object_instances: 225
+  unplaced_object_definitions: ["xref_Tilia_tomentosa_02medium.c4d Instance", "xref_Aesculus_02medium.c4d Instance"]
+  max_matrix_error: 6.626075844951007e-08
+  mirrored_instances: 0
+  top_level_triangles: 4746609
+  member_transforms: "baked into vertices; PBRT applies the instance transform after each member shape's own transform"
+geometry:
+  shared_source_meshes: 83
+  sharing: "identical source meshes with the same baked transform and visibility share accessors"
+  degenerate_triangles_removed: 136225
+  transparent_triangles_removed: 65863
+  placed_degenerate_triangles_removed: 7223659
+  placed_transparent_triangles_removed: 182786855
+  transparent_triangle_rule: "removed where a bilinear repeating baseColor alpha lookup is below alphaCutoff over the whole triangle"
+  default_uv_meshes: 1
+  unused_textures: "omitted; identical images stored once"
+  water_volumes:
+    method: "vertical walls along the welded perimeter and a flat floor below the terrain; depth and floor Y in mesh units"
+    meshes:
+      -
+        mesh: "368_dielectric_136"
+        surface_triangles: 415736
+        closure_triangles: 7636
+        floor_y: -399.3603210449219
+      -
+        mesh: "369_dielectric_136"
+        surface_triangles: 271172
+        closure_triangles: 9478
+        floor_y: -388.7482604980469
+  simplification:
+    algorithm: "meshopt_simplifyWithAttributes"
+    library: "build/meshoptimizer/Release/meshoptimizer.dll"
+    error_metric: "absolute position error in source scene units, with weighted normal and UV differences"
+    normal_weight: 0.5
+    uv_weight: 1.0
+    rules:
+      -
+        pattern: "dielectric:rgb"
+        error_limit: 0.05
+      -
+        pattern: "*:*_tr_*"
+        error_limit: 0.05
+      -
+        pattern: "*:*bark*"
+        error_limit: 0.05
+      -
+        pattern: "*:pbrt_*"
+        error_limit: 0.05
+    input_triangles: 4904654
+    triangles: 2632491
+    meshes:
+      -
+        mesh: "299_diffuse_119"
+        source: "mesh_00300.ply"
+        error_limit: 0.05
+        result_error: 0.04372392222285271
+        input_triangles: 2744
+        triangles: 2740
+      -
+        mesh: "300_diffusetransmission_69"
+        source: "mesh_00301.ply"
+        error_limit: 0.05
+        result_error: 0.049188122153282166
+        input_triangles: 51150
+        triangles: 50990
+      -
+        mesh: "301_diffusetransmission_70"
+        source: "mesh_00302.ply"
+        error_limit: 0.05
+        result_error: 0.04985619708895683
+        input_triangles: 90636
+        triangles: 90412
+      -
+        mesh: "302_diffusetransmission_64"
+        source: "mesh_00303.ply"
+        error_limit: 0.05
+        result_error: 0.04994523152709007
+        input_triangles: 45284
+        triangles: 45054
+      -
+        mesh: "315_diffusetransmission_69"
+        source: "mesh_00316.ply"
+        error_limit: 0.05
+        result_error: 0.04186515137553215
+        input_triangles: 51150
+        triangles: 51132
+      -
+        mesh: "316_diffusetransmission_70"
+        source: "mesh_00317.ply"
+        error_limit: 0.05
+        result_error: 0.049242157489061356
+        input_triangles: 90636
+        triangles: 90586
+      -
+        mesh: "317_diffusetransmission_64"
+        source: "mesh_00318.ply"
+        error_limit: 0.05
+        result_error: 0.04932528734207153
+        input_triangles: 45284
+        triangles: 45250
+      -
+        mesh: "323_coateddiffuse_75"
+        source: "mesh_00324.ply"
+        error_limit: 0.05
+        result_error: 0.0
+        input_triangles: 6808
+        triangles: 6808
+      -
+        mesh: "326_coateddiffuse_74"
+        source: "mesh_00327.ply"
+        error_limit: 0.05
+        result_error: 0.049426183104515076
+        input_triangles: 13224
+        triangles: 13206
+      -
+        mesh: "327_coateddiffuse_75"
+        source: "mesh_00328.ply"
+        error_limit: 0.05
+        result_error: 0.0
+        input_triangles: 35179
+        triangles: 35179
+      -
+        mesh: "336_coateddiffuse_74"
+        source: "mesh_00337.ply"
+        error_limit: 0.05
+        result_error: 0.04971161112189293
+        input_triangles: 6144
+        triangles: 6132
+      -
+        mesh: "337_coateddiffuse_57"
+        source: "mesh_00338.ply"
+        error_limit: 0.05
+        result_error: 0.04397077113389969
+        input_triangles: 7600
+        triangles: 7594
+      -
+        mesh: "342_diffuse_119"
+        source: "mesh_00343.ply"
+        error_limit: 0.05
+        result_error: 0.04992964118719101
+        input_triangles: 3306
+        triangles: 3058
+      -
+        mesh: "365_coateddiffuse_135"
+        source: "mesh_00366.ply"
+        error_limit: 0.05
+        result_error: 0.04924672469496727
+        input_triangles: 31020
+        triangles: 30425
+      -
+        mesh: "366_diffuse_119"
+        source: "mesh_00367.ply"
+        error_limit: 0.05
+        result_error: 0.0495925173163414
+        input_triangles: 222186
+        triangles: 193427
+      -
+        mesh: "367_diffuse_119"
+        source: "mesh_00368.ply"
+        error_limit: 0.05
+        result_error: 0.0
+        input_triangles: 50
+        triangles: 46
+      -
+        mesh: "368_dielectric_136"
+        source: "mesh_00369.ply"
+        error_limit: 0.05
+        result_error: 0.04974233731627464
+        input_triangles: 450560
+        triangles: 415736
+      -
+        mesh: "369_dielectric_136"
+        source: "mesh_00370.ply"
+        error_limit: 0.05
+        result_error: 0.049969956278800964
+        input_triangles: 1916928
+        triangles: 271172
+      -
+        mesh: "00_coateddiffuse_01"
+        source: "mesh_00001.ply"
+        error_limit: 0.05
+        result_error: 0.0
+        input_triangles: 580
+        triangles: 580
+      -
+        mesh: "01_coateddiffuse_01"
+        source: "mesh_00002.ply"
+        error_limit: 0.05
+        result_error: 0.04912269487977028
+        input_triangles: 21910
+        triangles: 21875
+      -
+        mesh: "05_coateddiffuse_01"
+        source: "mesh_00006.ply"
+        error_limit: 0.05
+        result_error: 0.0
+        input_triangles: 200
+        triangles: 200
+      -
+        mesh: "63_coateddiffuse_46"
+        source: "mesh_00064.ply"
+        error_limit: 0.05
+        result_error: 0.049806900322437286
+        input_triangles: 5248
+        triangles: 3864
+      -
+        mesh: "64_coateddiffuse_47"
+        source: "mesh_00065.ply"
+        error_limit: 0.05
+        result_error: 0.048990603536367416
+        input_triangles: 867072
+        triangles: 459253
+      -
+        mesh: "65_coateddiffuse_47"
+        source: "mesh_00066.ply"
+        error_limit: 0.05
+        result_error: 0.0496838241815567
+        input_triangles: 311296
+        triangles: 167858
+      -
+        mesh: "66_coateddiffuse_46"
+        source: "mesh_00067.ply"
+        error_limit: 0.05
+        result_error: 0.04959775507450104
+        input_triangles: 960
+        triangles: 948
+      -
+        mesh: "67_coateddiffuse_46"
+        source: "mesh_00068.ply"
+        error_limit: 0.05
+        result_error: 0.049426719546318054
+        input_triangles: 36816
+        triangles: 35766
+      -
+        mesh: "72_diffusetransmission_52"
+        source: "mesh_00073.ply"
+        error_limit: 0.05
+        result_error: 0.04890337958931923
+        input_triangles: 11170
+        triangles: 11168
+      -
+        mesh: "101_coateddiffuse_01"
+        source: "mesh_00102.ply"
+        error_limit: 0.05
+        result_error: 0.0
+        input_triangles: 560
+        triangles: 560
+      -
+        mesh: "102_coateddiffuse_01"
+        source: "mesh_00103.ply"
+        error_limit: 0.05
+        result_error: 0.048783015459775925
+        input_triangles: 21370
+        triangles: 21326
+      -
+        mesh: "106_coateddiffuse_01"
+        source: "mesh_00107.ply"
+        error_limit: 0.05
+        result_error: 0.0
+        input_triangles: 200
+        triangles: 200
+      -
+        mesh: "125_diffusetransmission_69"
+        source: "mesh_00126.ply"
+        error_limit: 0.05
+        result_error: 0.03876298666000366
+        input_triangles: 71730
+        triangles: 71722
+      -
+        mesh: "126_diffusetransmission_70"
+        source: "mesh_00127.ply"
+        error_limit: 0.05
+        result_error: 0.049201663583517075
+        input_triangles: 115098
+        triangles: 115078
+      -
+        mesh: "127_diffusetransmission_64"
+        source: "mesh_00128.ply"
+        error_limit: 0.05
+        result_error: 0.04497263580560684
+        input_triangles: 148812
+        triangles: 148788
+      -
+        mesh: "132_coateddiffuse_74"
+        source: "mesh_00133.ply"
+        error_limit: 0.05
+        result_error: 0.04824482277035713
+        input_triangles: 6160
+        triangles: 6094
+      -
+        mesh: "133_coateddiffuse_75"
+        source: "mesh_00134.ply"
+        error_limit: 0.05
+        result_error: 0.0
+        input_triangles: 2910
+        triangles: 2910
+      -
+        mesh: "154_coateddiffuse_75"
+        source: "mesh_00155.ply"
+        error_limit: 0.05
+        result_error: 0.04984842613339424
+        input_triangles: 1020
+        triangles: 976
+      -
+        mesh: "155_coateddiffuse_75"
+        source: "mesh_00156.ply"
+        error_limit: 0.05
+        result_error: 0.04914911463856697
+        input_triangles: 21080
+        triangles: 19494
+      -
+        mesh: "156_coateddiffuse_75"
+        source: "mesh_00157.ply"
+        error_limit: 0.05
+        result_error: 0.048998646438121796
+        input_triangles: 20739
+        triangles: 20729
+      -
+        mesh: "158_coateddiffuse_74"
+        source: "mesh_00159.ply"
+        error_limit: 0.05
+        result_error: 0.0
+        input_triangles: 130050
+        triangles: 130050
+      -
+        mesh: "159_coateddiffuse_74"
+        source: "mesh_00160.ply"
+        error_limit: 0.05
+        result_error: 0.049890413880348206
+        input_triangles: 8080
+        triangles: 7931
+      -
+        mesh: "165_coateddiffuse_84"
+        source: "mesh_00166.ply"
+        error_limit: 0.05
+        result_error: 0.04987833648920059
+        input_triangles: 1932
+        triangles: 1724
+      -
+        mesh: "166_coateddiffuse_84"
+        source: "mesh_00167.ply"
+        error_limit: 0.05
+        result_error: 0.049781858921051025
+        input_triangles: 29772
+        triangles: 24450
+opacity_micromaps:
+  gltf: "EXT_mesh_opacity_micromap, optional; one micromap shared by every masked primitive"
+  specification: "draft, https://github.com/KhronosGroup/glTF/pull/2623"
+  baker: "meshoptimizer meshopt_opacityMapMeasure, Rasterize and Compact"
+  source: "baseColor texture alpha, baseColorFactor alpha and alphaCutoff; bilinear lookup, repeat wrapping"
+  format: "4-state"
+  max_subdivision_level: 6
+  target_microtriangle_edge_texels: 2.0
+  baked_primitives: 191
+  baked_index_buffers: 172
+  triangles: 5905904
+  distinct_uv_triangles: 29076
+  micromap_triangles: 16083
+  uniform_triangles:
+    transparent: 29841
+    opaque: 237365
+    unknown_transparent: 12
+    unknown_opaque: 4
+  usage:
+    -
+      level: 1
+      count: 6
+    -
+      level: 2
+      count: 70
+    -
+      level: 3
+      count: 389
+    -
+      level: 4
+      count: 970
+    -
+      level: 5
+      count: 2765
+    -
+      level: 6
+      count: 11883
+  data_bytes: 12944622
+  record_bytes: 128664
+  index_bytes: 11811808
+  buffer_bytes: 24885152
+  area_fractions:
+    transparent: 0.4364
+    opaque: 0.4611
+    unknown_transparent: 0.0465
+    unknown_opaque: 0.056
+  placed_area_fractions:
+    transparent: 0.4283
+    opaque: 0.4904
+    unknown_transparent: 0.0381
+    unknown_opaque: 0.0432
+  area_weighting: "triangle area in mesh space; placed fractions multiply by the node and instance count"
+  audit:
+    method: "dense bilinear samples per microtriangle, indexed with the extension's Appendix A function"
+    micromap_triangles: 256
+    microtriangles: 579217
+    opaque_with_hidden_sample: 318
+    transparent_with_visible_sample: 229
+  buffer: "landscape_omm.bin"
+reference_render:
+  scene: "landscape"
+  renderer: "vk_gltf_renderer"
+  executable_sha256: "b8d19eac8e8175fae357e1562b0acc9c0e6b026b1e73ded83000aa08d45a7a04"
+  gpu: "NVIDIA GeForce RTX 4060 Laptop GPU"
+  resolution: [1920, 1080]
+  max_bounces: 5
+  denoiser: "none"
+  environment_map: "landscape_environment.hdr"
+  environment_strength: 3.0
+  tone_mapping: "Clip (sRGB)"
+  frames:
+    -
+      gltf_scene: 0
+      gltf_camera: 0
+      name: "view-0"
+      camera: "Camera"
+      image: "landscape.png"
+      yfov_degrees: 44.095898
+      samples_per_pixel: 512
+      lens_radius_m: 0.00125
+      focal_distance_m: 30.0
+      iso: 150
+      exposure_multiplier: 1.5
+      white_balance_kelvin: 9000
+      options: "--headless --size 1920 1080 --frames 0 --envSystem 1 --hdrIntensity 3 --renderSystem 0 --ptMaxDepth 5 --ptTechnique 1 --ptUseSER 1 --ptOptimalShader 1 --ptSamples 1 --ptAdaptiveSampling 0 --ptAutoFocus 0 --ptFireflyClamp 0 --ptShadowTransmission 0 --animPlay 0 --dlssEnable 0 --oidnEnable 0 --tmMethod 2 --tmAutoExposure 0 --tmTemperature 9000 --tmVignette 0 --tmDither 1 --dbgVisualization 0 --useOpacityMicromap 1 --cameraString \"{30.382793783, 1.799999980, -36.891674239}, {26.446548257, 2.201317909, -27.707725237}, {0.015809567, 0.999194390, -0.036886561}, {44.095898000}, {0.000100000, 192.729624223}\" --ptMaxSamples 512 --ptAperture 0.0000015625 --ptFocalDistance 30.0 --tmExposure 1.5"
+      render_seconds: 43.75
+    -
+      gltf_scene: 0
+      gltf_camera: 1
+      name: "view-1"
+      camera: "view-1"
+      image: "landscape_view-1.png"
+      yfov_degrees: 39.760704
+      samples_per_pixel: 512
+      lens_radius_m: 0.0014
+      focal_distance_m: 30.0
+      iso: 200
+      exposure_multiplier: 2.0
+      white_balance_kelvin: 9000
+      options: "--headless --size 1920 1080 --frames 0 --envSystem 1 --hdrIntensity 3 --renderSystem 0 --ptMaxDepth 5 --ptTechnique 1 --ptUseSER 1 --ptOptimalShader 1 --ptSamples 1 --ptAdaptiveSampling 0 --ptAutoFocus 0 --ptFireflyClamp 0 --ptShadowTransmission 0 --animPlay 0 --dlssEnable 0 --oidnEnable 0 --tmMethod 2 --tmAutoExposure 0 --tmTemperature 9000 --tmVignette 0 --tmDither 1 --dbgVisualization 0 --useOpacityMicromap 1 --cameraString \"{30.382794139, 18.800000187, -36.891674933}, {26.756539867, 14.892688941, -28.430989696}, {-0.153925359, 0.920504838, 0.359134776}, {39.760704000}, {0.000100000, 192.729624223}\" --ptMaxSamples 512 --ptAperture 0.00000196 --ptFocalDistance 30.0 --tmExposure 2.0"
+      render_seconds: 48.28
+    -
+      gltf_scene: 0
+      gltf_camera: 2
+      name: "view-2"
+      camera: "view-2"
+      image: "landscape_view-2.png"
+      yfov_degrees: 31.417274
+      samples_per_pixel: 512
+      lens_radius_m: 0.00225
+      focal_distance_m: 50.0
+      iso: 400
+      exposure_multiplier: 4.0
+      white_balance_kelvin: 9000
+      options: "--headless --size 1920 1080 --frames 0 --envSystem 1 --hdrIntensity 3 --renderSystem 0 --ptMaxDepth 5 --ptTechnique 1 --ptUseSER 1 --ptOptimalShader 1 --ptSamples 1 --ptAdaptiveSampling 0 --ptAutoFocus 0 --ptFireflyClamp 0 --ptShadowTransmission 0 --animPlay 0 --dlssEnable 0 --oidnEnable 0 --tmMethod 2 --tmAutoExposure 0 --tmTemperature 9000 --tmVignette 0 --tmDither 1 --dbgVisualization 0 --useOpacityMicromap 1 --cameraString \"{-61.106391270, 44.006657693, -20.919739994}, {-53.932408622, 37.565863216, -18.264528738}, {0.604034576, 0.764958647, 0.223563324}, {31.417274000}, {0.000100000, 192.729624223}\" --ptMaxSamples 512 --ptAperture 0.0000050625 --ptFocalDistance 50.0 --tmExposure 4.0"
+      render_seconds: 58.71
+    -
+      gltf_scene: 0
+      gltf_camera: 3
+      name: "view-3"
+      camera: "view-3"
+      image: "landscape_view-3.png"
+      yfov_degrees: 16.46069
+      samples_per_pixel: 2048
+      lens_radius_m: 0.04375
+      focal_distance_m: 4.6476944
+      iso: 150
+      exposure_multiplier: 1.5
+      white_balance_kelvin: 9000
+      options: "--headless --size 1920 1080 --frames 0 --envSystem 1 --hdrIntensity 3 --renderSystem 0 --ptMaxDepth 5 --ptTechnique 1 --ptUseSER 1 --ptOptimalShader 1 --ptSamples 1 --ptAdaptiveSampling 0 --ptAutoFocus 0 --ptFireflyClamp 0 --ptShadowTransmission 0 --animPlay 0 --dlssEnable 0 --oidnEnable 0 --tmMethod 2 --tmAutoExposure 0 --tmTemperature 9000 --tmVignette 0 --tmDither 1 --dbgVisualization 0 --useOpacityMicromap 1 --cameraString \"{23.150001120, 0.649999997, -20.840000475}, {17.135516764, 0.998994965, -12.858510479}, {-0.021003041, -0.999390814, 0.027871976}, {16.460690000}, {0.000100000, 192.729624223}\" --ptMaxSamples 2048 --ptAperture 0.0019140625 --ptFocalDistance 4.6476944 --tmExposure 1.5"
+      render_seconds: 199.78
+      camera_roll_degrees: 180
+      output_rotation_degrees: 180
+    -
+      gltf_scene: 0
+      gltf_camera: 4
+      name: "view-4"
+      camera: "view-4"
+      image: "landscape_view-4.png"
+      yfov_degrees: 28.409271
+      samples_per_pixel: 512
+      lens_radius_m: 0.0025
+      focal_distance_m: 20.0
+      iso: 300
+      exposure_multiplier: 3.0
+      white_balance_kelvin: 9000
+      options: "--headless --size 1920 1080 --frames 0 --envSystem 1 --hdrIntensity 3 --renderSystem 0 --ptMaxDepth 5 --ptTechnique 1 --ptUseSER 1 --ptOptimalShader 1 --ptSamples 1 --ptAdaptiveSampling 0 --ptAutoFocus 0 --ptFireflyClamp 0 --ptShadowTransmission 0 --animPlay 0 --dlssEnable 0 --oidnEnable 0 --tmMethod 2 --tmAutoExposure 0 --tmTemperature 9000 --tmVignette 0 --tmDither 1 --dbgVisualization 0 --useOpacityMicromap 1 --cameraString \"{4.950099055, 21.999999212, 54.392246556}, {4.683057275, 17.243757184, 45.599815080}, {-0.014438895, 0.879648584, -0.475404989}, {28.409271000}, {0.000100000, 192.729624223}\" --ptMaxSamples 512 --ptAperture 0.00000625 --ptFocalDistance 20.0 --tmExposure 3.0"
+      render_seconds: 42.8

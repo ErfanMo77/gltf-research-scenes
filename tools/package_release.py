@@ -42,6 +42,10 @@ def reference_render_pending(scene_id: str) -> bool:
 def reference_render(report: Path, required: bool = True) -> Path | None:
     match = REFERENCE_RENDER_IMAGE.search(report.read_text(encoding="utf-8"))
     if not match:
+        # A multi-view report can name its main image in the first frame.
+        frames = frame_renders(report)
+        if frames:
+            return frames[0]
         if required:
             raise SystemExit(f"missing reference_render image field: {report}")
         return None

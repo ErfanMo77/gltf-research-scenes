@@ -31,17 +31,21 @@ For basic importer and engine testing, use the `core` version. And use the `exte
 
 Classroom 2 is supplied as a single `classroom2.glb`, with its textures and camera embedded.
 
-[Transparent Machines](scenes/transparent-machines/) requires `EXT_mesh_gpu_instancing` in both variants. Its five frames are separate glTF scenes, each with its own camera.
+[Landscape](scenes/landscape/) and [Transparent Machines](scenes/transparent-machines/) require `EXT_mesh_gpu_instancing` in both variants. Landscape has [five camera views](scenes/landscape/README.md#reference-renders) in one static scene. Transparent Machines has five separate glTF scenes, each with its own camera.
 
 ## Download
 
 Download the [`latest release`](https://github.com/ErfanMo77/gltf-research-scenes/releases/latest) for the packaged GLB collection.
+- `gltf_research_scenes_glb.zip` contains 61 GLB files for 31 scenes, excluding Landscape.
+- `gltf_research_scenes_landscape.zip` contains both Landscape glTF variants, their shared buffer, and the optional opacity micromaps. Extract the entire `landscape` folder so both variants can find their buffers.
 
 Clone the repository for the full asset set: sources, .gltf files, textures, metadata, and licenses.
 
 ## Scenes
 
-Most reference images are Blender 5.3 Cycles renders. Cornell Caustic uses PBRT v4 photon mapping (SPPM), and Head and SSS Dragon use [vk_gltf_renderer](https://github.com/nvpro-samples/vk_gltf_renderer) to render their draft scattering materials. The images are in each scene's `gltf/` folder, and render settings are recorded under `reference_render` in `conversion.yaml`.
+Most reference images are Blender 5.3 Cycles renders. Cornell Caustic uses PBRT v4 photon mapping (SPPM). Head and SSS Dragon use [vk_gltf_renderer](https://github.com/nvpro-samples/vk_gltf_renderer) for their draft scattering materials. Landscape uses the same renderer for all five 1080p views.
+
+Each scene keeps its images in `gltf/` and records render settings under `reference_render` in `conversion.yaml`.
 
 | Scene | Reference | License | Notes |
 | --- | --- | --- | --- |
@@ -61,6 +65,7 @@ Most reference images are Blender 5.3 Cycles renders. Cornell Caustic uses PBRT 
 | [`house`](scenes/house/) | <a href="scenes/house/gltf/house.png"><img src="scenes/house/house_thumbnail.png" width="160" alt="House reference"></a> | CC0-1.0 | Large Victorian house with glass, environment map data, and a directional light |
 | [`kitchen`](scenes/kitchen/) | <a href="scenes/kitchen/gltf/kitchen.png"><img src="scenes/kitchen/kitchen_thumbnail.png" width="160" alt="Kitchen reference"></a> | CC-BY-3.0 | Detailed kitchen with textures, glass, metals, and emissive mesh lighting |
 | [`lamp`](scenes/lamp/) | <a href="scenes/lamp/gltf/lamp.png"><img src="scenes/lamp/lamp_thumbnail.png" width="160" alt="Lamp reference"></a> | CC0-1.0 | Desk lamp with coated plastic, metals, bulb glass, emissive mesh lighting, and a directional light |
+| [`landscape`](scenes/landscape/) | <a href="scenes/landscape/gltf/landscape.png"><img src="scenes/landscape/landscape_thumbnail.png" width="160" alt="Landscape reference"></a> | [CC-BY-4.0](scenes/landscape/source/LICENSE.txt) and [CC0-1.0 sky](scenes/landscape/gltf/landscape_environment_LICENSE.txt) | Laubwerk meadow with 30,034 vegetation instances, refractive water and optional opacity micromaps. Separate download. |
 | [`living-room`](scenes/living-room/) | <a href="scenes/living-room/gltf/living-room.png"><img src="scenes/living-room/living_room_thumbnail.png" width="160" alt="Living Room reference"></a> | CC-BY-3.0 | Textured interior with leaf cutouts, mirrors, glass, and environment map data |
 | [`living-room-2`](scenes/living-room-2/) | <a href="scenes/living-room-2/gltf/living-room-2.png"><img src="scenes/living-room-2/living_room_2_thumbnail.png" width="160" alt="Living Room 2 reference"></a> | CC-BY-3.0 | White living room interior with textured props, clearcoat materials, glass, and emissive mesh lighting |
 | [`material-testball`](scenes/material-testball/) | <a href="scenes/material-testball/gltf/material-testball.png"><img src="scenes/material-testball/material_testball_thumbnail.png" width="160" alt="Material Testball reference"></a> | CC0-1.0 | Compact material ball with baked checkerboard and environment map data |

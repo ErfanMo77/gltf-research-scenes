@@ -1,0 +1,11 @@
+landscape_environment.hdr
+
+Environment map: "Qwantani (Pure Sky)" by Greg Zaal, with sky edits by Jarod Guest
+https://polyhaven.com/a/qwantani_puresky
+
+License: CC0-1.0
+https://creativecommons.org/publicdomain/zero/1.0/
+
+Poly Haven HDRI. The PBRT-v4 equal-area version comes from mmp/pbrt-v4-scenes, where the landscape scene is stored outside this repository.
+
+Changes: resampled from the PBRT-v4 equal-area map landscape/textures/qwantani_puresky_4k_equiarea.exr to an equirectangular Radiance HDR in the glTF world orientation (top row +Y, center column +X, three-quarter column +Z), following the scene's PBRT light transform and reflecting world X to match the exported cameras and meshes.

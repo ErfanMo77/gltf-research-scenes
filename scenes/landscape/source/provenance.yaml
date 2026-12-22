@@ -1,0 +1,77 @@
+scene:
+  id: "landscape"
+  title: "Landscape"
+  authors: ["Jan-Walter Schliep", "Burak Kahraman", "Timm Dapper"]
+  organization: "Laubwerk"
+  organization_url: "http://www.laubwerk.com"
+upstream:
+  repository: "https://github.com/mmp/pbrt-v4-scenes"
+  commit: "30cf4a0346ae5a80a2d7a530a3ef7d0fa4f70572"
+  scene_directory: "landscape"
+  scene_url: "https://github.com/mmp/pbrt-v4-scenes/tree/30cf4a0346ae5a80a2d7a530a3ef7d0fa4f70572/landscape"
+  scene_directory_git_tree_sha1: "28c7a13afd51c49e73ab75dcedf0fe7e97410b70"
+  reference_directory: "images/landscape"
+  reference_url: "https://github.com/mmp/pbrt-v4-scenes/tree/30cf4a0346ae5a80a2d7a530a3ef7d0fa4f70572/images/landscape"
+  entrypoint: "landscape/view-0.pbrt"
+  entrypoint_git_blob_sha1: "a9051791ba1642c0beadfdb28b4db353e10e0c45"
+  additional_views:
+    -
+      file: "landscape/view-1.pbrt"
+      git_blob_sha1: "0f9d79629d44294c08bff1249178f560ea71fb41"
+    -
+      file: "landscape/view-2.pbrt"
+      git_blob_sha1: "6c0f565de6e7811c9fcfba278665537e3678d33a"
+    -
+      file: "landscape/view-3.pbrt"
+      git_blob_sha1: "b54a2eea97dbe4bddf3a216be4cb24d11d01f907"
+    -
+      file: "landscape/view-4.pbrt"
+      git_blob_sha1: "108b7cab7f707f55f856f777dd6ee13919b30c6d"
+storage:
+  source_in_repository: false
+  reason: "The scene directory holds 569 files and 1364889273 bytes."
+  scene_files: 569
+  scene_bytes: 1364889273
+  geometry_ply_files: 370
+  texture_png_files: 191
+  texture_exr_files: 2
+  fetch: "git clone https://github.com/mmp/pbrt-v4-scenes && git -C pbrt-v4-scenes checkout 30cf4a0346ae5a80a2d7a530a3ef7d0fa4f70572"
+  verify: "git -C pbrt-v4-scenes rev-parse HEAD:landscape prints the scene_directory_git_tree_sha1 above"
+  source_edits: []
+license:
+  id: "CC-BY-4.0"
+  file: "scenes/landscape/source/LICENSE.txt"
+  url: "https://creativecommons.org/licenses/by/4.0/"
+  evidence_url: "https://github.com/mmp/pbrt-v4-scenes/blob/30cf4a0346ae5a80a2d7a530a3ef7d0fa4f70572/README.md#landscape"
+  upstream_scene_license_file_present: false
+environment_map:
+  file: "landscape/textures/qwantani_puresky_4k_equiarea.exr"
+  title: "Qwantani (Pure Sky)"
+  authors: ["Greg Zaal", "Jarod Guest"]
+  url: "https://polyhaven.com/a/qwantani_puresky"
+  license: "CC0-1.0"
+references:
+  -
+    file: "scenes/landscape/source/view-0.png"
+    upstream_path: "images/landscape/view-0.png"
+    git_blob_sha1: "f31fa3ec3d6b31883c5afc4d2c8d39d611283291"
+  -
+    upstream_path: "images/landscape/view-0.exr"
+    git_blob_sha1: "f26e4854842d4894581d89518035cb53ea4c7444"
+    stored: false
+  -
+    upstream_path: "images/landscape/view-1.exr"
+    git_blob_sha1: "c97bd45bce578864b466b20d630b7786551902d1"
+    stored: false
+  -
+    upstream_path: "images/landscape/view-2.exr"
+    git_blob_sha1: "8ac03991675e77d60a0128fa4c110ac57e0ed5a5"
+    stored: false
+  -
+    upstream_path: "images/landscape/view-3.exr"
+    git_blob_sha1: "aecc6a48f1462da05731315861cbc5029fa01f36"
+    stored: false
+  -
+    upstream_path: "images/landscape/view-4.exr"
+    git_blob_sha1: "8807a36785dfa8daf9a2362146749f37117fe5c3"
+    stored: false

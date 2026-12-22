@@ -1,0 +1,35 @@
+Landscape
+
+Scene by Jan-Walter Schliep, Burak Kahraman, and Timm Dapper of Laubwerk,
+http://www.laubwerk.com
+
+The Landscape scene is licensed under the Creative Commons Attribution 4.0
+International license (CC-BY-4.0):
+https://creativecommons.org/licenses/by/4.0/
+https://creativecommons.org/licenses/by/4.0/legalcode
+
+License evidence: the README of the PBRT v4 scene collection, which credits
+the three authors and Laubwerk and states the CC-BY license with the link
+above:
+https://github.com/mmp/pbrt-v4-scenes/blob/30cf4a0346ae5a80a2d7a530a3ef7d0fa4f70572/README.md#landscape
+
+PBRT v4 scene and reference images:
+https://github.com/mmp/pbrt-v4-scenes/tree/30cf4a0346ae5a80a2d7a530a3ef7d0fa4f70572/landscape
+https://github.com/mmp/pbrt-v4-scenes/tree/30cf4a0346ae5a80a2d7a530a3ef7d0fa4f70572/images/landscape
+
+The scene's sky image is a separate work with its own notice,
+gltf/landscape_environment_LICENSE.txt.
+
+The scene's Landscape directory does not contain a separate license file; this
+notice records the published license and attribution rather than applying
+this repository's MIT license to third-party assets.
+
+The 1.3 GB source scene is not stored in this repository. provenance.yaml
+names the upstream commit and Git hashes that identify it. view-0.png is the
+collection's unedited PBRT reference render.
+
+Changes in the generated glTF: converted from PBRT to glTF, with materials
+approximated, duplicate meshes shared, hidden and degenerate triangles
+removed, and selected meshes simplified, as recorded in gltf/conversion.yaml.
+The source scene is authoritative; the glTF is an approximation and a
+derivative of it. Preserve this notice and attribution with the assets.
