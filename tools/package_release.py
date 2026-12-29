@@ -16,6 +16,11 @@ import shutil
 import zipfile
 from pathlib import Path
 
+if __package__:
+    from .validate_gltf import check_resource, checked_resources
+else:
+    from validate_gltf import check_resource, checked_resources
+
 ROOT = Path(__file__).resolve().parents[1]
 SCENE_PACKAGES = Path(__file__).with_name("scene_packages.json")
 REFERENCE_SUFFIXES = {".jpg", ".jpeg", ".png", ".webp"}
@@ -101,13 +106,13 @@ def shared_gltf_scene_files(scene_dir: Path, rule: dict) -> list[Path]:
     for path in (*gltfs, report):
         if not path.is_file():
             raise SystemExit(f"missing generated file: {path}")
-    buffers = sorted({gltf_dir / buffer["uri"] for gltf in gltfs for buffer in json.loads(gltf.read_text(encoding="utf-8"))["buffers"]})
-    for path in buffers:
-        if not path.is_file():
-            raise SystemExit(f"missing buffer: {path}")
-        with path.open("rb") as file:
-            if file.read(40).startswith(b"version https://git-lfs"):
-                raise SystemExit(f"buffer is a Git LFS pointer; run git lfs pull: {path}")
+    resources = set()
+    try:
+        for gltf in gltfs:
+            paths, _ = checked_resources(gltf)
+            resources.update(paths)
+    except ValueError as exc:
+        raise SystemExit(str(exc)) from exc
     image = reference_render(report, required=rule.get("reference_render") != "pending")
     images = [image, *(frame for frame in frame_renders(report) if frame != image)] if image else []
     sources = sorted(
@@ -117,8 +122,17 @@ def shared_gltf_scene_files(scene_dir: Path, rule: dict) -> list[Path]:
     if not any("license" in path.name.lower() for path in sources):
         raise SystemExit(f"missing source license: {source_dir}")
     json_report = report.with_suffix(".json")
-    return [*gltfs, *buffers, report, *([json_report] if json_report.is_file() else []),
-            *images, *sorted(gltf_dir.glob(f"{base_name}_environment*")), *sources]
+    notes = [scene_dir / "README.md"] if rule.get("include_readme") else []
+    extras = [*notes, report, *([json_report] if json_report.is_file() else []),
+              *images, *sorted(gltf_dir.glob(f"{base_name}_environment*")), *sources]
+    for path in extras:
+        if not path.resolve().is_relative_to(scene_dir.resolve()):
+            raise SystemExit(f"asset outside scene folder: {path}")
+        try:
+            check_resource(path, "scene file")
+        except ValueError as exc:
+            raise SystemExit(str(exc)) from exc
+    return [*gltfs, *sorted(resources), *extras]
 
 
 def environment_references(report: Path) -> list[tuple[str, str]]:

@@ -1,0 +1,1304 @@
+render:
+  resolution: [1600, 1200]
+scene: "openpbr-shader-playground"
+source: "https://github.com/DigitalProductionExampleLibrary/OpenPBRShaderPlayground/blob/50afea120244f83294e16320f0366676fcfaed70/ShdrPlygrnd/ShdrPlygrnd_OpenPBR.usda"
+license: "../source/LICENSE.md"
+copyright: "OpenPBR Shader Playground Copyright 2024 Adobe. All rights reserved."
+outputs:
+  core:
+    file: "openpbr_shader_playground_core.gltf"
+    materials: 72
+    textures: 133
+    extensions: ["KHR_texture_basisu"]
+  extended:
+    file: "openpbr_shader_playground_extended.gltf"
+    materials: 73
+    textures: 146
+    extensions: ["KHR_materials_anisotropy", "KHR_materials_clearcoat", "KHR_materials_coat", "KHR_materials_diffuse_transmission", "KHR_materials_emissive_strength", "KHR_materials_fuzz", "KHR_materials_ior", "KHR_materials_iridescence", "KHR_materials_scatter", "KHR_materials_sheen", "KHR_materials_specular", "KHR_materials_transmission", "KHR_materials_variants", "KHR_materials_volume", "KHR_texture_basisu"]
+geometry:
+  meshes: 335
+  triangles: 7187499
+  subdivided_meshes: 176
+  meters_per_unit: 0.01
+  up_axis: "Y"
+  shared_buffers:
+    -
+      uri: "openpbr_shader_playground.bin"
+      byteLength: 329505152
+cameras:
+  -
+    name: "Camera"
+    type: "perspective"
+    perspective:
+      yfov: 0.7984415391505051
+      aspectRatio: 1.3333333333333333
+      znear: 0.0010000000149011613
+      zfar: 100.0
+    extras:
+      usd_path: "/renderCams/renderCam_main"
+      focus_distance_m: 1.69
+      focal_length_mm: 40.0
+      visibility: "invisible"
+  -
+    name: "renderCam_mainCU"
+    type: "perspective"
+    perspective:
+      yfov: 1.0072541244638011
+      aspectRatio: 1.3333333992662457
+      znear: 0.01
+      zfar: 10000.0
+    extras:
+      usd_path: "/renderCams/renderCam_mainCU"
+      focus_distance_m: 1.02
+      focal_length_mm: 35.000003814697266
+      visibility: "inherited"
+  -
+    name: "renderCam_CU_scissors"
+    type: "perspective"
+    perspective:
+      yfov: 0.18631041640253745
+      aspectRatio: 1.3333333333333333
+      znear: 0.0010000000149011613
+      zfar: 100.0
+    extras:
+      usd_path: "/renderCams/renderCam_CU_scissors"
+      focus_distance_m: 1.05
+      focal_length_mm: 85.0
+      visibility: "inherited"
+  -
+    name: "renderCam_CU_planeTOP"
+    type: "perspective"
+    perspective:
+      yfov: 0.37069586928187687
+      aspectRatio: 1.3333333615903524
+      znear: 0.0010000000149011613
+      zfar: 100.0
+    extras:
+      usd_path: "/renderCams/renderCam_CU_planeTOP"
+      focus_distance_m: 0.98
+      focal_length_mm: 60.0
+      visibility: "inherited"
+  -
+    name: "renderCam_CU_paintBrushes"
+    type: "perspective"
+    perspective:
+      yfov: 0.7984415391505051
+      aspectRatio: 1.3333333333333333
+      znear: 0.0010000000149011613
+      zfar: 100.0
+    extras:
+      usd_path: "/renderCams/renderCam_CU_paintBrushes"
+      focus_distance_m: 0.48
+      focal_length_mm: 40.0
+      visibility: "inherited"
+  -
+    name: "renderCam_CU_planeFrnt"
+    type: "perspective"
+    perspective:
+      yfov: 0.18631041640253745
+      aspectRatio: 1.3333333333333333
+      znear: 0.0010000000149011613
+      zfar: 100.0
+    extras:
+      usd_path: "/renderCams/renderCam_CU_planeFrnt"
+      focus_distance_m: 1.3800000000000001
+      focal_length_mm: 85.0
+      visibility: "invisible"
+  -
+    name: "renderCam_CU_meetMATandTube"
+    type: "perspective"
+    perspective:
+      yfov: 1.0072525444730693
+      aspectRatio: 1.3333332674002905
+      znear: 0.0010000000149011613
+      zfar: 100.0
+    extras:
+      usd_path: "/renderCams/renderCam_CU_meetMATandTube"
+      focus_distance_m: 0.7000000000000001
+      focal_length_mm: 35.0
+      visibility: "inherited"
+  -
+    name: "renderCam_CU_matAndJar"
+    type: "perspective"
+    perspective:
+      yfov: 0.18631041640253745
+      aspectRatio: 1.3333333333333333
+      znear: 0.0010000000149011613
+      zfar: 100.0
+    extras:
+      usd_path: "/renderCams/renderCam_CU_matAndJar"
+      focus_distance_m: 1.3800000000000001
+      focal_length_mm: 85.0
+      visibility: "inherited"
+lights:
+  -
+    usd_path: "/World/lightRig/LEDmeetMat"
+    type: "SphereLight"
+    intensity: 400.0
+    exposure: 2.5999999046325684
+    normalize: true
+    color: [0.8307698965072632, 0.6666736602783203, 0.08307700604200363]
+    area_m2: 0.01121912467978552
+    radiance: [17.958072662353516, 14.410938262939453, 1.7958076000213623]
+    triangles: 960
+  -
+    usd_path: "/World/lightRig/moonLight_screenLFT"
+    type: "RectLight"
+    intensity: 900.0
+    exposure: 5.0
+    normalize: true
+    color: [0.4229999780654907, 0.7659496068954468, 1.0]
+    area_m2: 1.8229753281098557
+    radiance: [0.6682701110839844, 1.2100739479064941, 1.5798348188400269]
+    triangles: 2
+  -
+    usd_path: "/World/lightRig/sun_screenRight"
+    type: "RectLight"
+    intensity: 900.0
+    exposure: 5.0
+    normalize: true
+    color: [1.0, 0.8002713918685913, 0.4229999780654907]
+    area_m2: 0.6816385842261835
+    radiance: [4.2251129150390625, 3.381237030029297, 1.7872227430343628]
+    triangles: 2
+  -
+    usd_path: "/World/lightRig/mainLamp_spill_AL"
+    type: "RectLight"
+    intensity: 1500.0
+    exposure: 2.5999999046325684
+    normalize: true
+    color: [0.9049999713897705, 0.6432466506958008, 0.47964996099472046]
+    area_m2: 0.01517083106426153
+    radiance: [54.25107955932617, 38.56003189086914, 28.75307273864746]
+    triangles: 2
+  -
+    usd_path: "/World/lightRig/mainLamp_spill_AL1"
+    type: "RectLight"
+    intensity: 1500.0
+    exposure: 2.5999999046325684
+    normalize: true
+    color: [0.9049558043479919, 0.8310189247131348, 0.47933411598205566]
+    area_m2: 0.007934836916745196
+    radiance: [103.71907043457031, 95.2449951171875, 54.937583923339844]
+    triangles: 2
+environment_map:
+  uri: "openpbr_shader_playground_environment.hdr"
+  license_uri: "../source/LICENSE.md"
+  intensity_scale: 1.0
+  projection: "equirectangular"
+  resolution: [2048, 1024]
+  source: "bonifacio_aragon_stairs.exr"
+  baked_rotation_xyz_degrees: [-21.899999618530273, -846.5, 5.300000190734863]
+texture_limit: 4096
+texture_encoding:
+  format: "KTX2"
+  codec: "UASTC"
+  level: 1
+  rdo_lambda:
+    base: 1.5
+    emission: 1.5
+    base_alpha: 0.5
+    mr: 1.0
+    normal: 0.5
+    anisotropy: 0.5
+    transmission: 0.5
+    coat: 0.75
+    fuzz: 0.75
+    specular: 0.75
+    sheenColor: 0.75
+    multiscatterColor: 0.75
+    diffuseTransmissionColor: 0.75
+  rdo_dictionary_bytes: 512
+  storage: "textures/*.ktx2"
+  fallback: null
+  supercompression: "Zstandard"
+  zstd_level: 6
+  mipmaps: "Full chain with linear-light filtering and renormalized normals"
+  maps_by_size:
+    4096x4096: 126
+    2048x2048: 23
+    1024x1024: 1
+bubble_film_variant_nm: 400
+material_mappings:
+  -
+    name: "dresser_1002"
+    material: "dresser"
+    inputs:
+      base_color: "BaseColor"
+      base_metalness: "Metalness"
+      specular_roughness: "Roughness"
+      geometry_normal: "mtlxnormalmap1"
+    images:
+      Metalness: "dresser_MAT_Metalness.1002.tif"
+      Roughness: "dresser_MAT_Roughness.1002.tif"
+      BaseColor: "dresser_MAT_BaseColor.1002.tif"
+      Normal: "dresser_MAT_Normal.1002.tif"
+    tile: 1002
+    extensions: []
+  -
+    name: "dresser_1001"
+    material: "dresser"
+    inputs:
+      base_color: "BaseColor"
+      base_metalness: "Metalness"
+      specular_roughness: "Roughness"
+      geometry_normal: "mtlxnormalmap1"
+    images:
+      Metalness: "dresser_MAT_Metalness.1001.tif"
+      Roughness: "dresser_MAT_Roughness.1001.tif"
+      BaseColor: "dresser_MAT_BaseColor.1001.tif"
+      Normal: "dresser_MAT_Normal.1001.tif"
+    tile: 1001
+    extensions: []
+  -
+    name: "bottle_1001"
+    material: "bottle"
+    inputs:
+      base_color: "mtlxcolorcorrect2"
+      specular_weight: 0.5
+      specular_ior: 1.1
+      specular_color: [0.521, 0.521, 0.521]
+      specular_roughness: "to_float1"
+      coat_weight: 1.0
+      coat_ior: 1.7
+      coat_color: [0.46778, 1.00002, 0.46778]
+      coat_roughness_anisotropy: 1.0
+      fuzz_weight: "to_float1_01"
+      fuzz_color: [0.45, 0.45, 0.45]
+      fuzz_roughness: 0.8
+      transmission_weight: 1.0
+      transmission_depth: 0.25
+      transmission_scatter_anisotropy: 1.0
+      geometry_normal: "mtlxnormalmap1"
+    images:
+      Roughness: "bottle_MAT_Roughness.1001.png"
+      BaseColor: "bottle_MAT_BaseColor.1001.png"
+      Normal: "bottle_MAT_Normal.1001.png"
+    tile: 1001
+    extensions: ["KHR_materials_clearcoat", "KHR_materials_coat", "KHR_materials_fuzz", "KHR_materials_ior", "KHR_materials_sheen", "KHR_materials_specular", "KHR_materials_transmission", "KHR_materials_volume"]
+  -
+    name: "planePlastic"
+    material: "planePlastic"
+    inputs:
+      base_color: "BaseColor"
+      specular_roughness: "Roughness"
+      geometry_normal: "mtlxnormalmap1"
+    images:
+      Roughness: "planePlastic_MAT_Roughness.1012.png"
+      BaseColor: "planePlastic_MAT_BaseColor.1012.png"
+      Normal: "planePlastic_MAT_Normal.1012.png"
+    tile: null
+    extensions: []
+  -
+    name: "pacifier"
+    material: "pacifier"
+    inputs:
+      base_color: "BaseColor"
+      specular_roughness: "Roughness"
+      geometry_normal: "mtlxnormalmap1"
+    images:
+      Roughness: "pacifier_MAT_Roughness.1011.png"
+      BaseColor: "pacifier_MAT_BaseColor.1011.png"
+      Normal: "pacifier_MAT_Normal.1011.png"
+    tile: null
+    extensions: []
+  -
+    name: "pacifierRubber"
+    material: "pacifierRubber"
+    inputs:
+      base_color: "BaseColor"
+      geometry_normal: "mtlxnormalmap1"
+      subsurface_weight: 1.0
+      subsurface_radius: 0.49686
+    images:
+      BaseColor: "pacifier_MAT_BaseColor.1011.png"
+      Normal: "pacifier_MAT_Normal.1011.png"
+    tile: null
+    extensions: ["KHR_materials_scatter", "KHR_materials_transmission", "KHR_materials_volume"]
+  -
+    name: "pencil_1002"
+    material: "pencil"
+    inputs:
+      base_color: "BaseColor"
+      specular_roughness: "Roughness"
+      base_metalness: "Metalness"
+      geometry_normal: "mtlxnormalmap1"
+    images:
+      Metalness: "pencil_MAT_Metalness.1002.png"
+      Roughness: "pencil_MAT_Roughness.1002.png"
+      BaseColor: "pencil_MAT_BaseColor.1002.png"
+      Normal: "pencil_MAT_Normal.1002.png"
+    tile: 1002
+    extensions: []
+  -
+    name: "wings"
+    material: "wings"
+    inputs:
+      base_color: "BaseColor"
+      base_metalness: "Metalness"
+      specular_roughness: "Roughness"
+      geometry_opacity: "Opacity"
+      geometry_normal: "mtlxnormalmap1"
+    images:
+      Metalness: "wings_MAT_Metalness.png"
+      Roughness: "wings_MAT_Roughness.png"
+      BaseColor: "wings_MAT_BaseColor.png"
+      Opacity: "wings_MAT_Opacity.png"
+      Normal: "wings_MAT_Normal.png"
+    tile: null
+    extensions: []
+  -
+    name: "hotglue"
+    material: "hotglue"
+    inputs:
+      subsurface_weight: 1.0
+      subsurface_color: [1.0, 0.79489, 0.29906]
+      specular_roughness: 0.2
+    images: {}
+    tile: null
+    extensions: ["KHR_materials_scatter", "KHR_materials_transmission", "KHR_materials_volume"]
+  -
+    name: "planePlasticLidWheels"
+    material: "planePlasticLidWheels"
+    inputs:
+      base_color: "BaseColor"
+      specular_roughness: "Roughness"
+      geometry_normal: "mtlxnormalmap1"
+    images:
+      Roughness: "planePlastic_MAT_Roughness.1012.png"
+      BaseColor: "planePlastic_MAT_BaseColor.1012.png"
+      Normal: "planePlastic_MAT_Normal.1012.png"
+    tile: null
+    extensions: []
+  -
+    name: "towels_1002"
+    material: "towels"
+    inputs:
+      base_color: "BaseColor"
+      fuzz_weight: 0.275
+      fuzz_color: [0.422, 0.20505, 0.046]
+      fuzz_roughness: 0.2
+      geometry_normal: "mtlxnormalmap1"
+      specular_roughness: "Roughness"
+    images:
+      Roughness: "towels_MAT_Roughness.1002.tif"
+      BaseColor: "towels_MAT_BaseColor.1002.tif"
+      Normal: "towels_MAT_Normal.1002.tif"
+    tile: 1002
+    extensions: ["KHR_materials_fuzz", "KHR_materials_sheen"]
+  -
+    name: "towels_1001"
+    material: "towels"
+    inputs:
+      base_color: "BaseColor"
+      fuzz_weight: 0.275
+      fuzz_color: [0.422, 0.20505, 0.046]
+      fuzz_roughness: 0.2
+      geometry_normal: "mtlxnormalmap1"
+      specular_roughness: "Roughness"
+    images:
+      Roughness: "towels_MAT_Roughness.1001.tif"
+      BaseColor: "towels_MAT_BaseColor.1001.tif"
+      Normal: "towels_MAT_Normal.1001.tif"
+    tile: 1001
+    extensions: ["KHR_materials_fuzz", "KHR_materials_sheen"]
+  -
+    name: "towels_1003"
+    material: "towels"
+    inputs:
+      base_color: "BaseColor"
+      fuzz_weight: 0.275
+      fuzz_color: [0.422, 0.20505, 0.046]
+      fuzz_roughness: 0.2
+      geometry_normal: "mtlxnormalmap1"
+      specular_roughness: "Roughness"
+    images:
+      Roughness: "towels_MAT_Roughness.1003.tif"
+      BaseColor: "towels_MAT_BaseColor.1003.tif"
+      Normal: "towels_MAT_Normal.1003.tif"
+    tile: 1003
+    extensions: ["KHR_materials_fuzz", "KHR_materials_sheen"]
+  -
+    name: "outlet"
+    material: "outlet"
+    inputs:
+      specular_roughness: 0.4
+    images: {}
+    tile: null
+    extensions: []
+  -
+    name: "screw_mesh"
+    material: "screw_mesh"
+    inputs:
+      specular_color: [0.5, 0.5, 0.5]
+      specular_roughness: 0.2
+    images: {}
+    tile: null
+    extensions: ["KHR_materials_specular"]
+  -
+    name: "tapePlastic"
+    material: "tapePlastic"
+    inputs:
+      specular_roughness: 0.29487
+      transmission_weight: 0.73718
+    images: {}
+    tile: null
+    extensions: ["KHR_materials_transmission", "KHR_materials_volume"]
+  -
+    name: "tape"
+    material: "tape"
+    inputs:
+      specular_roughness: 0.29487
+      transmission_weight: 0.73718
+    images: {}
+    tile: null
+    extensions: ["KHR_materials_transmission"]
+  -
+    name: "lamp_1001"
+    material: "lamp"
+    inputs:
+      coat_weight: "Coat_Weight"
+      coat_color: [0.0274, 1.0, 0.2082]
+      coat_roughness: 0.1
+      base_color: "BaseColor"
+      base_metalness: "Metalness"
+      specular_roughness: "Roughness"
+      geometry_normal: "mtlxnormalmap1"
+    images:
+      Metalness: "lamp_MAT_Metalness.1001.tif"
+      Roughness: "lamp_MAT_Roughness.1001.tif"
+      BaseColor: "lamp_MAT_BaseColor.1001.tif"
+      Normal: "lamp_MAT_Normal.1001.tif"
+      Coat_Weight: "lamp_MAT_CoatMask.1001.tif"
+    tile: 1001
+    extensions: ["KHR_materials_clearcoat", "KHR_materials_coat", "KHR_materials_specular"]
+  -
+    name: "jellyToy"
+    material: "jellyToy"
+    inputs:
+      base_color: [1.0, 1.0, 1.0]
+      specular_roughness: 0.2
+      subsurface_weight: 1.0
+      subsurface_color: [0.12339, 0.03428, 0.413]
+    images: {}
+    tile: null
+    extensions: ["KHR_materials_scatter", "KHR_materials_transmission", "KHR_materials_volume"]
+  -
+    name: "jellyToyEyes"
+    material: "jellyToyEyes"
+    inputs:
+      base_color: [0.0, 0.0, 0.0]
+      specular_roughness: 0.2
+      subsurface_weight: 1.0
+      subsurface_color: [0.12339, 0.03428, 0.413]
+    images: {}
+    tile: null
+    extensions: ["KHR_materials_scatter", "KHR_materials_transmission", "KHR_materials_volume"]
+  -
+    name: "toolsPlastic_1002"
+    material: "toolsPlastic"
+    inputs:
+      base_color: "BaseColor"
+      geometry_normal: "mtlxnormalmap1"
+      specular_roughness: "Roughness"
+    images:
+      Roughness: "toolsPlastic_MAT_Roughness.1002.tif"
+      BaseColor: "toolsPlastic_MAT_BaseColor.1002.tif"
+      Normal: "toolsPlastic_MAT_Normal.1002.tif"
+    tile: 1002
+    extensions: []
+  -
+    name: "toolsMetal_1003"
+    material: "toolsMetal"
+    inputs:
+      base_color: "BaseColor"
+      base_metalness: "Metalness"
+      geometry_normal: "mtlxnormalmap1"
+      specular_roughness: "Roughness"
+    images:
+      Metalness: "toolsMetal_MAT_Metalness.1003.tif"
+      Roughness: "toolsMetal_MAT_Roughness.1003.tif"
+      BaseColor: "toolsMetal_MAT_BaseColor.1003.tif"
+      Normal: "toolsMetal_MAT_Normal.1003.tif"
+    tile: 1003
+    extensions: []
+  -
+    name: "ceramicMug_1001"
+    material: "ceramicMug"
+    inputs:
+      fuzz_weight: 1.0
+      fuzz_roughness: 0.3
+      coat_weight: "Coat_Weight"
+      base_color: "BaseColor"
+      coat_ior: 1.5
+      coat_roughness: 0.2
+      specular_ior: 1.52
+      specular_roughness: "Roughness"
+      specular_roughness_anisotropy: 0.5
+      geometry_normal: "mtlxnormalmap1"
+    images:
+      Roughness: "ceramicMug_MAT_Roughness.1001.tif"
+      BaseColor: "ceramicMug_MAT_BaseColor.1001.tif"
+      Normal: "ceramicMug_MAT_Normal.1001.tif"
+      Coat_Weight: "ceramicMug_MAT_CoatMask.1001.tif"
+    tile: 1001
+    extensions: ["KHR_materials_anisotropy", "KHR_materials_clearcoat", "KHR_materials_coat", "KHR_materials_fuzz", "KHR_materials_ior", "KHR_materials_sheen", "KHR_materials_specular"]
+  -
+    name: "paperPlans"
+    material: "paperPlans"
+    inputs:
+      base_color: "BaseColor"
+      specular_color: [0.4129, 0.4129, 0.4129]
+      specular_roughness: 0.4
+      subsurface_weight: 0.225
+      subsurface_color: "mtlxcolorcorrect1"
+      subsurface_radius: 0.2
+      subsurface_radius_scale: [1.0, 1.0, 1.0]
+      geometry_thin_walled: true
+    images:
+      BaseColor: "plans_diffuse.jpg"
+    tile: null
+    extensions: ["KHR_materials_scatter", "KHR_materials_specular", "KHR_materials_transmission"]
+  -
+    name: "paper_1001"
+    material: "paper"
+    inputs:
+      base_color: "BaseColor"
+      specular_color: [0.42767, 0.42767, 0.42767]
+      specular_roughness: 1.0
+      subsurface_weight: "SSSweight"
+      subsurface_color: "mtlxcolorcorrect1"
+      subsurface_radius: 0.05
+      geometry_normal: "mtlxnormalmap1"
+      geometry_thin_walled: true
+    images:
+      BaseColor: "chairPaper_MAT_BaseColor.1001.tif"
+      Normal: "chairPaper_MAT_Normal.1001.tif"
+      SSSweight: "chairPaper_MAT_SSSwght.1001.tif"
+    tile: 1001
+    extensions: ["KHR_materials_scatter", "KHR_materials_specular", "KHR_materials_transmission"]
+  -
+    name: "lampShade_1002"
+    material: "lampShade"
+    inputs:
+      base_color: "BaseColor"
+      specular_roughness: "Roughness"
+      geometry_normal: "mtlxnormalmap1"
+    images:
+      Roughness: "lampShade_MAT_Roughness.1002.tif"
+      BaseColor: "lampShade_MAT_BaseColor.1002.tif"
+      Normal: "lampShade_MAT_Normal.1002.tif"
+    tile: 1002
+    extensions: []
+  -
+    name: "lampBulb"
+    material: "lampBulb"
+    inputs:
+      emission_luminance: 70.0
+      emission_color: [0.324, 0.11215, 0.0]
+      specular_roughness: 0.0
+    images: {}
+    tile: null
+    extensions: ["KHR_materials_emissive_strength"]
+  -
+    name: "floor_1001"
+    material: "floor"
+    inputs:
+      base_color: "BaseColor"
+      specular_roughness: "Roughness"
+      geometry_normal: "mtlxnormalmap1"
+    images:
+      Roughness: "floor_MAT_Roughness.1001.tif"
+      BaseColor: "floor_MAT_BaseColor.1001.tif"
+      Normal: "floor_MAT_Normal.1001.tif"
+    tile: 1001
+    extensions: []
+  -
+    name: "walls"
+    material: "walls"
+    inputs:
+      base_color: "BaseColor"
+      geometry_normal: "mtlxnormalmap1"
+      specular_roughness: "Roughness"
+    images:
+      Roughness: "wall_Roughness.tif"
+      BaseColor: "walls_BaseColor.tif"
+      Normal: "walls_Normal.tif"
+    tile: null
+    extensions: []
+  -
+    name: "windowFrames"
+    material: "windowFrames"
+    inputs:
+      specular_roughness: 0.2
+    images: {}
+    tile: null
+    extensions: []
+  -
+    name: "shadow"
+    material: "shadow"
+    inputs:
+      base_color: [0.1166, 0.21113, 0.27564]
+      specular_roughness: 1.0
+      geometry_opacity: "BaseColor"
+    images:
+      BaseColor: "shadow_BaseColor.png"
+    tile: null
+    extensions: []
+  -
+    name: "iceCube"
+    material: "iceCube"
+    inputs:
+      specular_roughness: "Roughness"
+      specular_roughness_anisotropy: 0.5
+      geometry_normal: "mtlxnormalmap1"
+    images:
+      Roughness: "iceCube_rougness.tif"
+      Bump: "iceCube_grunge1.tif"
+    tile: null
+    extensions: ["KHR_materials_anisotropy"]
+  -
+    name: "paintBrushes_1001"
+    material: "paintBrushes"
+    inputs:
+      base_color: "BaseColor"
+      specular_roughness: "Roughness"
+      base_metalness: "Metalness"
+      geometry_normal: "mtlxnormalmap1"
+    images:
+      Metalness: "paintBrushes_MAT_Metalness.1001.tif"
+      Roughness: "paintBrushes_MAT_Roughness.1001.tif"
+      BaseColor: "paintBrushes_MAT_BaseColor.1001.tif"
+      Normal: "paintBrushes_MAT_Normal.1001.tif"
+    tile: 1001
+    extensions: []
+  -
+    name: "paintBrushes_1002"
+    material: "paintBrushes"
+    inputs:
+      base_color: "BaseColor"
+      specular_roughness: "Roughness"
+      base_metalness: "Metalness"
+      geometry_normal: "mtlxnormalmap1"
+    images:
+      Metalness: "paintBrushes_MAT_Metalness.1002.tif"
+      Roughness: "paintBrushes_MAT_Roughness.1002.tif"
+      BaseColor: "paintBrushes_MAT_BaseColor.1002.tif"
+      Normal: "paintBrushes_MAT_Normal.1002.tif"
+    tile: 1002
+    extensions: []
+  -
+    name: "pins"
+    material: "pins"
+    inputs:
+      base_color: [0.79934, 0.79934, 0.79934]
+      specular_roughness: 0.4
+    images: {}
+    tile: null
+    extensions: []
+  -
+    name: "baby_sneakers_1001"
+    material: "baby_sneakers"
+    inputs:
+      base_color: "BaseColor"
+      base_metalness: "Metalness"
+      geometry_normal: "mtlxnormalmap1"
+      specular_roughness: "Roughness"
+    images:
+      Metalness: "kidShoe_MAT_Metalness.1001.png"
+      Roughness: "kidShoe_MAT_Roughness.1001.png"
+      BaseColor: "kidShoe_MAT_BaseColor.1001.png"
+      Normal: "kidShoe_MAT_Normal.1001.png"
+    tile: 1001
+    extensions: []
+  -
+    name: "books_1001"
+    material: "books"
+    inputs:
+      base_color: "BaseColor"
+      geometry_normal: "mtlxnormalmap1"
+      specular_roughness: "Roughness"
+    images:
+      Roughness: "books_MAT_Roughness.1001.png"
+      BaseColor: "books_MAT_BaseColor.1001.png"
+      Normal: "books_MAT_Normal.1001.png"
+    tile: 1001
+    extensions: []
+  -
+    name: "stars"
+    material: "stars"
+    inputs:
+      base_color: [1.0, 1.0, 0.346]
+      specular_roughness: 0.25
+      emission_color: [0.0, 0.57692, 1.0]
+      emission_luminance: 50.6451
+    images: {}
+    tile: null
+    extensions: ["KHR_materials_emissive_strength"]
+  -
+    name: "chairA_1002"
+    material: "chairA"
+    inputs:
+      base_color: "BaseColor"
+      base_metalness: "Metalness"
+      specular_color: [0.62893, 0.62893, 0.62893]
+      specular_roughness: "Roughness"
+      geometry_normal: "mtlxnormalmap1"
+    images:
+      Metalness: "chair_MAT_Metalness.1002.tif"
+      Roughness: "chair_MAT_Roughness.1002.tif"
+      BaseColor: "chair_MAT_BaseColor.1002.tif"
+      Normal: "chair_MAT_Normal.1002.tif"
+    tile: 1002
+    extensions: ["KHR_materials_specular"]
+  -
+    name: "chairA_1003"
+    material: "chairA"
+    inputs:
+      base_color: "BaseColor"
+      base_metalness: "Metalness"
+      specular_color: [0.62893, 0.62893, 0.62893]
+      specular_roughness: "Roughness"
+      geometry_normal: "mtlxnormalmap1"
+    images:
+      Metalness: "chair_MAT_Metalness.1003.tif"
+      Roughness: "chair_MAT_Roughness.1003.tif"
+      BaseColor: "chair_MAT_BaseColor.1003.tif"
+      Normal: "chair_MAT_Normal.1003.tif"
+    tile: 1003
+    extensions: ["KHR_materials_specular"]
+  -
+    name: "chairA_1004"
+    material: "chairA"
+    inputs:
+      base_color: "BaseColor"
+      base_metalness: "Metalness"
+      specular_color: [0.62893, 0.62893, 0.62893]
+      specular_roughness: "Roughness"
+      geometry_normal: "mtlxnormalmap1"
+    images:
+      Metalness: "chair_MAT_Metalness.1004.tif"
+      Roughness: "chair_MAT_Roughness.1004.tif"
+      BaseColor: "chair_MAT_BaseColor.1004.tif"
+      Normal: "chair_MAT_Normal.1004.tif"
+    tile: 1004
+    extensions: ["KHR_materials_specular"]
+  -
+    name: "chairA_1001"
+    material: "chairA"
+    inputs:
+      base_color: "BaseColor"
+      base_metalness: "Metalness"
+      specular_color: [0.62893, 0.62893, 0.62893]
+      specular_roughness: "Roughness"
+      geometry_normal: "mtlxnormalmap1"
+    images:
+      Metalness: "chair_MAT_Metalness.1001.tif"
+      Roughness: "chair_MAT_Roughness.1001.tif"
+      BaseColor: "chair_MAT_BaseColor.1001.tif"
+      Normal: "chair_MAT_Normal.1001.tif"
+    tile: 1001
+    extensions: ["KHR_materials_specular"]
+  -
+    name: "wood_chair_seat_mesh_1002"
+    material: "wood_chair_seat_mesh"
+    inputs:
+      base_color: "BaseColor"
+      geometry_normal: "mtlxnormalmap1"
+      specular_roughness: "Roughness"
+    images:
+      Roughness: "chairB_MAT_Roughness.1002.tif"
+      BaseColor: "chairB_MAT_BaseColor.1002.tif"
+      Normal: "chairB_MAT_Normal.1002.tif"
+    tile: 1002
+    extensions: []
+  -
+    name: "wood_chair_seat_mesh_1003"
+    material: "wood_chair_seat_mesh"
+    inputs:
+      base_color: "BaseColor"
+      geometry_normal: "mtlxnormalmap1"
+      specular_roughness: "Roughness"
+    images:
+      Roughness: "chairB_MAT_Roughness.1003.tif"
+      BaseColor: "chairB_MAT_BaseColor.1003.tif"
+      Normal: "chairB_MAT_Normal.1003.tif"
+    tile: 1003
+    extensions: []
+  -
+    name: "wood_chair_seat_mesh_1004"
+    material: "wood_chair_seat_mesh"
+    inputs:
+      base_color: "BaseColor"
+      geometry_normal: "mtlxnormalmap1"
+      specular_roughness: "Roughness"
+    images:
+      Roughness: "chairB_MAT_Roughness.1004.tif"
+      BaseColor: "chairB_MAT_BaseColor.1004.tif"
+      Normal: "chairB_MAT_Normal.1004.tif"
+    tile: 1004
+    extensions: []
+  -
+    name: "wood_chair_seat_mesh_1001"
+    material: "wood_chair_seat_mesh"
+    inputs:
+      base_color: "BaseColor"
+      geometry_normal: "mtlxnormalmap1"
+      specular_roughness: "Roughness"
+    images:
+      Roughness: "chairB_MAT_Roughness.1001.tif"
+      BaseColor: "chairB_MAT_BaseColor.1001.tif"
+      Normal: "chairB_MAT_Normal.1001.tif"
+    tile: 1001
+    extensions: []
+  -
+    name: "paintSpill_1001"
+    material: "paintSpill"
+    inputs:
+      base_color: "BaseColor"
+      specular_roughness: "Roughness"
+      specular_ior: 1.256
+      geometry_normal: "mtlxnormalmap1"
+    images:
+      Roughness: "paintSpills_MAT_Roughness.1001.png"
+      BaseColor: "paintSpills_MAT_BaseColor.1001.png"
+      Normal: "paintSpills_MAT_Normal.1001.png"
+    tile: 1001
+    extensions: ["KHR_materials_ior"]
+  -
+    name: "drapedFabric_1001"
+    material: "drapedFabric"
+    inputs:
+      base_color: "BaseColor"
+      specular_roughness: "Roughness"
+      geometry_normal: "mtlxnormalmap1"
+    images:
+      Roughness: "drapedFabric_MAT_Roughness.1001.png"
+      BaseColor: "drapedFabric_MAT_BaseColor.1001.png"
+      Normal: "drapedFabric_MAT_Normal.1001.png"
+    tile: 1001
+    extensions: []
+  -
+    name: "drapedFabric_1002"
+    material: "drapedFabric"
+    inputs:
+      base_color: "BaseColor"
+      specular_roughness: "Roughness"
+      geometry_normal: "mtlxnormalmap1"
+    images:
+      Roughness: "drapedFabric_MAT_Roughness.1002.png"
+      BaseColor: "drapedFabric_MAT_BaseColor.1002.png"
+      Normal: "drapedFabric_MAT_Normal.1002.png"
+    tile: 1002
+    extensions: []
+  -
+    name: "drapedFabric_1003"
+    material: "drapedFabric"
+    inputs:
+      base_color: "BaseColor"
+      specular_roughness: "Roughness"
+      geometry_normal: "mtlxnormalmap1"
+    images:
+      Roughness: "drapedFabric_MAT_Roughness.1003.png"
+      BaseColor: "drapedFabric_MAT_BaseColor.1003.png"
+      Normal: "drapedFabric_MAT_Normal.1003.png"
+    tile: 1003
+    extensions: []
+  -
+    name: "drapedFabric_1011"
+    material: "drapedFabric"
+    inputs:
+      base_color: "BaseColor"
+      specular_roughness: "Roughness"
+      geometry_normal: "mtlxnormalmap1"
+    images:
+      Roughness: "drapedFabric_MAT_Roughness.1011.png"
+      BaseColor: "drapedFabric_MAT_BaseColor.1011.png"
+      Normal: "drapedFabric_MAT_Normal.1011.png"
+    tile: 1011
+    extensions: []
+  -
+    name: "drapedFabric_1012"
+    material: "drapedFabric"
+    inputs:
+      base_color: "BaseColor"
+      specular_roughness: "Roughness"
+      geometry_normal: "mtlxnormalmap1"
+    images:
+      Roughness: "drapedFabric_MAT_Roughness.1012.png"
+      BaseColor: "drapedFabric_MAT_BaseColor.1012.png"
+      Normal: "drapedFabric_MAT_Normal.1012.png"
+    tile: 1012
+    extensions: []
+  -
+    name: "eraser_1002"
+    material: "eraser"
+    inputs:
+      base_color: "BaseColor"
+      base_metalness: "Metalness"
+      specular_roughness: "Roughness"
+      geometry_normal: "mtlxnormalmap1"
+    images:
+      Metalness: "pencilColored_MAT_Metalness.1002.png"
+      Roughness: "pencilColored_MAT_Roughness.1002.png"
+      BaseColor: "pencilColored_MAT_BaseColor.1002.png"
+      Normal: "pencilColored_MAT_Normal.1002.png"
+    tile: 1002
+    extensions: []
+  -
+    name: "iceCubesInner"
+    material: "iceCubesInner"
+    inputs:
+      specular_roughness: 1.0
+      transmission_weight: 0.15094
+      geometry_opacity: "Opacity"
+    images:
+      Opacity: "iceCube_grunge1.tif"
+    tile: null
+    extensions: ["KHR_materials_transmission"]
+  -
+    name: "straw"
+    material: "straw"
+    inputs:
+      base_color: [1.0, 1.0, 1.0]
+      specular_roughness: 0.25
+      specular_ior: 2.82803
+      subsurface_weight: 1.0
+      subsurface_color: [0.429, 0.75841, 1.0]
+      subsurface_radius: 0.44769
+      subsurface_radius_scale: [1.0, 1.0, 1.0]
+    images: {}
+    tile: null
+    extensions: ["KHR_materials_diffuse_transmission", "KHR_materials_ior"]
+  -
+    name: "bubbles"
+    material: "bubbles"
+    inputs:
+      coat_weight: 1.0
+      coat_ior: 1.34375
+      base_color: [1.0, 1.0, 1.0]
+      specular_ior: 1.2
+      specular_roughness: 0.5
+      specular_roughness_anisotropy: 0.5
+      subsurface_weight: 1.0
+      thin_film_ior: 1.4
+      thin_film_thickness: 2000.0
+      transmission_depth: 0.3
+      transmission_weight: 0.8141
+    images: {}
+    tile: null
+    extensions: ["KHR_materials_anisotropy", "KHR_materials_clearcoat", "KHR_materials_coat", "KHR_materials_ior", "KHR_materials_scatter", "KHR_materials_specular", "KHR_materials_transmission", "KHR_materials_volume"]
+  -
+    name: "OJglass_1001"
+    material: "OJglass"
+    inputs:
+      specular_ior: 1.52
+      specular_roughness: "Roughness"
+      specular_roughness_anisotropy: 0.5
+      geometry_normal: "mtlxnormalmap1"
+      transmission_weight: 1.0
+    images:
+      Roughness: "OJglass_MAT_Roughness.1001.png"
+      Normal: "OJglass_MAT_Normal.1001.png"
+    tile: 1001
+    extensions: ["KHR_materials_anisotropy", "KHR_materials_ior", "KHR_materials_transmission", "KHR_materials_volume"]
+  -
+    name: "OJfoam_1001"
+    material: "OJfoam"
+    inputs:
+      base_color: "BaseColor"
+      specular_roughness: 0.1
+      geometry_normal: "mtlxnormalmap1"
+      geometry_opacity: "mtlxcolorcorrect2"
+      subsurface_weight: 0.56098
+      subsurface_color: "mtlxcolorcorrect1"
+      transmission_weight: 0.78537
+    images:
+      BaseColor: "OJfoam_MAT_BaseColor.1001.tif"
+      Normal: "OJfoam_MAT_Normal.1001.tif"
+    tile: 1001
+    extensions: ["KHR_materials_diffuse_transmission", "KHR_materials_transmission"]
+  -
+    name: "OJ_1001"
+    material: "OJ"
+    inputs:
+      base_color: "BaseColor"
+      specular_ior: 1.52
+      specular_roughness: 0.1
+      specular_roughness_anisotropy: 0.5
+      subsurface_weight: 1.0
+      transmission_weight: 0.01
+      transmission_color: [0.905, 0.54932, 0.4]
+      transmission_depth: 4.0
+    images:
+      BaseColor: "OJ_MAT_BaseColor.1001.tif"
+    tile: 1001
+    extensions: ["KHR_materials_anisotropy", "KHR_materials_ior", "KHR_materials_scatter", "KHR_materials_transmission", "KHR_materials_volume"]
+  -
+    name: "meetMAT"
+    material: "meetMAT"
+    inputs:
+      base_color: "BaseColor"
+      emission_luminance: "to_float"
+      emission_color: "BaseColor"
+      specular_roughness: "Roughness"
+      geometry_normal: "mtlxnormalmap1"
+      subsurface_weight: 0.05
+      transmission_weight: 0.05
+      transmission_depth: 0.001
+    images:
+      Roughness: "meetMAT_MAT_BaseColor.1001.png"
+      BaseColor: "meetMAT_MAT_BaseColor.1001.png"
+      Normal: "meetMAT_MAT_Normal.1001.png"
+      Emissive: "meetMAT_MAT_Emissive.1001.png"
+    tile: null
+    extensions: ["KHR_materials_emissive_strength", "KHR_materials_scatter", "KHR_materials_transmission", "KHR_materials_volume"]
+  -
+    name: "bubblesMasonJar"
+    material: "bubblesMasonJar"
+    inputs:
+      fuzz_weight: 1.0
+      fuzz_roughness: 0.1859
+      coat_weight: 1.0
+      coat_ior: 1.34376
+      base_color: [0.0, 0.35256, 0.15633]
+      specular_roughness: 0.15
+      specular_roughness_anisotropy: 0.5
+      thin_film_ior: 1.4
+      transmission_color: "ScatterColor"
+      transmission_depth: 0.1
+      transmission_scatter: "ScatterColor"
+    images: {}
+    tile: null
+    extensions: ["KHR_materials_anisotropy", "KHR_materials_clearcoat", "KHR_materials_coat", "KHR_materials_fuzz", "KHR_materials_sheen", "KHR_materials_specular"]
+  -
+    name: "masonJarGlass_1001"
+    material: "masonJarGlass"
+    inputs:
+      coat_weight: 1.0
+      coat_ior: 1.47
+      coat_roughness: 0.1
+      base_color: "BaseColor"
+      specular_weight: 0.5
+      specular_ior: 1.001
+      specular_roughness: "Roughness"
+      geometry_normal: "mtlxnormalmap1"
+      transmission_weight: "Transmission"
+      transmission_depth: 0.001
+    images:
+      Roughness: "masonJar_MAT_Roughness.1001.tif"
+      BaseColor: "masonJar_MAT_BaseColor.1001.tif"
+      Transmission: "masonJar_MAT_TransMask.1001.tif"
+      Normal: "masonJar_MAT_Normal.1001.tif"
+    tile: 1001
+    extensions: ["KHR_materials_clearcoat", "KHR_materials_coat", "KHR_materials_ior", "KHR_materials_specular", "KHR_materials_transmission", "KHR_materials_volume"]
+  -
+    name: "paintBrushesSML_1001"
+    material: "paintBrushesSML"
+    inputs:
+      base_color: "BaseColor"
+      specular_roughness: "Roughness"
+      base_metalness: "Metalness"
+      geometry_normal: "mtlxnormalmap1"
+    images:
+      Metalness: "paintBrushesSML_MAT_Metalness.1001.tif"
+      Roughness: "paintBrushesSML_MAT_Roughness.1001.tif"
+      BaseColor: "paintBrushesSML_MAT_BaseColor.1001.tif"
+      Normal: "paintBrushesSML_MAT_Normal.1001.tif"
+    tile: 1001
+    extensions: []
+  -
+    name: "masonJarWater"
+    material: "masonJarWater"
+    inputs:
+      specular_weight: 0.5
+      specular_ior: 1.52
+      specular_roughness: 0.1
+      specular_roughness_anisotropy: 0.5
+      subsurface_weight: 1.0
+      subsurface_color: "ScatterColor"
+      subsurface_radius: 0.5
+      subsurface_radius_scale: [0.045, 0.02021, 0.02366]
+      transmission_weight: 0.17308
+      transmission_depth: 2.0
+    images:
+      ScatterColor: "masonJarLiquid_transScatterColorPurple.jpg"
+    tile: null
+    extensions: ["KHR_materials_anisotropy", "KHR_materials_ior", "KHR_materials_scatter", "KHR_materials_transmission", "KHR_materials_volume"]
+  -
+    name: "tube_1001"
+    material: "tube"
+    inputs:
+      base_color: "BaseColor"
+      base_metalness: "Metalness"
+      geometry_normal: "mtlxnormalmap1"
+      specular_roughness: "Roughness"
+    images:
+      Metalness: "tube_MAT_Metalness.1001.png"
+      Roughness: "tube_MAT_Roughness.1001.png"
+      BaseColor: "tube_MAT_BaseColor.1001.png"
+      Normal: "tube_MAT_Normal.1001.png"
+    tile: 1001
+    extensions: []
+  -
+    name: "yellowPaint"
+    material: "yellowPaint"
+    inputs:
+      base_color: [0.8, 0.65107, 0.0256]
+      specular_roughness: 0.2
+      subsurface_weight: 0.25641
+      subsurface_color: [0.8, 0.0256, 0.0256]
+    images: {}
+    tile: null
+    extensions: ["KHR_materials_scatter", "KHR_materials_transmission", "KHR_materials_volume"]
+  -
+    name: "cord"
+    material: "cord"
+    inputs:
+      coat_weight: 1.0
+      coat_roughness: 0.1
+      base_color: [0.62931, 0.62931, 0.62931]
+      specular_roughness: 0.1
+    images: {}
+    tile: null
+    extensions: ["KHR_materials_clearcoat", "KHR_materials_coat", "KHR_materials_specular"]
+  -
+    name: "bubbles_film_400nm"
+    material: "bubbles"
+    inputs:
+      coat_weight: 1.0
+      coat_ior: 1.34375
+      base_color: [1.0, 1.0, 1.0]
+      specular_ior: 1.2
+      specular_roughness: 0.5
+      specular_roughness_anisotropy: 0.5
+      subsurface_weight: 1.0
+      thin_film_ior: 1.4
+      thin_film_thickness: 2000.0
+      transmission_depth: 0.3
+      transmission_weight: 0.8141
+    images: {}
+    tile: null
+    extensions: ["KHR_materials_anisotropy", "KHR_materials_clearcoat", "KHR_materials_coat", "KHR_materials_ior", "KHR_materials_iridescence", "KHR_materials_scatter", "KHR_materials_specular", "KHR_materials_transmission", "KHR_materials_volume"]
+approximations: ["USD visibility wins over Arnold ray flags. The unbound matte plane is omitted.", "The unbound pin and mini bulb inherit the matching pin and lamp bulb materials by name.", "Catmull-Clark is baked at one level on selected surfaces. Split normals are kept on polygonal surfaces.", "UASTC uses the source dimensions up to the texture limit. The wings pack opacity at base color resolution. The 4090 by 4096 paper sheet is resampled to a square for four-texel block alignment.", "UV tiles become separate primitives. Color maps use sRGB. Window opacity and MeetMAT roughness use the scalar samples directly.", "The bottle correction node resolves by its graph name. Foam opacity uses linear luminance after correction.", "The mug uses the last base_color connection, matching the painted ceramic in the published render.", "Specular weight modifies the refractive IOR. The clearcoat fallback approximates base Fresnel relative to the coat.", "The bottle splits its coat tint across two interfaces. The jar glass blends by its transmission mask.", "The source thin-film weight defaults to zero. A nonzero film setting creates an alternate bubble material only.", "Closed media mix extinction coefficients and use full scatter strength with absorption-adjusted color. Thickness is estimated for rasterizers.", "Paper uses thin-walled scatter without volume. Open tape, foam and inner ice use thin transmission. Foam and straw use diffuse transmission for subsurface light.", "Core dielectric opacity interpolates from 1 to 0.35 with transmission. Emissive strengths above 1 are omitted in core.", "The jar bubbles have no active transmission weight. Their transmission scatter texture is inactive.", "The draft coat and fuzz fields follow the Adobe 2026.12 implementation. Clearcoat and sheen are fallback layers.", "Emissive triangles use transformed areas and scene-unit normalization. The dome rotation is baked into the HDR."]
+reference_render:
+  image: "openpbr-shader-playground.png"
+  scene: "openpbr-shader-playground"
+  renderer: "vk_gltf_renderer"
+  executable_sha256: "b8d19eac8e8175fae357e1562b0acc9c0e6b026b1e73ded83000aa08d45a7a04"
+  gpu: "NVIDIA GeForce RTX 4060 Laptop GPU"
+  resolution: [1826, 1022]
+  camera: "Desk (custom)"
+  samples: 1024
+  max_bounces: 24
+  denoiser: "OIDN"
+  environment_map: "openpbr_shader_playground_environment.hdr"
+  environment_strength: 1.0
+  tone_mapping: "ACES"
+  exposure_multiplier: 1.15
+  options: "--headless --size 1826 1022 --frames 0 --envSystem 1 --hdrIntensity 1 --renderSystem 0 --cameraString \"{0.33835655, 0.22631850, 1.00629235}, {-0.05179517, 0.09042158, 0.09562574}, {-0.05351690, 0.99072298, -0.12491564}, {34.60118565}, {0.01000000, 10000.00000000}\" --ptMaxDepth 24 --ptTechnique 1 --ptOptimalShader 0 --ptSamples 1 --ptMaxSamples 1024 --ptAdaptiveSampling 0 --ptAperture 0 --dlssEnable 0 --oidnEnable 1 --oidnQuality 2 --oidnGuides 2 --tmMethod 3 --tmAutoExposure 0 --tmExposure 1.15 --tmVignette 0"
+  frames:
+    -
+      gltf_scene: 0
+      gltf_camera: 0
+      name: "renderCam_main"
+      camera: "Camera"
+      image: "openpbr-shader-playground_main.png"
+      resolution: [1600, 1200]
+      yfov_degrees: 45.747330381
+      samples_per_pixel: 1024
+      emissive_triangles: 492856
+      exposure_multiplier: 1.15
+      options: "--headless --size 1600 1200 --frames 0 --envSystem 1 --hdrIntensity 1 --renderSystem 0 --cameraString \"{1.085214560, 0.260091813, 1.203065906}, {0.354508113, 0.139290470, 0.531146920}, {-0.088921519, 0.992676702, -0.081767524}, {45.747330381}, {0.001000000, 100.000000000}\" --ptMaxDepth 24 --ptTechnique 1 --ptOptimalShader 0 --ptSamples 1 --ptMaxSamples 1024 --ptAdaptiveSampling 0 --ptAperture 0 --dlssEnable 0 --oidnEnable 1 --oidnQuality 2 --oidnGuides 2 --tmMethod 3 --tmAutoExposure 0 --tmExposure 1.15 --tmVignette 0"
+      render_seconds: 46.492
+    -
+      gltf_scene: 0
+      gltf_camera: 1
+      name: "renderCam_mainCU"
+      camera: "renderCam_mainCU"
+      image: "openpbr-shader-playground_mainCU.png"
+      resolution: [1600, 1200]
+      yfov_degrees: 57.711410229
+      samples_per_pixel: 1024
+      emissive_triangles: 492856
+      exposure_multiplier: 1.15
+      options: "--headless --size 1600 1200 --frames 0 --envSystem 1 --hdrIntensity 1 --renderSystem 0 --cameraString \"{0.289798908, 0.198802700, 0.905647964}, {-0.095443127, 0.069696281, -0.008091663}, {-0.050157384, 0.991630744, -0.118965140}, {57.711410229}, {0.010000000, 10000.000000000}\" --ptMaxDepth 24 --ptTechnique 1 --ptOptimalShader 0 --ptSamples 1 --ptMaxSamples 1024 --ptAdaptiveSampling 0 --ptAperture 0 --dlssEnable 0 --oidnEnable 1 --oidnQuality 2 --oidnGuides 2 --tmMethod 3 --tmAutoExposure 0 --tmExposure 1.15 --tmVignette 0"
+      render_seconds: 50.692
+    -
+      gltf_scene: 0
+      gltf_camera: 2
+      name: "renderCam_CU_scissors"
+      camera: "renderCam_CU_scissors"
+      image: "openpbr-shader-playground_scissors.png"
+      resolution: [1600, 1200]
+      yfov_degrees: 10.674800539
+      samples_per_pixel: 1024
+      emissive_triangles: 492856
+      exposure_multiplier: 1.15
+      options: "--headless --size 1600 1200 --frames 0 --envSystem 1 --hdrIntensity 1 --renderSystem 0 --cameraString \"{0.980128668, 0.391370885, 0.372980404}, {0.244884850, -0.020753450, -0.165136740}, {-0.332567978, 0.911127616, -0.243402972}, {10.674800539}, {0.001000000, 100.000000000}\" --ptMaxDepth 24 --ptTechnique 1 --ptOptimalShader 0 --ptSamples 1 --ptMaxSamples 1024 --ptAdaptiveSampling 0 --ptAperture 0 --dlssEnable 0 --oidnEnable 1 --oidnQuality 2 --oidnGuides 2 --tmMethod 3 --tmAutoExposure 0 --tmExposure 1.15 --tmVignette 0"
+      render_seconds: 51.984
+    -
+      gltf_scene: 0
+      gltf_camera: 3
+      name: "renderCam_CU_planeTOP"
+      camera: "renderCam_CU_planeTOP"
+      image: "openpbr-shader-playground_planeTOP.png"
+      resolution: [1600, 1200]
+      yfov_degrees: 21.239308793
+      samples_per_pixel: 1024
+      emissive_triangles: 492856
+      exposure_multiplier: 1.15
+      options: "--headless --size 1600 1200 --frames 0 --envSystem 1 --hdrIntensity 1 --renderSystem 0 --cameraString \"{0.178057210, 0.967728006, 0.145922448}, {0.060421854, -0.004069543, -0.058458198}, {-0.484773730, 0.235816720, -0.842249906}, {21.239308793}, {0.001000000, 100.000000000}\" --ptMaxDepth 24 --ptTechnique 1 --ptOptimalShader 0 --ptSamples 1 --ptMaxSamples 1024 --ptAdaptiveSampling 0 --ptAperture 0 --dlssEnable 0 --oidnEnable 1 --oidnQuality 2 --oidnGuides 2 --tmMethod 3 --tmAutoExposure 0 --tmExposure 1.15 --tmVignette 0"
+      render_seconds: 59.118
+    -
+      gltf_scene: 0
+      gltf_camera: 4
+      name: "renderCam_CU_paintBrushes"
+      camera: "renderCam_CU_paintBrushes"
+      image: "openpbr-shader-playground_paintBrushes.png"
+      resolution: [1600, 1200]
+      yfov_degrees: 45.747330381
+      samples_per_pixel: 1024
+      emissive_triangles: 492856
+      exposure_multiplier: 1.15
+      options: "--headless --size 1600 1200 --frames 0 --envSystem 1 --hdrIntensity 1 --renderSystem 0 --cameraString \"{-0.215010099, 0.047163221, 0.107107795}, {-0.719416930, 0.249294990, -0.732366146}, {0.104105557, 0.979358335, 0.173260743}, {45.747330381}, {0.001000000, 100.000000000}\" --ptMaxDepth 24 --ptTechnique 1 --ptOptimalShader 0 --ptSamples 1 --ptMaxSamples 1024 --ptAdaptiveSampling 0 --ptAperture 0 --dlssEnable 0 --oidnEnable 1 --oidnQuality 2 --oidnGuides 2 --tmMethod 3 --tmAutoExposure 0 --tmExposure 1.15 --tmVignette 0"
+      render_seconds: 68.17
+    -
+      gltf_scene: 0
+      gltf_camera: 5
+      name: "renderCam_CU_planeFrnt"
+      camera: "renderCam_CU_planeFrnt"
+      image: "openpbr-shader-playground_planeFrnt.png"
+      resolution: [1600, 1200]
+      yfov_degrees: 10.674800539
+      samples_per_pixel: 1024
+      emissive_triangles: 492856
+      exposure_multiplier: 1.15
+      options: "--headless --size 1600 1200 --frames 0 --envSystem 1 --hdrIntensity 1 --renderSystem 0 --cameraString \"{0.726974566, 0.160900105, 1.326333891}, {0.212810479, 0.102667821, 0.470621151}, {-0.029991844, 0.998303061, -0.049914810}, {10.674800539}, {0.001000000, 100.000000000}\" --ptMaxDepth 24 --ptTechnique 1 --ptOptimalShader 0 --ptSamples 1 --ptMaxSamples 1024 --ptAdaptiveSampling 0 --ptAperture 0 --dlssEnable 0 --oidnEnable 1 --oidnQuality 2 --oidnGuides 2 --tmMethod 3 --tmAutoExposure 0 --tmExposure 1.15 --tmVignette 0"
+      render_seconds: 59.771
+    -
+      gltf_scene: 0
+      gltf_camera: 6
+      name: "renderCam_CU_meetMATandTube"
+      camera: "renderCam_CU_meetMATandTube"
+      image: "openpbr-shader-playground_meetMATandTube.png"
+      resolution: [1600, 1200]
+      yfov_degrees: 57.711319702
+      samples_per_pixel: 1024
+      emissive_triangles: 492856
+      exposure_multiplier: 1.15
+      options: "--headless --size 1600 1200 --frames 0 --envSystem 1 --hdrIntensity 1 --renderSystem 0 --cameraString \"{-0.168537946, 0.265206115, 0.361345969}, {-0.726147141, -0.212540806, -0.317498538}, {-0.303240558, 0.878497513, -0.369171077}, {57.711319702}, {0.001000000, 100.000000000}\" --ptMaxDepth 24 --ptTechnique 1 --ptOptimalShader 0 --ptSamples 1 --ptMaxSamples 1024 --ptAdaptiveSampling 0 --ptAperture 0 --dlssEnable 0 --oidnEnable 1 --oidnQuality 2 --oidnGuides 2 --tmMethod 3 --tmAutoExposure 0 --tmExposure 1.15 --tmVignette 0"
+      render_seconds: 66.649
+    -
+      gltf_scene: 0
+      gltf_camera: 7
+      name: "renderCam_CU_matAndJar"
+      camera: "renderCam_CU_matAndJar"
+      image: "openpbr-shader-playground_matAndJar.png"
+      resolution: [1600, 1200]
+      yfov_degrees: 10.674800539
+      samples_per_pixel: 1024
+      emissive_triangles: 492856
+      exposure_multiplier: 1.15
+      options: "--headless --size 1600 1200 --frames 0 --envSystem 1 --hdrIntensity 1 --renderSystem 0 --cameraString \"{0.321052597, -0.027684038, 0.926152099}, {-0.312993178, 0.018753765, 0.154252181}, {0.029475491, 0.998921183, 0.035884048}, {10.674800539}, {0.001000000, 100.000000000}\" --ptMaxDepth 24 --ptTechnique 1 --ptOptimalShader 0 --ptSamples 1 --ptMaxSamples 1024 --ptAdaptiveSampling 0 --ptAperture 0 --dlssEnable 0 --oidnEnable 1 --oidnQuality 2 --oidnGuides 2 --tmMethod 3 --tmAutoExposure 0 --tmExposure 1.15 --tmVignette 0"
+      render_seconds: 116.663

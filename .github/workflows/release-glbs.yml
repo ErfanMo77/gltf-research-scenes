@@ -40,6 +40,11 @@ jobs:
         with:
           python-version: "3.x"
 
+      - uses: ./.github/actions/setup-gltf-validator
+
+      - name: Validate all scenes with full LFS resources
+        run: python tools/validate_gltf.py --report-dir build/gltf-validation --fail-on errors
+
       - name: Generate GLBs
         run: |
           python - <<'PY'

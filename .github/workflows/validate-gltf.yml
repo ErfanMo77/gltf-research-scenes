@@ -17,29 +17,24 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@v5
-        with:
-          lfs: true
+
+      # The two large archives get a full resource check before release.
+      - name: Fetch validation buffers and GLBs
+        run: |
+          git lfs pull --include="scenes/*/gltf/*.bin,scenes/*/gltf/*.glb" \
+            --exclude="scenes/landscape/gltf/*.bin,scenes/openpbr-shader-playground/gltf/*.bin"
 
       - name: Set up Python
         uses: actions/setup-python@v6
         with:
           python-version: "3.x"
 
-      - name: Install Khronos glTF Validator
-        env:
-          GLTF_VALIDATOR_VERSION: 2.0.0-dev.3.10
-        run: |
-          set -euo pipefail
-          mkdir -p .tools/gltf-validator
-          curl -L -o gltf_validator.tar.xz \
-            "https://github.com/KhronosGroup/glTF-Validator/releases/download/${GLTF_VALIDATOR_VERSION}/gltf_validator-${GLTF_VALIDATOR_VERSION}-linux64.tar.xz"
-          tar -xJf gltf_validator.tar.xz -C .tools/gltf-validator
-          chmod +x .tools/gltf-validator/gltf_validator
-          echo "$PWD/.tools/gltf-validator" >> "$GITHUB_PATH"
+      - uses: ./.github/actions/setup-gltf-validator
 
       - name: Validate committed glTF scenes
         run: |
-          python tools/validate_gltf.py --report-dir build/gltf-validation --fail-on errors
+          python tools/validate_gltf.py --report-dir build/gltf-validation --fail-on errors \
+            --allow-lfs-pointers landscape openpbr-shader-playground
 
       - name: Upload validation reports
         if: always()

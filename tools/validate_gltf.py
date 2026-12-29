@@ -3,9 +3,13 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import re
+import struct
 import subprocess
 import sys
+from collections import Counter
 from pathlib import Path
+from urllib.parse import unquote, urlsplit
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -45,11 +49,65 @@ def expected_assets(scene_dir: Path) -> list[Path]:
     ]
 
 
-def run_validator(validator: str, gltf_path: Path) -> tuple[dict | None, str]:
+def checked_resources(gltf_path: Path, *, allow_pointers=False) -> tuple[set[Path], bool]:
+    """Return all external files and whether any are intentionally unfetched LFS pointers."""
+    doc = json.loads(gltf_path.read_text(encoding="utf-8"))
+    folder = gltf_path.parent.resolve()
+    files = set()
+    has_pointers = False
+    for key, kind in (("buffers", "buffer"), ("images", "texture")):
+        for item in doc.get(key, []):
+            uri = item.get("uri", "")
+            if not uri or uri.startswith("data:"):
+                continue
+            parsed = urlsplit(uri)
+            relative = Path(unquote(parsed.path))
+            path = gltf_path.parent / relative
+            if (parsed.scheme or parsed.netloc or relative.anchor or ".." in relative.parts
+                    or not path.resolve().is_relative_to(folder)):
+                raise ValueError(f"asset outside glTF folder: {uri}")
+            if check_resource(path, kind, item.get("byteLength"), allow_pointer=allow_pointers):
+                has_pointers = True
+            files.add(path)
+    return files, has_pointers
+
+
+def check_resource(path: Path, kind: str, expected_size: int | None = None, *, allow_pointer=False) -> bool:
+    """Check a local resource. Return True only for a valid, intentionally unfetched LFS pointer."""
+    if not path.is_file():
+        raise ValueError(f"missing {kind}: {path}")
+    size = path.stat().st_size
+    with path.open("rb") as file:
+        header = file.read(1024)
+    pointer = header.startswith(b"version https://git-lfs")
+    if pointer:
+        if not allow_pointer:
+            raise ValueError(f"{kind} is a Git LFS pointer: {path}")
+        match = re.fullmatch(rb"version https://git-lfs\.github\.com/spec/v1\noid sha256:[0-9a-f]{64}\nsize (\d+)\n?", header)
+        if not match or size != len(header):
+            raise ValueError(f"invalid LFS pointer: {path}")
+        size = int(match[1])
+    if size == 0 or (expected_size is not None and size != expected_size):
+        raise ValueError(f"unexpected {kind} size ({size} bytes): {path}")
+    if path.suffix.lower() == ".ktx2" and not pointer:
+        # The pinned Khronos validator cannot inspect KTX2. Check the header and mip ranges here.
+        if len(header) < 80 or header[:12] != b"\xabKTX 20\xbb\r\n\x1a\n":
+            raise ValueError(f"invalid KTX2 header: {path}")
+        levels = struct.unpack_from("<I", header, 40)[0]
+        if not 1 <= levels <= 32 or 80 + levels * 24 > len(header):
+            raise ValueError(f"invalid KTX2 level index: {path}")
+        for i in range(levels):
+            offset, length, _ = struct.unpack_from("<QQQ", header, 80 + 24 * i)
+            if offset < 80 + levels * 24 or not length or offset + length > size:
+                raise ValueError(f"invalid KTX2 mip level {i}: {path}")
+    return pointer
+
+
+def run_validator(validator: str, gltf_path: Path, *, resources: bool = True) -> tuple[dict | None, str]:
     command = [
         validator,
         "--stdout",
-        "--validate-resources",
+        "--validate-resources" if resources else "--no-validate-resources",
         "--no-write-timestamp",
         "--no-absolute-path",
         str(gltf_path),
@@ -67,7 +125,7 @@ def write_report(report_dir: Path | None, scene_id: str, gltf_path: Path, report
     scene_report_dir = report_dir / scene_id
     scene_report_dir.mkdir(parents=True, exist_ok=True)
     report_path = scene_report_dir / f"{gltf_path.stem}.report.json"
-    report_path.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+    report_path.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8", newline="\n")
 
 
 def issue_counts(report: dict | None) -> tuple[int, int, int, int]:
@@ -98,12 +156,12 @@ def summarize(rows: list[dict], missing: list[Path]) -> str:
         f"Infos: {total_infos}  ",
         f"Hints: {total_hints}",
         "",
-        "| Scene | Variant | Errors | Warnings | Infos | Hints |",
-        "| --- | --- | ---: | ---: | ---: | ---: |",
+        "| Scene | Variant | Checks | Errors | Warnings | Infos | Hints |",
+        "| --- | --- | --- | ---: | ---: | ---: | ---: |",
     ]
     for row in rows:
         lines.append(
-            f"| `{row['scene']}` | `{row['variant']}` | {row['errors']} | "
+            f"| `{row['scene']}` | `{row['variant']}` | {row['checks']} | {row['errors']} | "
             f"{row['warnings']} | {row['infos']} | {row['hints']} |"
         )
     if missing:
@@ -118,6 +176,8 @@ def main() -> int:
     parser.add_argument("--report-dir", type=Path, help="Directory for full JSON validator reports.")
     parser.add_argument("--fail-on", choices=("errors", "warnings"), default="errors")
     parser.add_argument("--max-annotations", type=int, default=50)
+    parser.add_argument("--allow-lfs-pointers", nargs="+", default=[], metavar="SCENE",
+                        help="Check JSON and LFS metadata for listed scenes when resources were intentionally omitted.")
     args = parser.parse_args()
 
     if args.report_dir is not None and not args.report_dir.is_absolute():
@@ -137,16 +197,27 @@ def main() -> int:
         for gltf_path in (path for path in assets if path.suffix in {".gltf", ".glb"}):
             if not gltf_path.is_file():
                 continue
+            has_pointers = False
             try:
-                report, stderr = run_validator(args.validator, gltf_path)
-            except FileNotFoundError:
-                print(f"error: validator executable not found: {args.validator}", file=sys.stderr)
-                return 2
+                if gltf_path.suffix == ".gltf":
+                    _, has_pointers = checked_resources(gltf_path, allow_pointers=scene_dir.name in args.allow_lfs_pointers)
+                else:
+                    check_resource(gltf_path, "GLB")
+            except (OSError, ValueError) as exc:
+                checks, report, stderr = "Resource check failed", None, str(exc)
+            else:
+                checks = "JSON + LFS metadata" if has_pointers else "Full"
+                try:
+                    report, stderr = run_validator(args.validator, gltf_path, resources=not has_pointers)
+                except FileNotFoundError:
+                    print(f"error: validator executable not found: {args.validator}", file=sys.stderr)
+                    return 2
 
             errors, warnings, infos, hints = issue_counts(report)
             rows.append(
                 {
                     "scene": scene_dir.name,
+                    "checks": checks,
                     "variant": "single"
                     if gltf_path.suffix == ".glb"
                     else "core" if gltf_path.name.endswith("_core.gltf") else "extended",
@@ -159,12 +230,16 @@ def main() -> int:
 
             if report is not None:
                 write_report(args.report_dir, scene_dir.name, gltf_path, report)
-                for issue in report.get("issues", {}).get("messages", []):
-                    severity = issue.get("severity")
-                    if severity not in (0, 1) or annotations_left <= 0:
-                        continue
+                # One KTX2 warning can recur for every texture. Keep every occurrence in the JSON report.
+                issues = Counter(
+                    (issue["severity"], issue.get("code", "glTF Validator"), issue.get("message", ""))
+                    for issue in report.get("issues", {}).get("messages", []) if issue.get("severity") in (0, 1)
+                )
+                for (severity, code, message), count in issues.items():
+                    if annotations_left <= 0:
+                        break
                     level = "error" if severity == 0 else "warning"
-                    annotation(level, gltf_path, issue.get("code", "glTF Validator"), issue.get("message", ""))
+                    annotation(level, gltf_path, code, message + (f" ({count} occurrences)" if count > 1 else ""))
                     annotations_left -= 1
             else:
                 annotation("error", gltf_path, "glTF Validator failed", stderr.strip() or "Validator produced no JSON report.")

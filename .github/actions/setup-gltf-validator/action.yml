@@ -1,0 +1,17 @@
+name: Set up glTF Validator
+description: Install the pinned Khronos glTF Validator on the Linux runner.
+runs:
+  using: composite
+  steps:
+    - name: Install Khronos glTF Validator
+      shell: bash
+      env:
+        GLTF_VALIDATOR_VERSION: 2.0.0-dev.3.10
+      run: |
+        set -euo pipefail
+        mkdir -p .tools/gltf-validator
+        curl -fLsS --retry 3 -o gltf_validator.tar.xz \
+          "https://github.com/KhronosGroup/glTF-Validator/releases/download/${GLTF_VALIDATOR_VERSION}/gltf_validator-${GLTF_VALIDATOR_VERSION}-linux64.tar.xz"
+        tar -xJf gltf_validator.tar.xz -C .tools/gltf-validator
+        chmod +x .tools/gltf-validator/gltf_validator
+        echo "$PWD/.tools/gltf-validator" >> "$GITHUB_PATH"
