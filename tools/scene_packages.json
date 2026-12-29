@@ -3,6 +3,11 @@
   "scenes": {
     "landscape": {
       "archive": "gltf_research_scenes_landscape.zip"
+    },
+    "openpbr-shader-playground": {
+      "archive": "gltf_research_scenes_openpbr-shader-playground.zip",
+      "include_readme": true,
+      "reason": "Both variants share geometry and external KTX2 textures. Include the viewing and conversion notes, ASWF license and provenance."
     }
   }
 }

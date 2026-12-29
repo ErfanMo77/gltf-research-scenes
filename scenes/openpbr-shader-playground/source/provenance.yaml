@@ -1,0 +1,20 @@
+scene: "OpenPBR Shader Playground"
+source_in_repository: false
+upstream:
+  repository: https://github.com/DigitalProductionExampleLibrary/OpenPBRShaderPlayground
+  commit: 50afea120244f83294e16320f0366676fcfaed70
+  entrypoint: https://github.com/DigitalProductionExampleLibrary/OpenPBRShaderPlayground/blob/50afea120244f83294e16320f0366676fcfaed70/ShdrPlygrnd/ShdrPlygrnd_OpenPBR.usda
+  scene_tree: a916407e1c0fb9b62d6e9693fe2f966e659ce573
+  entrypoint_blob: 553bf4fec4dd50e796dacbbbc27d211bdd50b7fc
+  license: ASWF Digital Assets License v1.1
+  license_url: https://github.com/DigitalProductionExampleLibrary/OpenPBRShaderPlayground/blob/50afea120244f83294e16320f0366676fcfaed70/LICENSE.md
+  notice: OpenPBR Shader Playground Copyright 2024 Adobe. All rights reserved.
+  authors:
+  - Nikie Monteleone
+  - Vladimir Petkovic
+  - Charles Anderson
+  - Andréa Machizaud
+  - Matthew Low
+  references:
+  - https://dpel.aswf.io/openpbr-shader-playground/
+  - https://github.com/DigitalProductionExampleLibrary/OpenPBRShaderPlayground/blob/50afea120244f83294e16320f0366676fcfaed70/CHANGELOG.md

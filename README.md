@@ -31,19 +31,22 @@ For basic importer and engine testing, use the `core` version. And use the `exte
 
 Classroom 2 is supplied as a single `classroom2.glb`, with its textures and camera embedded.
 
+Both [OpenPBR Shader Playground](scenes/openpbr-shader-playground/) variants require `KHR_texture_basisu` and share the external KTX2 files in `gltf/textures/`. Keep that folder beside the glTF files when moving the scene.
+
 [Landscape](scenes/landscape/) and [Transparent Machines](scenes/transparent-machines/) require `EXT_mesh_gpu_instancing` in both variants. Landscape has [five camera views](scenes/landscape/README.md#reference-renders) in one static scene. Transparent Machines has five separate glTF scenes, each with its own camera.
 
 ## Download
 
 Download the [`latest release`](https://github.com/ErfanMo77/gltf-research-scenes/releases/latest) for the packaged GLB collection.
-- `gltf_research_scenes_glb.zip` contains 61 GLB files for 31 scenes, excluding Landscape.
-- `gltf_research_scenes_landscape.zip` contains both Landscape glTF variants, their shared buffer, and the optional opacity micromaps. Extract the entire `landscape` folder so both variants can find their buffers.
+- `gltf_research_scenes_glb.zip` contains 61 GLB files for 31 scenes. Landscape and OpenPBR Shader Playground each have a separate archive.
+- `gltf_research_scenes_landscape.zip` contains both Landscape glTF variants, their shared buffer, and the optional opacity micromaps.
+- `gltf_research_scenes_openpbr-shader-playground.zip` contains both [OpenPBR Shader Playground](scenes/openpbr-shader-playground/) glTF files, their shared geometry and KTX2 textures, the HDR environment, the desk cover and [all eight camera views](scenes/openpbr-shader-playground/README.md#reference-renders), viewing notes and source credits.
 
 Clone the repository for the full asset set: sources, .gltf files, textures, metadata, and licenses.
 
 ## Scenes
 
-Most reference images are Blender 5.3 Cycles renders. Cornell Caustic uses PBRT v4 photon mapping (SPPM). Head and SSS Dragon use [vk_gltf_renderer](https://github.com/nvpro-samples/vk_gltf_renderer) for their draft scattering materials. Landscape uses the same renderer for all five 1080p views.
+Most reference images are Blender 5.3 Cycles renders. Cornell Caustic uses PBRT v4 photon mapping (SPPM). Head and SSS Dragon use [vk_gltf_renderer](https://github.com/nvpro-samples/vk_gltf_renderer) for their draft scattering materials. Landscape and OpenPBR Shader Playground use the same renderer for all their camera views.
 
 Each scene keeps its images in `gltf/` and records render settings under `reference_render` in `conversion.yaml`.
 
@@ -65,11 +68,12 @@ Each scene keeps its images in `gltf/` and records render settings under `refere
 | [`house`](scenes/house/) | <a href="scenes/house/gltf/house.png"><img src="scenes/house/house_thumbnail.png" width="160" alt="House reference"></a> | CC0-1.0 | Large Victorian house with glass, environment map data, and a directional light |
 | [`kitchen`](scenes/kitchen/) | <a href="scenes/kitchen/gltf/kitchen.png"><img src="scenes/kitchen/kitchen_thumbnail.png" width="160" alt="Kitchen reference"></a> | CC-BY-3.0 | Detailed kitchen with textures, glass, metals, and emissive mesh lighting |
 | [`lamp`](scenes/lamp/) | <a href="scenes/lamp/gltf/lamp.png"><img src="scenes/lamp/lamp_thumbnail.png" width="160" alt="Lamp reference"></a> | CC0-1.0 | Desk lamp with coated plastic, metals, bulb glass, emissive mesh lighting, and a directional light |
-| [`landscape`](scenes/landscape/) | <a href="scenes/landscape/gltf/landscape.png"><img src="scenes/landscape/landscape_thumbnail.png" width="160" alt="Landscape reference"></a> | [CC-BY-4.0](scenes/landscape/source/LICENSE.txt) and [CC0-1.0 sky](scenes/landscape/gltf/landscape_environment_LICENSE.txt) | Laubwerk meadow with 30,034 vegetation instances, refractive water and optional opacity micromaps. Separate download. |
+| [`landscape`](scenes/landscape/) | <a href="scenes/landscape/gltf/landscape.png"><img src="scenes/landscape/landscape_thumbnail.png" width="160" alt="Landscape reference"></a> | [CC-BY-4.0](scenes/landscape/source/LICENSE.txt) and [CC0-1.0 sky](scenes/landscape/gltf/landscape_environment_LICENSE.txt) | Laubwerk meadow with 30,034 vegetation instances, water and optional opacity micromaps. Separate download. |
 | [`living-room`](scenes/living-room/) | <a href="scenes/living-room/gltf/living-room.png"><img src="scenes/living-room/living_room_thumbnail.png" width="160" alt="Living Room reference"></a> | CC-BY-3.0 | Textured interior with leaf cutouts, mirrors, glass, and environment map data |
 | [`living-room-2`](scenes/living-room-2/) | <a href="scenes/living-room-2/gltf/living-room-2.png"><img src="scenes/living-room-2/living_room_2_thumbnail.png" width="160" alt="Living Room 2 reference"></a> | CC-BY-3.0 | White living room interior with textured props, clearcoat materials, glass, and emissive mesh lighting |
 | [`material-testball`](scenes/material-testball/) | <a href="scenes/material-testball/gltf/material-testball.png"><img src="scenes/material-testball/material_testball_thumbnail.png" width="160" alt="Material Testball reference"></a> | CC0-1.0 | Compact material ball with baked checkerboard and environment map data |
 | [`modern-hall`](scenes/modern-hall/) | <a href="scenes/modern-hall/gltf/modern-hall.png"><img src="scenes/modern-hall/modern_hall_thumbnail.png" width="160" alt="Modern Hall reference"></a> | CC-BY-3.0 | Modern hallway interior with textured surfaces, volumetric glass, and disk emissive mesh lighting |
+| [OpenPBR Shader Playground](scenes/openpbr-shader-playground/) | <a href="scenes/openpbr-shader-playground/gltf/openpbr-shader-playground.png"><img src="scenes/openpbr-shader-playground/openpbr_shader_playground_thumbnail.png" width="160" alt="OpenPBR Shader Playground"></a> | [ASWF Digital Assets License v1.1](scenes/openpbr-shader-playground/source/LICENSE.md) | USD and MaterialX adaptation with eight cameras, mesh lights and experimental materials. Separate download. OpenPBR Shader Playground Copyright 2024 Adobe. All rights reserved. |
 | [`pontiac-gto`](scenes/pontiac-gto/) | <a href="scenes/pontiac-gto/gltf/pontiac-gto.png"><img src="scenes/pontiac-gto/pontiac_gto_thumbnail.png" width="160" alt="Pontiac GTO reference"></a> | CC0-1.0; environment map CC-BY-3.0 | Vehicle scene with clearcoat car paint, glass, chrome, and environment map data |
 | [`spaceship`](scenes/spaceship/) | <a href="scenes/spaceship/gltf/spaceship.png"><img src="scenes/spaceship/spaceship_thumbnail.png" width="160" alt="Spaceship reference"></a> | CC0-1.0 | Sci-fi model with metals, glass, emissive mesh lighting, and environment map data |
 | [`sss-dragon`](scenes/sss-dragon/) | <a href="scenes/sss-dragon/gltf/sss_dragon_vk_50.png"><img src="scenes/sss-dragon/sss_dragon_thumbnail.png" width="160" alt="SSS Dragon at scale 50"></a> | [Stanford 3D Scanning Repository terms](scenes/sss-dragon/source/LICENSE.txt) | Full-resolution Asian Dragon scan with three subsurface-scattering densities |
@@ -114,6 +118,7 @@ The `conversion.yaml` report may include:
 
 - [Benedikt Bitterli Rendering Resources](https://benedikt-bitterli.me/resources/) is the main source for most scenes in this repository. Thanks to Benedikt Bitterli for collecting and publishing the resources behind many of these conversions.
 - [mmp/pbrt-v4-scenes](https://github.com/mmp/pbrt-v4-scenes) is another source for some of the PBRT v4 scenes used in this repository.
+- [OpenPBR Shader Playground](https://dpel.aswf.io/openpbr-shader-playground/) comes from the Digital Production Example Library. Its [source record](scenes/openpbr-shader-playground/source/provenance.yaml) points to the original USD, MaterialX and textures, which remain upstream.
 - [glTF 2.0 Specification](https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html): target asset format for the core outputs.
 - [Khronos glTF Extension Registry](https://registry.khronos.org/glTF/): reference for optional glTF extensions used by richer outputs.
 - [PBRT v4 File Format](https://www.pbrt.org/fileformat-v4): source format reference for PBRT scene parsing.
